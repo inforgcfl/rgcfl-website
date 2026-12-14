@@ -1,0 +1,5 @@
+# Local full WordPress backup (contains 558MB raw video & raw JSON archive — kept safely on Mac)
+backup/
+.DS_Store
+__pycache__/
+*.pyc

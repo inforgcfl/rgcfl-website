@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-font-scale="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF8F4" />
+  <title>基督教銘恩堂粉嶺堂 — Remembrance of Grace Church Fanling Church</title>
+  <meta name="description" content="基督教銘恩堂粉嶺堂官方網站。聚會地址：新界粉嶺新運路38號祥華商場3樓L304室。查閱崇拜時間、本週程序表、最新消息、牧聲道講道、釋經靈修及原創詩歌。" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("rgcfl_font_scale");
+        if (saved === "large" || saved === "xlarge" || saved === "normal") {
+          document.documentElement.setAttribute("data-font-scale", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <!-- 緊急／惡劣天氣通告欄（由 Google Sheet「特別通告」控制自動顯示） -->
+  <div id="urgent-banner" class="urgent-banner" role="region" aria-label="特別聚會通告" hidden>
+    <div class="urgent-banner__inner">
+      <span class="urgent-badge" id="urgent-badge">特別通告</span>
+      <span id="urgent-text"></span>
+    </div>
+  </div>
+
+  <!-- 頂部資訊及長者字體大小切換列 -->
+  <div class="utility-bar">
+    <div class="utility-bar__inner">
+      <div class="utility-bar__info">
+        <span>粉嶺祥華商場 3 樓 L304 室</span>
+        <span aria-hidden="true">|</span>
+        <a href="https://wa.me/85296596227" target="_blank" rel="noopener noreferrer" class="tabular">電話 / WhatsApp：9659 6227</a>
+        <span aria-hidden="true">|</span>
+        <a href="#weather">惡劣天氣指引</a>
+      </div>
+      <div class="font-switcher" role="group" aria-label="字體大小選擇">
+        <span class="font-switcher__label">字體大小：</span>
+        <button type="button" class="font-btn" data-scale="normal" aria-pressed="true">標準</button>
+        <button type="button" class="font-btn" data-scale="large" aria-pressed="false">大字</button>
+        <button type="button" class="font-btn" data-scale="xlarge" aria-pressed="false">特大</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主導航欄 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="#home" class="brand-link">
+        <img src="./assets/logo.png" alt="基督教銘恩堂粉嶺堂會徽" class="brand-logo" width="46" height="46" fetchpriority="high" />
+        <span class="brand-text">
+          <span class="brand-name">基督教銘恩堂粉嶺堂</span>
+          <span class="brand-sub" translate="no">Remembrance of Grace Church Fanling Church</span>
+        </span>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav">
+        <span>選單</span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="主導航">
+        <a href="#home" class="nav-link is-active" data-route="home">首頁</a>
+        <a href="#worship" class="nav-link" data-route="worship">聚會及程序表</a>
+        <a href="#news" class="nav-link" data-route="news">最新消息</a>
+        <a href="#pastoral" class="nav-link" data-route="pastoral">牧聲道</a>
+        <a href="#hymns" class="nav-link" data-route="hymns">原創詩歌</a>
+        <a href="#about" class="nav-link" data-route="about">認識及奉獻</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main id="main-content" tabindex="-1">
+    <div class="container section">
+      <p aria-live="polite">載入教會資料中…</p>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>基督教銘恩堂粉嶺堂</h3>
+          <p style="color:#D8CFC2; max-width:44ch;">
+            在神所託付的社區內，建立一個有耶穌基督生命的門徒群體，透過聖經教導、愛心服侍和門徒訓練，改變生命。
+          </p>
+          <p class="tabular" style="margin-bottom:0.35rem;">地址：新界粉嶺新運路 38 號祥華商場 3 樓 L304 室</p>
+          <p class="tabular" style="margin-bottom:0.35rem;">電話 / WhatsApp：<a href="https://wa.me/85296596227" target="_blank" rel="noopener noreferrer">9659 6227</a></p>
+          <p style="margin-bottom:0;">電郵：<a href="mailto:rgcflc@gmail.com">rgcflc@gmail.com</a></p>
+        </div>
+
+        <div>
+          <h4>崇拜聚會時間</h4>
+          <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.45rem;" class="tabular">
+            <li>主日早堂：上午 9:00 – 10:15</li>
+            <li>主日午堂：上午 10:30 – 12:00（附直播）</li>
+            <li>青年崇拜：主日中午 12:30 – 1:30</li>
+            <li>週六晚堂：晚上 7:30 – 9:00</li>
+            <li>週五崇拜：上午 10:00 – 11:00</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>常用快速連結</h4>
+          <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.45rem;">
+            <li><a href="#bulletins">本週及歷年崇拜程序表</a></li>
+            <li><a href="#pastoral">牧聲道（講道重溫 · 課程 · 438 篇靈修）</a></li>
+            <li><a href="#giving">奉獻方法（轉數快 FPS / 銀行轉帳）</a></li>
+            <li><a href="#weather">惡劣天氣聚會安排</a></li>
+            <li><a href="https://www.youtube.com/channel/UCgDiAM-OxEeT17BmwsvDzZw" target="_blank" rel="noopener noreferrer">粉嶺堂 YouTube 頻道</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> 基督教銘恩堂粉嶺堂有限公司 版權所有</span>
+        <span>堂主任：鄭才之牧師</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-live" aria-live="polite" style="position:fixed; bottom:20px; right:20px; z-index:999; pointer-events:none;"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
