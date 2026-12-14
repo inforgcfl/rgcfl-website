@@ -156,31 +156,31 @@
   },
   "resources": {
     "attendanceCardFormUrl": "https://forms.gle/1t7HNBUhmavEchzU9",
-    "libraryGuideImage": "./uploads/2024/05/%E6%8A%95%E5%BD%B1%E7%89%8712.jpg",
+    "libraryGuideImage": "./uploads/2024/05/12-b9f05d3200.jpg",
     "ministryLinks": [
       {
         "name": "銘恩園服務中心",
         "desc": "社區關懷與資源網絡",
         "url": "https://www.facebook.com/rgcsc.info/",
-        "logo": "./uploads/2022/12/e98a98e681a9e59c92logo-edited.jpg"
+        "logo": "./uploads/2022/12/e98a98e681a9e59c92logo-e-761686f9e3.jpg"
       },
       {
         "name": "銘恩中心",
         "desc": "輔導及家庭支援事工",
         "url": "https://www.rgcentre-hk.ga/",
-        "logo": "./uploads/2022/12/e98a98e681a9e4b8ade5bf83logo.png"
+        "logo": "./uploads/2022/12/e98a98e681a9e4b8ade5bf83-32edb47475.png"
       },
       {
         "name": "銘恩創奇坊",
         "desc": "兒童及青少年培育發展",
         "url": "https://www.facebook.com/RGACCentre/",
-        "logo": "./uploads/2022/12/e98a98e681a9e589b5e5a587e59d8alogo.png"
+        "logo": "./uploads/2022/12/e98a98e681a9e589b5e5a587-8716dcae64.png"
       },
       {
         "name": "粉嶺堂原創詩歌專頁",
         "desc": "本堂弟兄姊妹詩歌創作分享",
         "url": "https://www.facebook.com/RGCFLoriginal",
-        "logo": "./uploads/2022/12/e7b289e5b6bae5a082e58e9fe589b5e8a9a9e6ad8clogo.jpg"
+        "logo": "./uploads/2022/12/e7b289e5b6bae5a082e58e9f-de5942dab0.jpg"
       },
       {
         "name": "香港聖經公會（和合本修訂版）",
@@ -253,63 +253,63 @@
       "id": 5854,
       "title": "短宣物資籌集",
       "date": "2026-08-13",
-      "cover": "./uploads/2026/08/%E7%9F%AD%E5%AE%A3%E7%89%A9%E8%B3%87%E7%B1%8C%E9%9B%86.jpg",
+      "cover": "./uploads/2026/08/asset-ffb4fde8d2.jpg",
       "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img fetchpriority=\"high\" decoding=\"async\" width=\"1019\" height=\"764\" src=\"./uploads/2026/08/%E7%9F%AD%E5%AE%A3%E7%89%A9%E8%B3%87%E7%B1%8C%E9%9B%86.jpg\" alt=\"\" class=\"wp-image-5856\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想報名每週一詩\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
+      "html": "<figure class=\"wp-block-image size-full\"><img fetchpriority=\"high\" decoding=\"async\" width=\"1019\" height=\"764\" src=\"./uploads/2026/08/asset-ffb4fde8d2.jpg\" alt=\"\" class=\"wp-image-5856\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想報名每週一詩\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
       "formUrl": ""
     },
     {
       "id": 5785,
       "title": "每週一詩-詩篇自學計劃",
       "date": "2026-07-09",
-      "cover": "./uploads/2026/07/%E6%8A%95%E5%BD%B1%E7%89%872.jpg",
+      "cover": "./uploads/2026/07/2-0347327eb4.jpg",
       "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"960\" height=\"720\" src=\"./uploads/2026/07/%E6%8A%95%E5%BD%B1%E7%89%872.jpg\" alt=\"\" class=\"wp-image-5788\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想報名每週一詩\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
+      "html": "<figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"960\" height=\"720\" src=\"./uploads/2026/07/2-0347327eb4.jpg\" alt=\"\" class=\"wp-image-5788\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想報名每週一詩\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
       "formUrl": ""
     },
     {
       "id": 5780,
       "title": "讀經ON&ON7月",
       "date": "2026-07-09",
-      "cover": "./uploads/2026/07/%E6%8A%95%E5%BD%B1%E7%89%871.jpg",
+      "cover": "./uploads/2026/07/1-8c9af8e62e.jpg",
       "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"960\" height=\"720\" src=\"./uploads/2026/07/%E6%8A%95%E5%BD%B1%E7%89%871.jpg\" alt=\"\" class=\"wp-image-5782\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
+      "html": "<figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"960\" height=\"720\" src=\"./uploads/2026/07/1-8c9af8e62e.jpg\" alt=\"\" class=\"wp-image-5782\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
       "formUrl": ""
     },
     {
       "id": 5711,
       "title": "讀書會：猶太古史記_選讀(被擄-回歸篇)",
       "date": "2026-06-17",
-      "cover": "./uploads/2026/06/%E8%AE%80%E6%9B%B8%E6%9C%83202607.jpeg",
+      "cover": "./uploads/2026/06/202607-02c3abc0cc.jpeg",
       "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1019\" height=\"762\" src=\"./uploads/2026/06/%E8%AE%80%E6%9B%B8%E6%9C%83202607.jpeg\" alt=\"\" class=\"wp-image-5712\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參加讀經on &amp; on\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
+      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1019\" height=\"762\" src=\"./uploads/2026/06/202607-02c3abc0cc.jpeg\" alt=\"\" class=\"wp-image-5712\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參加讀經on &amp; on\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
       "formUrl": ""
     },
     {
       "id": 5551,
       "title": "幼班收生指引/須知",
       "date": "2026-04-30",
-      "cover": "./uploads/2026/04/1.jpg",
+      "cover": "./uploads/2026/04/1-e0e170fed7.jpg",
       "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1019\" height=\"573\" src=\"./uploads/2026/04/1.jpg\" alt=\"\" class=\"wp-image-5552\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
+      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1019\" height=\"573\" src=\"./uploads/2026/04/1-e0e170fed7.jpg\" alt=\"\" class=\"wp-image-5552\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
       "formUrl": ""
     },
     {
       "id": 5526,
       "title": "靜心舒寫.銘記主恩",
       "date": "2026-04-23",
-      "cover": "./uploads/2026/04/%E6%8A%95%E5%BD%B1%E7%89%879.jpg",
+      "cover": "./uploads/2026/04/9-65665dc195.jpg",
       "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"960\" height=\"540\" src=\"./uploads/2026/04/%E6%8A%95%E5%BD%B1%E7%89%879.jpg\" alt=\"\" class=\"wp-image-5527\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
+      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"960\" height=\"540\" src=\"./uploads/2026/04/9-65665dc195.jpg\" alt=\"\" class=\"wp-image-5527\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
       "formUrl": ""
     },
     {
       "id": 5523,
       "title": "讀經ON&ON",
       "date": "2026-04-23",
-      "cover": "./uploads/2026/04/%E6%8A%95%E5%BD%B1%E7%89%875.jpg",
+      "cover": "./uploads/2026/04/5-882cd5558a.jpg",
       "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1019\" height=\"573\" src=\"./uploads/2026/04/%E6%8A%95%E5%BD%B1%E7%89%875.jpg\" alt=\"\" class=\"wp-image-5524\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
+      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1019\" height=\"573\" src=\"./uploads/2026/04/5-882cd5558a.jpg\" alt=\"\" class=\"wp-image-5524\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
       "formUrl": ""
     }
   ],

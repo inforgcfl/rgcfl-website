@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
@@ -27,7 +28,7 @@ SKIPPED_LARGE: list[str] = []
 
 
 def copy_upload_rel(rel_path: str) -> str | None:
-    """Copy a file from backup/media/<rel_path> into site/uploads/<rel_path>, skipping >45MB files."""
+    """Copy a file from backup/media/<rel_path> into site/uploads/YYYY/MM/<ascii_name> for 100% GitHub Pages tarball compatibility."""
     rel_path = os.path.normpath(urllib.parse.unquote(rel_path)).lstrip("/")
     if rel_path.startswith(".."):
         return None
@@ -42,8 +43,16 @@ def copy_upload_rel(rel_path: str) -> str | None:
         SKIPPED_LARGE.append(rel_path)
         return None
 
-    dest = UPLOADS_DIR / rel_path
-    if rel_path not in COPIED_FILES:
+    parts = Path(rel_path).parts
+    subdir = "/".join(parts[:-1]) if len(parts) > 1 else "misc"
+    subdir_ascii = re.sub(r"[^A-Za-z0-9/_-]", "", subdir).strip("/") or "misc"
+    stem_ascii = re.sub(r"[^A-Za-z0-9_-]", "", Path(rel_path).stem)[:24].strip("_-")
+    digest = hashlib.sha1(rel_path.encode("utf-8")).hexdigest()[:10]
+    safe_name = f"{stem_ascii + '-' if stem_ascii else 'asset-'}{digest}{ext}"
+    ascii_rel = f"{subdir_ascii}/{safe_name}"
+
+    dest = UPLOADS_DIR / ascii_rel
+    if ascii_rel not in COPIED_FILES:
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest)
         # Optimize huge images (> 1.2 MB) down to max 1600px width/height while preserving format
@@ -54,10 +63,9 @@ def copy_upload_rel(rel_path: str) -> str | None:
                 stderr=subprocess.DEVNULL,
                 check=False,
             )
-        COPIED_FILES.add(rel_path)
+        COPIED_FILES.add(ascii_rel)
 
-    encoded = "/".join(urllib.parse.quote(part) for part in rel_path.split("/"))
-    return f"./uploads/{encoded}"
+    return f"./uploads/{ascii_rel}"
 
 
 def rewrite_html_media_and_clean(raw_html: str) -> str:
