@@ -573,7 +573,7 @@ export function buildChurchWorld(scene, mats) {
   const clickableMeshes = [];
   const hotspots = [];
 
-  function registerHotspot({ id, station, title, subtitle = "", isCta = false, isWhatsApp = false, hiddenPin = false, anchor, camFocus, meshes, action }) {
+  function registerHotspot({ id, station, title, subtitle = "", isCta = false, isWhatsApp = false, hiddenPin = false, anchor, mobileAnchor = null, camFocus, meshes, action }) {
     for (const m of meshes) {
       m.userData.hotspotId = id;
       clickableMeshes.push(m);
@@ -587,6 +587,7 @@ export function buildChurchWorld(scene, mats) {
       isWhatsApp,
       hiddenPin,
       anchor: new THREE.Vector3(...anchor),
+      mobileAnchor: mobileAnchor ? new THREE.Vector3(...mobileAnchor) : null,
       camFocus: camFocus ? { pos: new THREE.Vector3(...camFocus.pos), look: new THREE.Vector3(...camFocus.look) } : null,
       action
     });
@@ -717,6 +718,7 @@ export function buildChurchWorld(scene, mats) {
     title: "銘恩園服務中心",
     subtitle: "社工接待 · Facebook 專頁",
     anchor: [-1.88, 0.74, -3.14],
+    mobileAnchor: [-1.38, 0.84, -4.3],
     camFocus: { pos: [-0.25, 1.56, -1.35], look: [-1.72, 1.44, -4.3] },
     meshes: [swFront, swSideLower, swSideUpper, centerWallPlaqueBox, centerWallPlaqueFace, ...socialWorker.group.children],
     action: { type: "drawer", view: "mingen", location: "銘恩園服務中心" }
@@ -730,6 +732,7 @@ export function buildChurchWorld(scene, mats) {
     subtitle: "",
     isWhatsApp: true,
     anchor: [-1.18, 1.48, -4.35],
+    mobileAnchor: [-1.18, 1.54, -4.45],
     meshes: [],
     action: { type: "external-url", url: "https://wa.me/85254043245" }
   });
@@ -773,6 +776,7 @@ export function buildChurchWorld(scene, mats) {
     title: "崇拜程序表",
     subtitle: "聚會時間 · 表格",
     anchor: [2.08, 0.64, -3.02],
+    mobileAnchor: [1.55, 0.62, -3.55],
     camFocus: { pos: [0.7, 1.55, -1.85], look: [2.08, 0.8, -3.45] },
     meshes: [...recDesk.children, bulletinSheet1, bulletinSheet2],
     action: { type: "drawer", view: "bulletins", location: "崇拜程序表及聚會時間" }
@@ -786,6 +790,7 @@ export function buildChurchWorld(scene, mats) {
     subtitle: "",
     isWhatsApp: true,
     anchor: [3.02, 1.06, -3.65],
+    mobileAnchor: [1.92, 1.22, -4.25],
     meshes: [...adminStaff.children],
     action: { type: "external-url", url: "https://wa.me/85296596227" }
   });
@@ -1007,6 +1012,7 @@ export function buildChurchWorld(scene, mats) {
     title: "年度主題",
     subtitle: "主日午堂直播",
     anchor: [-4.0, 2.74, -13.24],
+    mobileAnchor: [-4.0, 3.74, -11.72],
     camFocus: { pos: [0.85, 1.72, -11.6], look: [-4.0, 2.74, -11.72] },
     meshes: [wallProj],
     action: { type: "drawer", view: "theme-live", location: "年度主題與主日午堂直播" }
@@ -1021,6 +1027,7 @@ export function buildChurchWorld(scene, mats) {
     title: "原創詩歌",
     subtitle: "試聽 · 歌詞 · 琴譜",
     anchor: [-1.72, 1.42, -13.25],
+    mobileAnchor: [-1.72, 1.02, -12.95],
     camFocus: { pos: [0.55, 1.48, -11.55], look: [-1.72, 0.85, -13.38] },
     meshes: [...pianoMeshes, ...drumMeshes],
     action: { type: "drawer", view: "hymns", location: "粉嶺堂原創詩歌" }
@@ -1076,14 +1083,15 @@ export function buildChurchWorld(scene, mats) {
   tapCurve.rotation.y = Math.PI / 2;
   root.add(tapCurve);
 
-  // "會友預約場地" hotspot placed cleanly BELOW the Activity Room kitchen sink!
+  // "會友預約場地" hotspot moved onto the long fellowship table cleanly BELOW "各團契及小組" (so desktop & mobile see it immediately!)
   registerHotspot({
     id: "activity-room-booking",
     station: 3,
     title: "會友預約場地",
     subtitle: "密碼登入 · 場地借用",
-    anchor: [16.32, 0.54, -13.38],
-    camFocus: { pos: [14.3, 1.5, -11.5], look: [16.32, 0.72, -13.6] },
+    anchor: [15.15, 0.88, -11.35],
+    mobileAnchor: [14.85, 0.82, -11.35],
+    camFocus: { pos: [13.2, 1.65, -11.8], look: [15.6, 1.0, -11.35] },
     meshes: [sinkRim, sinkBasin, tapBase, tapCurve],
     action: { type: "drawer", view: "booking", location: "會友預約場地" }
   });
@@ -1159,13 +1167,14 @@ export function buildChurchWorld(scene, mats) {
     box(0.03, 0.03, 0.04, mats.metalSilver, 13.55 + i * 1.42, 1.94, -9.06, root);
   }
 
-  // Single clean "各團契及小組" hotspot (no counts, per Item 7!)
+  // Single clean "各團契及小組" hotspot (raised slightly above "會友預約場地" on the long table!)
   registerHotspot({
     id: "library-fellowship-table",
     station: 3,
     title: "各團契及小組",
     subtitle: "",
-    anchor: [15.68, 1.1, -11.35],
+    anchor: [15.68, 1.24, -11.35],
+    mobileAnchor: [15.68, 1.28, -11.35],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.8, 1.25, -10.2] },
     meshes: [ltTop1, ltTop2, fellowshipOverhead, ...chairMeshes],
     action: { type: "drawer", view: "fellowships", location: "各團契及小組" }
@@ -1199,6 +1208,7 @@ export function buildChurchWorld(scene, mats) {
     title: "神學及聖經課程",
     subtitle: "各系列 · 圖書館借閱",
     anchor: [16.5, 1.52, -9.15],
+    mobileAnchor: [17.3, 1.38, -9.45],
     camFocus: { pos: [14.3, 1.62, -11.3], look: [17.4, 1.45, -9.2] },
     meshes: [libLower, libMiddleBack, ...book3DMeshes],
     action: { type: "drawer", view: "courses", location: "神學及聖經課程 · 圖書館借閱" }

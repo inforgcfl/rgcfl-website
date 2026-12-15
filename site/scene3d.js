@@ -1,6 +1,10 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js";
-import { buildChurchWorld } from "./rooms3d.js";
+import { createMaterials } from "./materials3d.js?v=20261215r8";
+import { buildChurchWorld } from "./rooms3d.js?v=20261215r8";
+
+function isPortraitView() {
+  return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
+}
 
 export const STATIONS = [
   {
@@ -8,80 +12,100 @@ export const STATIONS = [
     name: "祥華商場 L304 正門",
     hint: "點擊 L304 玻璃大門推門進入教會",
     pos: new THREE.Vector3(-0.35, 1.56, 3.85),
-    look: new THREE.Vector3(0.45, 1.45, -0.5)
+    look: new THREE.Vector3(0.45, 1.45, -0.5),
+    mobilePos: new THREE.Vector3(-0.25, 1.56, 4.95),
+    mobileLook: new THREE.Vector3(-0.15, 1.42, -0.5)
   },
   {
     index: 1,
     name: "接待處 · 銘恩園服務中心",
     hint: "左右輕移視角，點擊揮手社工、程序表、奉獻箱、最新消息或「進入禮堂」",
     pos: new THREE.Vector3(0.08, 1.62, -0.14),
-    look: new THREE.Vector3(1.18, 1.48, -5.2)
+    look: new THREE.Vector3(1.18, 1.48, -5.2),
+    mobilePos: new THREE.Vector3(0.38, 1.64, -0.22),
+    mobileLook: new THREE.Vector3(0.45, 1.46, -5.2)
   },
   {
     index: 2,
     name: "L304 禮堂",
     hint: "左右輕移視角，點擊查閱講道與靈修、年度主題直播或原創詩歌",
     pos: new THREE.Vector3(2.45, 1.68, -11.08),
-    look: new THREE.Vector3(-3.85, 2.05, -11.08)
+    look: new THREE.Vector3(-3.85, 2.05, -11.08),
+    mobilePos: new THREE.Vector3(4.55, 1.72, -11.12),
+    mobileLook: new THREE.Vector3(-4.0, 2.04, -11.18)
   },
   {
     index: 3,
     name: "多功能活動室 · 教會圖書館",
     hint: "點擊查閱神學及聖經課程、各團契及小組、主內連結或認識粉嶺堂",
     pos: new THREE.Vector3(13.25, 1.64, -11.45),
-    look: new THREE.Vector3(18.5, 1.44, -10.65)
+    look: new THREE.Vector3(18.5, 1.44, -10.65),
+    mobilePos: new THREE.Vector3(12.22, 1.72, -11.35),
+    mobileLook: new THREE.Vector3(18.9, 1.42, -11.15)
   }
 ];
 
+function getStationPos(st) {
+  return (isPortraitView() && st.mobilePos) ? st.mobilePos : st.pos;
+}
+
+function getStationLook(st) {
+  return (isPortraitView() && st.mobileLook) ? st.mobileLook : st.look;
+}
+
 function buildTransitionCurves(fromIdx, toIdx) {
+  const fromPos = getStationPos(STATIONS[fromIdx]).clone();
+  const fromLook = getStationLook(STATIONS[fromIdx]).clone();
+  const toPos = getStationPos(STATIONS[toIdx]).clone();
+  const toLook = getStationLook(STATIONS[toIdx]).clone();
   // Multi-waypoint architectural walkthrough paths through doorways
   if (fromIdx === 0 && toIdx === 1) {
     return {
       posCurve: new THREE.CatmullRomCurve3([
-        STATIONS[0].pos.clone(),
+        fromPos,
         new THREE.Vector3(-1.82, 1.58, 1.35),
         new THREE.Vector3(-1.82, 1.58, -0.55),
-        STATIONS[1].pos.clone()
+        toPos
       ]),
       lookCurve: new THREE.CatmullRomCurve3([
-        STATIONS[0].look.clone(),
+        fromLook,
         new THREE.Vector3(-1.82, 1.48, -2.2),
         new THREE.Vector3(0.2, 1.45, -4.6),
-        STATIONS[1].look.clone()
+        toLook
       ])
     };
   }
   if (fromIdx === 1 && toIdx === 2) {
     return {
       posCurve: new THREE.CatmullRomCurve3([
-        STATIONS[1].pos.clone(),
+        fromPos,
         new THREE.Vector3(-0.3, 1.58, -4.6),
         new THREE.Vector3(-0.3, 1.58, -7.9),
         new THREE.Vector3(0.2, 1.64, -10.4),
-        STATIONS[2].pos.clone()
+        toPos
       ]),
       lookCurve: new THREE.CatmullRomCurve3([
-        STATIONS[1].look.clone(),
+        fromLook,
         new THREE.Vector3(-0.3, 1.5, -8.8),
         new THREE.Vector3(-1.4, 1.65, -10.9),
         new THREE.Vector3(-3.5, 2.05, -11.2),
-        STATIONS[2].look.clone()
+        toLook
       ])
     };
   }
   if (fromIdx === 2 && toIdx === 3) {
     return {
       posCurve: new THREE.CatmullRomCurve3([
-        STATIONS[2].pos.clone(),
+        fromPos,
         new THREE.Vector3(6.2, 1.65, -11.15),
         new THREE.Vector3(11.1, 1.63, -11.35),
-        STATIONS[3].pos.clone()
+        toPos
       ]),
       lookCurve: new THREE.CatmullRomCurve3([
-        STATIONS[2].look.clone(),
+        fromLook,
         new THREE.Vector3(11.5, 1.6, -11.35),
         new THREE.Vector3(15.5, 1.52, -11.2),
-        STATIONS[3].look.clone()
+        toLook
       ])
     };
   }
@@ -94,8 +118,8 @@ function buildTransitionCurves(fromIdx, toIdx) {
     };
   }
   return {
-    posCurve: new THREE.CatmullRomCurve3([STATIONS[fromIdx].pos.clone(), STATIONS[toIdx].pos.clone()]),
-    lookCurve: new THREE.CatmullRomCurve3([STATIONS[fromIdx].look.clone(), STATIONS[toIdx].look.clone()])
+    posCurve: new THREE.CatmullRomCurve3([fromPos, toPos]),
+    lookCurve: new THREE.CatmullRomCurve3([fromLook, toLook])
   };
 }
 
@@ -117,8 +141,8 @@ export class ChurchScene3D {
     this.activeCurves = null;
 
     this.focusOverride = null; // When inspecting a specific object
-    this.camPos = STATIONS[0].pos.clone();
-    this.camLook = STATIONS[0].look.clone();
+    this.camPos = getStationPos(STATIONS[0]).clone();
+    this.camLook = getStationLook(STATIONS[0]).clone();
 
     // Micro-look offset (desktop mouse parallax + mobile photo-style 1:1 pan, inertia & pinch-to-zoom)
     this.pointerYaw = 0;
@@ -194,9 +218,9 @@ export class ChurchScene3D {
   }
 
   _syncFovForAspect(aspect) {
-    // Slightly wider FOV so both left counter & right scrolls fit comfortably across screens
-    this.baseFov = aspect < 0.85 ? 70 : aspect < 1.2 ? 62 : 56;
-    this.camera.fov = Math.max(34, Math.min(80, this.baseFov + this.zoomOffset));
+    // Wider architectural FOV on portrait phones so EVERY room hotspot fits cleanly on entry!
+    this.baseFov = aspect < 0.85 ? 86 : aspect < 1.2 ? 64 : 56;
+    this.camera.fov = Math.max(36, Math.min(92, this.baseFov + this.zoomOffset));
     this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
   }
@@ -356,6 +380,9 @@ export class ChurchScene3D {
       this.renderer.setSize(w, h);
     });
 
+    // Prevent iOS Safari / Brave from hijacking 1-finger pan or 2-finger pinch on the 3D canvas
+    this.renderer.domElement.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+
     // Photo-viewer style touch pan (1:1 finger tracking + inertia + 2-finger pinch zoom) + desktop mouse parallax
     this.container.addEventListener("pointerdown", (e) => {
       if (e.target !== this.renderer.domElement) return;
@@ -403,12 +430,12 @@ export class ChurchScene3D {
         const dy = e.clientY - this.dragStartY;
         if (Math.hypot(dx, dy) > 6) this.dragMoved = true;
 
-        // Photo-style 1:1 drag: swiping right pulls the left side into view (scene moves WITH finger!)
+        // Photo-style 1:1 drag: swiping RIGHT (dx > 0) turns camera LEFT (+yaw) -> shows MORE of the LEFT side!
         const isTouch = e.pointerType === "touch";
-        const sensX = isTouch ? 0.0036 : 0.0028;
-        const sensY = isTouch ? 0.0024 : 0.0018;
-        const maxYaw = isTouch ? 0.96 : 0.72;
-        const maxPitch = isTouch ? 0.36 : 0.26;
+        const sensX = isTouch ? 0.0042 : 0.0028;
+        const sensY = isTouch ? 0.0026 : 0.0018;
+        const maxYaw = isTouch ? 1.15 : 0.72;
+        const maxPitch = isTouch ? 0.38 : 0.26;
         const stepYaw = dx * sensX;
         const stepPitch = dy * sensY;
         this.targetYaw = Math.max(-maxYaw, Math.min(maxYaw, this.targetYaw + stepYaw));
@@ -504,6 +531,7 @@ export class ChurchScene3D {
   _updateProjectedPins() {
     const w = window.innerWidth;
     const h = window.innerHeight;
+    const portrait = isPortraitView();
     const tempV = new THREE.Vector3();
 
     for (const hs of this.hotspots) {
@@ -516,16 +544,22 @@ export class ChurchScene3D {
         continue;
       }
 
-      tempV.copy(hs.anchor).project(this.camera);
-      // Behind camera or way off screen
-      if (tempV.z > 1 || tempV.x < -1.08 || tempV.x > 1.08 || tempV.y < -1.08 || tempV.y > 1.08) {
+      const pt = (portrait && hs.mobileAnchor) ? hs.mobileAnchor : hs.anchor;
+      tempV.copy(pt).project(this.camera);
+      // Behind camera or far outside view
+      if (tempV.z > 1 || tempV.x < -1.16 || tempV.x > 1.16 || tempV.y < -1.12 || tempV.y > 1.12) {
         el.style.opacity = "0";
         el.style.pointerEvents = "none";
         continue;
       }
 
-      const sx = (tempV.x * 0.5 + 0.5) * w;
+      let sx = (tempV.x * 0.5 + 0.5) * w;
       const sy = (-tempV.y * 0.5 + 0.5) * h;
+      // On portrait phones, gently clamp horizontal position so NO pin text is ever half-sliced at screen edges!
+      if (portrait) {
+        const halfW = (el.offsetWidth || 96) / 2 + 8;
+        sx = Math.max(halfW, Math.min(w - halfW, sx));
+      }
       el.style.left = `${sx.toFixed(1)}px`;
       el.style.top = `${sy.toFixed(1)}px`;
       el.style.opacity = "1";
@@ -549,14 +583,14 @@ export class ChurchScene3D {
       this.camLook.lerp(this.focusOverride.look, 0.08);
     } else {
       const st = STATIONS[this.currentStation];
-      this.camPos.lerp(st.pos, 0.07);
-      this.camLook.lerp(st.look, 0.07);
+      this.camPos.lerp(getStationPos(st), 0.07);
+      this.camLook.lerp(getStationLook(st), 0.07);
     }
 
     // Apply smooth photo-gallery inertia on touch release + damped micro-look & pinch-zoom
     if (!this.isDragging && (Math.abs(this.velYaw) > 0.0002 || Math.abs(this.velPitch) > 0.0002)) {
-      this.targetYaw = Math.max(-0.96, Math.min(0.96, this.targetYaw + this.velYaw));
-      this.targetPitch = Math.max(-0.36, Math.min(0.36, this.targetPitch + this.velPitch));
+      this.targetYaw = Math.max(-1.15, Math.min(1.15, this.targetYaw + this.velYaw));
+      this.targetPitch = Math.max(-0.38, Math.min(0.38, this.targetPitch + this.velPitch));
       this.velYaw *= 0.90;
       this.velPitch *= 0.90;
     }
@@ -565,7 +599,7 @@ export class ChurchScene3D {
 
     if (Math.abs(this.targetZoomOffset - this.zoomOffset) > 0.02) {
       this.zoomOffset += (this.targetZoomOffset - this.zoomOffset) * 0.14;
-      this.camera.fov = Math.max(34, Math.min(80, this.baseFov + this.zoomOffset));
+      this.camera.fov = Math.max(36, Math.min(88, this.baseFov + this.zoomOffset));
       this.camera.updateProjectionMatrix();
     }
 
