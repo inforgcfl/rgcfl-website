@@ -21,8 +21,8 @@ export const STATIONS = [
     index: 2,
     name: "L304 禮堂主堂",
     hint: "左右輕移視角，點擊查閱講道與靈修、年度主題直播或原創詩歌",
-    pos: new THREE.Vector3(2.45, 1.68, -10.8),
-    look: new THREE.Vector3(-3.85, 2.1, -10.85)
+    pos: new THREE.Vector3(2.45, 1.68, -11.08),
+    look: new THREE.Vector3(-3.85, 2.05, -11.08)
   },
   {
     index: 3,

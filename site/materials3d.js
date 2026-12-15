@@ -292,6 +292,109 @@ export function createMaterials() {
     }
   });
 
+  // 13. Razor-Sharp Digital Storefront Glass Worship Banner (exact real layout, zero reflection/skew, white-balanced to 3D corridor!)
+  const storefrontBannerCanvas = document.createElement("canvas");
+  storefrontBannerCanvas.width = 1800;
+  storefrontBannerCanvas.height = 290;
+  const sCtx = storefrontBannerCanvas.getContext("2d");
+  const storefrontBannerTex = new THREE.CanvasTexture(storefrontBannerCanvas);
+  storefrontBannerTex.colorSpace = THREE.SRGBColorSpace;
+
+  function drawStorefrontBanner(logoImg) {
+    const w = storefrontBannerCanvas.width;
+    const h = storefrontBannerCanvas.height;
+    // Deep teal glass frosting band
+    sCtx.fillStyle = "#2E6070";
+    sCtx.fillRect(0, 0, w, h);
+
+    // Inner pale frost pill container
+    const padX = 36;
+    const padY = 18;
+    const rw = w - padX * 2;
+    const rh = h - padY * 2;
+    const rad = rh / 2;
+    sCtx.beginPath();
+    sCtx.moveTo(padX + rad, padY);
+    sCtx.lineTo(padX + rw - rad, padY);
+    sCtx.arcTo(padX + rw, padY, padX + rw, padY + rad, rad);
+    sCtx.arcTo(padX + rw, padY + rh, padX + rw - rad, padY + rh, rad);
+    sCtx.lineTo(padX + rad, padY + rh);
+    sCtx.arcTo(padX, padY + rh, padX, padY + rad, rad);
+    sCtx.arcTo(padX, padY, padX + rad, padY, rad);
+    sCtx.closePath();
+    const pillGrad = sCtx.createLinearGradient(0, padY, 0, padY + rh);
+    pillGrad.addColorStop(0, "#E3EAEB");
+    pillGrad.addColorStop(1, "#D2DFDF");
+    sCtx.fillStyle = pillGrad;
+    sCtx.fill();
+
+    // Left badge: 4 teal circles "崇拜時間" + "歡迎出席"
+    const badgeChars = ["崇", "拜", "時", "間"];
+    sCtx.textAlign = "center";
+    sCtx.textBaseline = "middle";
+    badgeChars.forEach((ch, idx) => {
+      const cx = 188 + idx * 54;
+      const cy = 78;
+      sCtx.fillStyle = "#2E6070";
+      sCtx.beginPath();
+      sCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+      sCtx.fill();
+      sCtx.fillStyle = "#FFFFFF";
+      sCtx.font = "700 32px 'Noto Sans TC', sans-serif";
+      sCtx.fillText(ch, cx, cy + 2);
+    });
+    sCtx.fillStyle = "#284B58";
+    sCtx.font = "600 28px 'Noto Sans TC', sans-serif";
+    sCtx.textAlign = "left";
+    sCtx.fillText("歡迎出席", 386, 80);
+
+    // Center church emblem + title
+    if (logoImg) {
+      sCtx.drawImage(logoImg, 560, 26, 78, 78);
+    }
+    sCtx.fillStyle = "#1E2B4D";
+    sCtx.font = "700 50px 'Noto Sans TC', sans-serif";
+    sCtx.textAlign = "left";
+    sCtx.fillText("基督教銘恩堂粉嶺堂", 654, 62);
+    sCtx.font = "600 23px 'Noto Sans TC', sans-serif";
+    sCtx.fillStyle = "#24354F";
+    sCtx.fillText("Remembrance of Grace Church Fanling Church", 656, 100);
+
+    // Right WhatsApp contact
+    sCtx.textAlign = "right";
+    sCtx.fillStyle = "#203442";
+    sCtx.font = "600 26px 'Noto Sans TC', sans-serif";
+    sCtx.fillText("WhatsApp：9659 6227", 1625, 100);
+
+    // Row 1: Friday & Saturday
+    sCtx.textAlign = "center";
+    sCtx.fillStyle = "#18222B";
+    sCtx.font = "700 34px 'Noto Sans TC', sans-serif";
+    sCtx.fillText("週五  10:00 - 11:00", 620, 146);
+    sCtx.fillText("週六  19:30 - 20:45", 1210, 146);
+
+    // Clean horizontal divider
+    sCtx.strokeStyle = "#3E6E7D";
+    sCtx.lineWidth = 3;
+    sCtx.beginPath();
+    sCtx.moveTo(395, 174);
+    sCtx.lineTo(1435, 174);
+    sCtx.stroke();
+
+    // Row 2: Sunday Morning & Noon
+    sCtx.font = "700 32px 'Noto Sans TC', sans-serif";
+    sCtx.fillText("主日   早堂 9:00 - 10:15（第四週設感恩見證）    午堂 10:30 - 11:45（設兒童主日學）", 900, 210);
+    // Row 3: Youth Worship
+    sCtx.font = "700 30px 'Noto Sans TC', sans-serif";
+    sCtx.fillText("青崇：12:30 - 13:30", 900, 250);
+    storefrontBannerTex.needsUpdate = true;
+  }
+
+  drawStorefrontBanner(null);
+  const logoImage = new Image();
+  logoImage.onload = () => drawStorefrontBanner(logoImage);
+  logoImage.src = "./assets/logo.png";
+
   const proj2027Tex = loadImg("./assets/theme-2027.jpg");
   const scrollMingEnTex = loadImg("./assets/textures/scroll-mingen.jpg");
   const scrollJingXieTex = loadImg("./assets/textures/scroll-jingxie.jpg");
@@ -362,7 +465,7 @@ export function createMaterials() {
       roughness: 0.4
     }),
     signStorefrontBanner: new THREE.MeshStandardMaterial({
-      map: loadImg("./assets/textures/sign-storefront-banner.jpg"),
+      map: storefrontBannerTex,
       roughness: 0.35
     }),
     signJufang: new THREE.MeshStandardMaterial({ map: signJufangDigitalTex, roughness: 0.55 }),

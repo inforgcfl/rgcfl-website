@@ -298,6 +298,115 @@ function buildDetailedDigitalPiano(x, z, rotY, mats, parent) {
   return meshes;
 }
 
+/* Detailed Sanctuary Communion Floral Basket (woven planter, handle, lush eucalyptus foliage, blush/ivory/peach roses & offering bags) */
+function buildCommunionFloralArrangement(x, y, z, mats, parent) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+
+  // Woven champagne-gold basket base + curved wicker arch handle
+  const basketMat = new THREE.MeshStandardMaterial({ color: 0xCEB086, roughness: 0.72 });
+  const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.16, 16), basketMat);
+  basket.position.y = 0.08;
+  basket.castShadow = true;
+  g.add(basket);
+
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.012, 8, 20, Math.PI), basketMat);
+  handle.position.set(0, 0.2, 0);
+  handle.rotation.y = Math.PI / 2;
+  g.add(handle);
+
+  // Lush foliage base (sage & dark green leaves fanning naturally)
+  const leafDark = new THREE.MeshStandardMaterial({ color: 0x355C3E, roughness: 0.74 });
+  const leafSage = new THREE.MeshStandardMaterial({ color: 0x6F8F70, roughness: 0.72 });
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 6), i % 2 === 0 ? leafDark : leafSage);
+    leaf.scale.set(1.4, 0.48, 0.85);
+    leaf.position.set(Math.cos(a) * 0.14, 0.18 + (i % 3) * 0.03, Math.sin(a) * 0.16);
+    leaf.rotation.y = -a;
+    leaf.rotation.z = 0.25;
+    g.add(leaf);
+  }
+
+  // Multi-tone pastel roses & hydrangeas (blush pink, warm ivory, soft peach, rose gold)
+  const flowerMats = [
+    new THREE.MeshStandardMaterial({ color: 0xFAF4EA, roughness: 0.62 }), // Warm ivory
+    new THREE.MeshStandardMaterial({ color: 0xF0C2BF, roughness: 0.64 }), // Soft blush pink
+    new THREE.MeshStandardMaterial({ color: 0xF4D7BE, roughness: 0.64 }), // Champagne peach
+    new THREE.MeshStandardMaterial({ color: 0xDF9696, roughness: 0.65 })  // Dusty rose
+  ];
+  const blooms = [
+    [0.0, 0.34, 0.0, 0.068, 0],
+    [0.08, 0.30, 0.07, 0.062, 1],
+    [-0.08, 0.30, -0.06, 0.062, 2],
+    [0.09, 0.26, -0.08, 0.058, 0],
+    [-0.09, 0.27, 0.08, 0.060, 3],
+    [0.0, 0.25, 0.14, 0.056, 1],
+    [0.0, 0.25, -0.14, 0.056, 0],
+    [0.14, 0.22, 0.0, 0.052, 2],
+    [-0.13, 0.23, 0.01, 0.054, 1],
+    [0.05, 0.37, -0.03, 0.048, 2],
+    [-0.04, 0.36, 0.05, 0.046, 0]
+  ];
+  for (const [bx, by, bz, r, mi] of blooms) {
+    const fl = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), flowerMats[mi]);
+    fl.position.set(bx, by, bz);
+    fl.castShadow = true;
+    g.add(fl);
+  }
+
+  parent.add(g);
+  return g;
+}
+
+/* 100% Pure 3D Library Bookshelf Bays (zero misaligned JPEG seams, crisp theological hardcover volumes!) */
+function buildPure3DBookRows(xCenter, yStart, zWall, bayCount, totalWidth, mats, parent) {
+  const g = new THREE.Group();
+  const bookColors = [
+    0x3B4C66, 0x7E3838, 0x43604B, 0xC9B896, 0x5A463B,
+    0x8C6B43, 0x2F3B4A, 0x9C5949, 0xD8CEBC, 0x4E5B52,
+    0x6A4E6E, 0xB59B72
+  ];
+  const bookMats = bookColors.map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 }));
+  const bayW = totalWidth / bayCount;
+  const xLeft = xCenter - totalWidth / 2;
+  const meshes = [];
+
+  // Deterministic pseudo-random helper so book layout looks organic & stable every load
+  let seed = 137;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  for (const shelfY of [yStart, yStart + 0.46]) {
+    for (let b = 0; b < bayCount; b++) {
+      let curX = xLeft + b * bayW + 0.055;
+      const maxX = xLeft + (b + 1) * bayW - 0.065;
+      while (curX < maxX - 0.035) {
+        // Occasional small breathing gap or commentary set grouping
+        const isSet = rand() < 0.22;
+        const count = isSet ? Math.min(4, Math.floor((maxX - curX) / 0.038)) : 1;
+        const setColorIdx = Math.floor(rand() * bookMats.length);
+        const setH = 0.24 + rand() * 0.11;
+        const setD = 0.22 + rand() * 0.05;
+        for (let k = 0; k < count && curX < maxX - 0.03; k++) {
+          const bw = isSet ? 0.034 : 0.024 + rand() * 0.032;
+          const bh = isSet ? setH : 0.21 + rand() * 0.14;
+          const bd = isSet ? setD : 0.20 + rand() * 0.07;
+          const mat = isSet ? bookMats[setColorIdx] : bookMats[Math.floor(rand() * bookMats.length)];
+          const book = box(bw, bh, bd, mat, curX + bw / 2, shelfY + bh / 2, zWall - 0.04, g);
+          meshes.push(book);
+          curX += bw + 0.004;
+        }
+        if (rand() < 0.16) curX += 0.025;
+      }
+    }
+  }
+  parent.add(g);
+  return meshes;
+}
+
 export function buildChurchWorld(scene, mats) {
   const root = new THREE.Group();
   scene.add(root);
@@ -382,9 +491,9 @@ export function buildChurchWorld(scene, mats) {
   mingenSignFace.position.set(1.45, 2.08, -0.15);
   root.add(mingenSignFace);
 
-  // Lower glass teal worship schedule banner
-  const storefrontBanner = new THREE.Mesh(new THREE.PlaneGeometry(4.9, 0.86), mats.signStorefrontBanner);
-  storefrontBanner.position.set(1.85, 0.48, 0.035);
+  // Lower glass teal worship schedule banner — razor-sharp digital replica aligned flush across glass window (-1.27 to +5.27)!
+  const storefrontBanner = new THREE.Mesh(new THREE.PlaneGeometry(6.52, 1.04), mats.signStorefrontBanner);
+  storefrontBanner.position.set(2.0, 0.54, 0.024);
   root.add(storefrontBanner);
 
   const mallLight = new THREE.PointLight(0xFFF2DC, 5.8, 11);
@@ -480,7 +589,7 @@ export function buildChurchWorld(scene, mats) {
     station: 1,
     title: "崇拜程序表",
     subtitle: "聚會時間 · 表格",
-    anchor: [2.08, 0.44, -3.02],
+    anchor: [2.08, 0.64, -3.02],
     camFocus: { pos: [0.7, 1.55, -1.85], look: [2.08, 0.8, -3.45] },
     meshes: [...recDesk.children, bulletinSheet1, bulletinSheet2],
     action: { type: "drawer", view: "bulletins", location: "崇拜程序表及聚會時間" }
@@ -640,16 +749,16 @@ export function buildChurchWorld(scene, mats) {
     root.add(pl);
   }
 
-  // Raised Light-Oak Stage Platform (centered around z = -10.70)
-  box(1.85, 0.22, 3.65, mats.lightOak, -3.15, 0.11, -10.7, root);
+  // Raised Light-Oak Stage Platform (centered symmetrically on chancel z = -11.08!)
+  box(1.85, 0.22, 4.1, mats.lightOak, -3.15, 0.11, -11.08, root);
 
-  // Speaker stack + Detailed Multi-Piece Roland V-Drums Kit on stage left (z = -9.55)
+  // Speaker stack + Detailed Multi-Piece Roland V-Drums Kit on stage left (z = -9.58)
   box(0.46, 1.32, 0.46, mats.metalDark, -3.72, 0.88, -8.92, root);
   const drumMeshes = buildDetailedDrumKit(-3.28, 0.22, -9.58, mats, root);
 
-  // EVANGELICAL CENTERED LIGHT-OAK PULPIT (Exact architectural center z = -10.70!)
+  // EVANGELICAL CENTERED LIGHT-OAK PULPIT (Exact screen & architectural center z = -11.08!)
   const pulpitGrp = new THREE.Group();
-  pulpitGrp.position.set(-2.92, 0.22, -10.7);
+  pulpitGrp.position.set(-2.92, 0.22, -11.08);
   root.add(pulpitGrp);
   const pulpitBody = box(0.56, 1.12, 0.82, mats.lightOak, 0, 0.56, 0, pulpitGrp);
   const pulpitTop = box(0.64, 0.06, 0.88, mats.lightOak, 0, 1.14, 0, pulpitGrp);
@@ -662,37 +771,40 @@ export function buildChurchWorld(scene, mats) {
   micStem.rotation.z = -0.35;
   pulpitGrp.add(micStem);
 
-  // Centered Purple-Velvet Communion Table directly below/in front of pulpit (z = -10.70)
-  box(0.78, 0.74, 1.12, mats.velvetPurple, -2.02, 0.37, -10.7, root);
-  const floralBowl = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), mats.sofaCream);
-  floralBowl.scale.set(1, 0.65, 1.2);
-  floralBowl.position.set(-2.02, 0.84, -10.95);
-  root.add(floralBowl);
+  // Centered Purple-Velvet Communion Table directly below/in front of pulpit (z = -11.08) + Real 3D Floral Basket & Offering Bags!
+  box(0.78, 0.74, 1.12, mats.velvetPurple, -2.02, 0.37, -11.08, root);
+  buildCommunionFloralArrangement(-2.02, 0.74, -11.34, mats, root);
+  // Two neat burgundy velvet offering bags beside the flowers
+  const bagMat = new THREE.MeshStandardMaterial({ color: 0x6A1B2E, roughness: 0.85 });
+  box(0.28, 0.05, 0.14, bagMat, -2.02, 0.77, -10.84, root);
+  box(0.28, 0.05, 0.14, bagMat, -2.02, 0.77, -10.66, root);
 
-  // Backlit Wooden Cross on White Chancel Wall
-  const crossV = box(0.08, 1.35, 0.07, mats.lightOak, -4.03, 3.68, -9.85, root);
-  const crossH = box(0.08, 0.09, 0.86, mats.lightOak, -4.03, 4.01, -9.85, root);
-  const crossHalo = box(0.03, 1.45, 0.94, mats.glowWarm, -4.07, 3.71, -9.85, root);
-  const crossLight = new THREE.PointLight(0xFFE4AD, 4.5, 5);
-  crossLight.position.set(-3.75, 3.72, -9.85);
+  // Sculpted 3D Backlit Wooden Cross on Upper-Left White Chancel Wall (z = -9.62 -> 45cm clear of projection!)
+  const crossV = box(0.08, 1.28, 0.075, mats.lightOak, -4.01, 3.55, -9.62, root);
+  const crossH = box(0.08, 0.085, 0.78, mats.lightOak, -4.01, 3.86, -9.62, root);
+  // Subtle recessed LED strips strictly behind the cross bars (NO boxy halo rectangle, zero wall Z-fighting!)
+  const crossGlowV = box(0.024, 1.32, 0.11, mats.glowWarm, -4.07, 3.55, -9.62, root);
+  const crossGlowH = box(0.024, 0.12, 0.82, mats.glowWarm, -4.07, 3.86, -9.62, root);
+  const crossLight = new THREE.PointLight(0xFFE4AD, 4.2, 4.5);
+  crossLight.position.set(-3.72, 3.62, -9.62);
   root.add(crossLight);
 
-  // Clean 2-line Sanctuary Hotspots — placed to the RIGHT of the pulpit so mic & Bible stay 100% visible!
+  // Clean 2-line Sanctuary Hotspots — placed to the RIGHT of the centered pulpit so mic & Bible stay 100% visible!
   registerHotspot({
     id: "sanctuary-pulpit-cross",
     station: 2,
     title: "講道與靈修",
     subtitle: "崇拜講道 · 釋經靈修",
-    anchor: [-2.88, 1.56, -11.82],
-    camFocus: { pos: [0.55, 1.65, -10.7], look: [-3.3, 1.9, -10.7] },
-    meshes: [pulpitBody, pulpitTop, bible, crossV, crossH, crossHalo],
+    anchor: [-2.88, 1.56, -12.18],
+    camFocus: { pos: [0.55, 1.65, -11.08], look: [-3.3, 1.9, -11.08] },
+    meshes: [pulpitBody, pulpitTop, bible, crossV, crossH, crossGlowV, crossGlowH],
     action: { type: "drawer", view: "pastoral", location: "牧聲道 · 講道與靈修" }
   });
 
-  // Borderless White-Wall Projection (2027 Annual Theme) — icon placed cleanly on right white wall beside projection!
-  const wallProj = new THREE.Mesh(new THREE.PlaneGeometry(2.02, 1.52), mats.wallProjection2027);
+  // Borderless White-Wall Projection (2027 Annual Theme) — cleanly separated from cross (z = -10.46 to -12.38, ZERO overlap!)
+  const wallProj = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.44), mats.wallProjection2027);
   wallProj.rotation.y = Math.PI / 2;
-  wallProj.position.set(-4.06, 2.86, -11.18);
+  wallProj.position.set(-4.06, 2.74, -11.42);
   root.add(wallProj);
 
   registerHotspot({
@@ -700,8 +812,8 @@ export function buildChurchWorld(scene, mats) {
     station: 2,
     title: "年度主題",
     subtitle: "主日午堂直播",
-    anchor: [-4.0, 2.82, -13.02],
-    camFocus: { pos: [0.85, 1.72, -11.2], look: [-4.0, 2.75, -11.35] },
+    anchor: [-4.0, 2.74, -13.02],
+    camFocus: { pos: [0.85, 1.72, -11.42], look: [-4.0, 2.74, -11.42] },
     meshes: [wallProj],
     action: { type: "drawer", view: "theme-live", location: "年度主題與主日午堂直播" }
   });
@@ -822,15 +934,8 @@ export function buildChurchWorld(scene, mats) {
   for (let i = 0; i <= 5; i++) {
     box(0.045, 0.96, 0.46, mats.darkWalnut, 12.82 + i * 1.152, 1.34, -8.78, root);
   }
-  // Pure tight book-spine rows recessed neatly inside the 2 open horizontal shelves!
-  const booksTopRow = new THREE.Mesh(new THREE.PlaneGeometry(5.68, 0.4), mats.booksRowTop);
-  booksTopRow.rotation.y = Math.PI;
-  booksTopRow.position.set(15.7, 1.57, -8.92);
-  root.add(booksTopRow);
-  const booksBotRow = new THREE.Mesh(new THREE.PlaneGeometry(5.68, 0.4), mats.booksRowBot);
-  booksBotRow.rotation.y = Math.PI;
-  booksBotRow.position.set(15.7, 1.11, -8.92);
-  root.add(booksBotRow);
+  // 100% Pure 3D Library Hardcover Books neatly arranged inside the 5 walnut bays (zero photo mismatch!)
+  const book3DMeshes = buildPure3DBookRows(15.7, 0.90, -8.78, 5, 5.76, mats, root);
 
   // Overhead sliding fellowship storage cabinets (y = 1.82 to 2.86) with metal sliding knobs
   const fellowshipOverhead = box(5.8, 1.04, 0.54, mats.darkWalnut, 15.7, 2.34, -8.78, root);
@@ -879,7 +984,7 @@ export function buildChurchWorld(scene, mats) {
     subtitle: "各系列 · 圖書館借閱",
     anchor: [16.5, 1.52, -9.15],
     camFocus: { pos: [14.3, 1.62, -11.3], look: [17.4, 1.45, -9.2] },
-    meshes: [libLower, libMiddleBack, booksTopRow, booksBotRow],
+    meshes: [libLower, libMiddleBack, ...book3DMeshes],
     action: { type: "drawer", view: "courses", location: "神學及聖經課程 · 圖書館借閱" }
   });
 
