@@ -40,6 +40,26 @@ def extract_drive_file_id(url: str) -> str:
     return ""
 
 
+def extract_youtube_id(url: str) -> str:
+    if not url:
+        return ""
+    for pat in [
+        r"(?:youtube\.com/watch\?[^#\s]*v=|youtu\.be/|youtube\.com/embed/|youtube\.com/live/|youtube\.com/shorts/)([A-Za-z0-9_-]{11})",
+    ]:
+        m = re.search(pat, url)
+        if m:
+            return m.group(1)
+    return ""
+
+
+def normalize_date_str(raw: str) -> str:
+    raw = (raw or "").strip()
+    m = re.match(r"^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$", raw)
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    return raw
+
+
 def fetch_sheet_tab_csv(sheet_id: str, tab_name: str) -> list[dict[str, str]]:
     encoded_tab = urllib.parse.quote(tab_name)
     url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet={encoded_tab}"
@@ -111,6 +131,7 @@ def main() -> int:
     extra_bulletins = []
     extra_news = []
     extra_sermons = []
+    extra_devotionals = []
     urgent_notice = {"enabled": False, "badge": "特別通告", "text": ""}
 
     # 1. 每週程序表
@@ -186,7 +207,56 @@ def main() -> int:
     except Exception as exc:
         print(f"[warn] Tab 崇拜講題 skipped: {exc}")
 
-    # 4. 特別通告（例如打風／黑雨／特別聚會安排）
+    # 4. 靈修及課程（釋經靈修文章 ／ 神學及聖經課程 YouTube 影片）
+    try:
+        dev_rows = fetch_sheet_tab_csv(sheet_id, "靈修及課程")
+        # Defensive header check: Google gviz falls back to Tab 1 if "靈修及課程" hasn't been created yet!
+        dev_keys = set(dev_rows[0].keys()) if dev_rows else set()
+        if dev_keys & {"系列名稱", "分類", "YouTube 影片連結", "文章內容"}:
+            for idx, row in enumerate(dev_rows):
+                date_str = normalize_date_str(row.get("發佈日期") or row.get("日期") or "")
+                category = (row.get("分類") or "").strip()
+                series_name = (row.get("系列名稱") or "").strip()
+                title = (row.get("標題") or "").strip()
+                yt_url = (row.get("YouTube 影片連結") or row.get("影片連結") or "").strip()
+                content = (row.get("文章內容") or row.get("內容") or "").strip()
+                if not title or "（範例" in title or "（範例" in date_str or "（範例" in series_name:
+                    continue
+                yt_id = extract_youtube_id(yt_url)
+                is_course = ("課程" in category or "神學" in category or "查經" in category) or (
+                    not category and bool(yt_id) and not content
+                )
+                kind = "course" if is_course else "devotional"
+                tags = [series_name] if series_name else (["神學及聖經課程"] if is_course else ["釋經靈修"])
+                yt_html = (
+                    f'<p><iframe src="https://www.youtube.com/embed/{html.escape(yt_id)}" '
+                    f'title="{html.escape(title)}" loading="lazy" allowfullscreen></iframe></p>'
+                    if yt_id
+                    else ""
+                )
+                body_html = "".join(
+                    f"<p>{html.escape(line)}</p>" for line in content.splitlines() if line.strip()
+                )
+                plain_excerpt = re.sub(r"\s+", " ", content).strip()[:160]
+                extra_devotionals.append(
+                    {
+                        "id": f"gs-dev-{idx + 1}-{date_str}",
+                        "title": title,
+                        "date": date_str or str(datetime.date.today()),
+                        "tags": tags,
+                        "kind": kind,
+                        "hasVideo": bool(yt_id),
+                        "youtubeIds": [yt_id] if yt_id else [],
+                        "excerpt": plain_excerpt,
+                        "html": yt_html + body_html,
+                    }
+                )
+        else:
+            print("[info] Tab 靈修及課程 not created in Google Sheet yet; skipped safely.")
+    except Exception as exc:
+        print(f"[warn] Tab 靈修及課程 skipped: {exc}")
+
+    # 5. 特別通告（例如打風／黑雨／特別聚會安排）
     try:
         for row in fetch_sheet_tab_csv(sheet_id, "特別通告"):
             status = (row.get("是否顯示") or "").strip()
@@ -204,11 +274,12 @@ def main() -> int:
         "extraBulletins": extra_bulletins,
         "extraNews": extra_news,
         "extraSermons": extra_sermons,
+        "extraDevotionals": extra_devotionals,
     }
     LIVE_JSON_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"Sync complete: bulletins={len(extra_bulletins)}, news={len(extra_news)}, "
-        f"sermons={len(extra_sermons)}, urgent={urgent_notice['enabled']}"
+        f"sermons={len(extra_sermons)}, devotionals={len(extra_devotionals)}, urgent={urgent_notice['enabled']}"
     )
     return 0
 

@@ -222,7 +222,28 @@ async function loadData() {
 
 async function ensureDevotionals() {
   if (state.devotionals) return state.devotionals;
-  state.devotionals = await fetch("./data/devotionals.json").then((r) => r.json());
+  const data = await fetch("./data/devotionals.json").then((r) => r.json());
+  const extras = state.live?.extraDevotionals;
+  if (Array.isArray(extras) && extras.length) {
+    const seen = new Set(data.items.map((it) => `${it.title}|${it.date}`));
+    const fresh = extras.filter((it) => !seen.has(`${it.title}|${it.date}`));
+    if (fresh.length) {
+      data.items = fresh.concat(data.items).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const seriesMap = new Map(data.series.map((s) => [s.name, s]));
+      for (const it of fresh) {
+        for (const tag of it.tags || []) {
+          if (seriesMap.has(tag)) {
+            seriesMap.get(tag).count += 1;
+          } else {
+            const newSr = { name: tag, count: 1, kind: it.kind || "devotional" };
+            data.series.unshift(newSr);
+            seriesMap.set(tag, newSr);
+          }
+        }
+      }
+    }
+  }
+  state.devotionals = data;
   return state.devotionals;
 }
 
