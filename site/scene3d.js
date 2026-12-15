@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261215r8";
-import { buildChurchWorld } from "./rooms3d.js?v=20261215r8";
+import { createMaterials } from "./materials3d.js?v=20261215r9";
+import { buildChurchWorld } from "./rooms3d.js?v=20261215r9";
 
 function isPortraitView() {
   return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
@@ -432,10 +432,10 @@ export class ChurchScene3D {
 
         // Photo-style 1:1 drag: swiping RIGHT (dx > 0) turns camera LEFT (+yaw) -> shows MORE of the LEFT side!
         const isTouch = e.pointerType === "touch";
-        const sensX = isTouch ? 0.0042 : 0.0028;
-        const sensY = isTouch ? 0.0026 : 0.0018;
-        const maxYaw = isTouch ? 1.15 : 0.72;
-        const maxPitch = isTouch ? 0.38 : 0.26;
+        const sensX = isTouch ? 0.004 : 0.0028;
+        const sensY = isTouch ? 0.0016 : 0.0018;
+        const maxYaw = isTouch ? 0.95 : 0.72;
+        const maxPitch = isTouch ? 0.16 : 0.24;
         const stepYaw = dx * sensX;
         const stepPitch = dy * sensY;
         this.targetYaw = Math.max(-maxYaw, Math.min(maxYaw, this.targetYaw + stepYaw));
@@ -546,8 +546,8 @@ export class ChurchScene3D {
 
       const pt = (portrait && hs.mobileAnchor) ? hs.mobileAnchor : hs.anchor;
       tempV.copy(pt).project(this.camera);
-      // Behind camera or far outside view
-      if (tempV.z > 1 || tempV.x < -1.16 || tempV.x > 1.16 || tempV.y < -1.12 || tempV.y > 1.12) {
+      // Behind camera or scrolled cleanly outside screen bounds (never pile up at edges when panning!)
+      if (tempV.z > 1 || tempV.x < -1.04 || tempV.x > 1.04 || tempV.y < -1.04 || tempV.y > 1.04) {
         el.style.opacity = "0";
         el.style.pointerEvents = "none";
         continue;
@@ -555,9 +555,9 @@ export class ChurchScene3D {
 
       let sx = (tempV.x * 0.5 + 0.5) * w;
       const sy = (-tempV.y * 0.5 + 0.5) * h;
-      // On portrait phones, gently clamp horizontal position so NO pin text is ever half-sliced at screen edges!
-      if (portrait) {
-        const halfW = (el.offsetWidth || 96) / 2 + 8;
+      // Only gently keep pins inside edges at resting center view; while panning, pins track 100% true 3D position!
+      if (portrait && Math.abs(this.pointerYaw) < 0.06 && Math.abs(this.zoomOffset) < 2) {
+        const halfW = (el.offsetWidth || 92) / 2 + 6;
         sx = Math.max(halfW, Math.min(w - halfW, sx));
       }
       el.style.left = `${sx.toFixed(1)}px`;
@@ -589,8 +589,8 @@ export class ChurchScene3D {
 
     // Apply smooth photo-gallery inertia on touch release + damped micro-look & pinch-zoom
     if (!this.isDragging && (Math.abs(this.velYaw) > 0.0002 || Math.abs(this.velPitch) > 0.0002)) {
-      this.targetYaw = Math.max(-1.15, Math.min(1.15, this.targetYaw + this.velYaw));
-      this.targetPitch = Math.max(-0.38, Math.min(0.38, this.targetPitch + this.velPitch));
+      this.targetYaw = Math.max(-0.95, Math.min(0.95, this.targetYaw + this.velYaw));
+      this.targetPitch = Math.max(-0.16, Math.min(0.16, this.targetPitch + this.velPitch));
       this.velYaw *= 0.90;
       this.velPitch *= 0.90;
     }

@@ -599,13 +599,13 @@ export function buildChurchWorld(scene, mats) {
   /* ========================================================================
      ZONE 1: MALL CORRIDOR & L304 FULL-GLASS STOREFRONT (Zero Z-Fighting!)
      ======================================================================== */
-  const mallFloor = new THREE.Mesh(new THREE.PlaneGeometry(14, 7.5), mats.mallFloor);
+  const mallFloor = new THREE.Mesh(new THREE.PlaneGeometry(28, 18), mats.mallFloor);
   mallFloor.rotation.x = -Math.PI / 2;
-  mallFloor.position.set(1.2, 0, 3.75);
+  mallFloor.position.set(1.2, 0, 9.0);
   mallFloor.receiveShadow = true;
   root.add(mallFloor);
 
-  box(14, 0.25, 7.5, mats.warmWall, 1.2, 3.16, 3.75, root);
+  box(28, 0.25, 18, mats.warmWall, 1.2, 3.16, 9.0, root);
   box(11.4, 0.58, 0.36, mats.whiteWall, 1.2, 2.75, 0.24, root);
 
   // Cleanly separated mall columns strictly in front of glass (back face z = +0.08, strictly clear of interior walls!)
@@ -1083,14 +1083,14 @@ export function buildChurchWorld(scene, mats) {
   tapCurve.rotation.y = Math.PI / 2;
   root.add(tapCurve);
 
-  // "會友預約場地" hotspot moved onto the long fellowship table cleanly BELOW "各團契及小組" (so desktop & mobile see it immediately!)
+  // "會友預約場地" hotspot positioned cleanly on the long table BELOW "各團契及小組" and WELL ABOVE bottom HUD hint!
   registerHotspot({
     id: "activity-room-booking",
     station: 3,
     title: "會友預約場地",
     subtitle: "密碼登入 · 場地借用",
-    anchor: [15.15, 0.88, -11.35],
-    mobileAnchor: [14.85, 0.82, -11.35],
+    anchor: [15.72, 1.04, -11.35],
+    mobileAnchor: [15.55, 1.0, -11.35],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.6, 1.0, -11.35] },
     meshes: [sinkRim, sinkBasin, tapBase, tapCurve],
     action: { type: "drawer", view: "booking", location: "會友預約場地" }
@@ -1167,14 +1167,14 @@ export function buildChurchWorld(scene, mats) {
     box(0.03, 0.03, 0.04, mats.metalSilver, 13.55 + i * 1.42, 1.94, -9.06, root);
   }
 
-  // Single clean "各團契及小組" hotspot (raised slightly above "會友預約場地" on the long table!)
+  // Single clean "各團契及小組" hotspot (raised neatly above "會友預約場地" on the long table!)
   registerHotspot({
     id: "library-fellowship-table",
     station: 3,
     title: "各團契及小組",
     subtitle: "",
-    anchor: [15.68, 1.24, -11.35],
-    mobileAnchor: [15.68, 1.28, -11.35],
+    anchor: [16.05, 1.38, -11.35],
+    mobileAnchor: [16.05, 1.38, -11.35],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.8, 1.25, -10.2] },
     meshes: [ltTop1, ltTop2, fellowshipOverhead, ...chairMeshes],
     action: { type: "drawer", view: "fellowships", location: "各團契及小組" }

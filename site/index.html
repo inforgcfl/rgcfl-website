@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261215r8" />
+  <link rel="stylesheet" href="./styles.css?v=20261215r9" />
   <script>
     (function () {
       try {
@@ -49,8 +49,9 @@
 
     <div id="urgent-banner" class="hud-urgent" role="region" aria-label="特別聚會通告" hidden></div>
 
-    <button type="button" id="vinyl-btn" class="vinyl-btn" aria-label="播放或暫停背景詩歌《獻呈銘恩祭》" aria-pressed="false" title="開關背景詩歌">
+    <button type="button" id="vinyl-btn" class="vinyl-btn" aria-label="播放或暫停背景詩歌《獻呈銘恩祭》" aria-pressed="false" title="點擊播放／暫停背景音樂">
       <div class="vinyl-disc"></div>
+      <span class="vinyl-label" aria-hidden="true">音樂</span>
       <svg class="vinyl-tonearm" viewBox="0 0 24 34" fill="none" aria-hidden="true">
         <circle cx="18" cy="6" r="4" fill="#D9D2C5" stroke="#5A5147" stroke-width="1.2" />
         <path d="M18 6 L13 24 L8 28" stroke="#E5DDD0" stroke-width="2.2" stroke-linecap="round" />
@@ -100,6 +101,6 @@
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast-live" aria-live="polite" style="position:fixed; bottom:84px; right:20px; z-index:999; pointer-events:none;"></div>
 
-  <script type="module" src="./app.js?v=20261215r8"></script>
+  <script type="module" src="./app.js?v=20261215r9"></script>
 </body>
 </html>

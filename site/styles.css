@@ -267,12 +267,12 @@ p {
   display: none;
 }
 
-/* Spinning Vinyl Record Button (arshkhachatrian.com homage — pure visual icon) */
+/* Spinning Vinyl Record Button with crisp upright "音樂" center label */
 .vinyl-btn {
   pointer-events: auto;
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -288,17 +288,31 @@ p {
 }
 
 .vinyl-disc {
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 50%, #FAF8F4 0 8%, #D89B3C 9% 29%, #161413 30% 32%, transparent 33%),
+    radial-gradient(circle at 50% 50%, #E7AE4B 0 38%, #161413 39% 41%, transparent 42%),
     repeating-radial-gradient(circle at 50% 50%, #1D1B1A 0 2px, #2B2826 2px 4px);
   border: 1.5px solid rgba(255, 255, 255, 0.35);
   position: relative;
   overflow: hidden;
   animation: vinylSpin 5.5s linear infinite;
   animation-play-state: paused;
+}
+
+.vinyl-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #1F170E;
+  pointer-events: none;
+  text-shadow: 0 1px 0 rgba(255, 245, 220, 0.55);
 }
 
 /* Subtle diagonal vinyl sheen */
