@@ -234,17 +234,25 @@ def main() -> None:
             sermon_index[key]["youtubeUrl"] = s["youtubeUrl"]
     sermons = sorted(sermon_index.values(), key=lambda x: x["date"], reverse=True)
 
-    # 3. Parse Fellowships from [124] 團契/小組
-    fellowships = []
-    f_rows = re.findall(
-        r"<tr[^>]*>(.*?)</tr>",
-        pages_by_id[124]["content"]["rendered"],
-        flags=re.S | re.I,
-    )
-    for r in f_rows:
-        cells = [strip_tags(c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r, flags=re.S | re.I)]
-        if len(cells) >= 2 and cells[0] and cells[0] != "團契/小組":
-            fellowships.append({"name": cells[0], "audience": cells[1]})
+    # 3. Curated & up-to-date Fellowships list (ordered cleanly by life stage)
+    fellowships = [
+        {"name": "基督少年軍 393 分隊", "audience": "中學生"},
+        {"name": "耶果團", "audience": "初中"},
+        {"name": "耶青團", "audience": "高中至大專"},
+        {"name": "唯團", "audience": "初職"},
+        {"name": "以勒團契", "audience": "職青"},
+        {"name": "Doulos 忠僕團", "audience": "初職至初婚"},
+        {"name": "迦密團契", "audience": "已婚人士"},
+        {"name": "YC 小組", "audience": "已婚人士"},
+        {"name": "家愛團契", "audience": "已婚人士"},
+        {"name": "香柏樹團契", "audience": "已婚人士"},
+        {"name": "多加團契", "audience": "在職女士"},
+        {"name": "姊妹組", "audience": "在職女士"},
+        {"name": "樂靈團契", "audience": "婦女"},
+        {"name": "兄 ZONE 團契", "audience": "男士"},
+        {"name": "老友記天地", "audience": "長者"},
+        {"name": "精靈團契", "audience": "盛愛之家舍友"},
+    ]
 
     # 4. Parse Original Hymns ([435] + 7 hymn pages)
     hymn_ids = [1010, 680, 677, 673, 668, 664, 640]

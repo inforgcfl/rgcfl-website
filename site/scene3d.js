@@ -120,15 +120,24 @@ export class ChurchScene3D {
     this.camPos = STATIONS[0].pos.clone();
     this.camLook = STATIONS[0].look.clone();
 
-    // Micro-look offset (mouse hover + drag pan)
+    // Micro-look offset (desktop mouse parallax + mobile photo-style 1:1 pan, inertia & pinch-to-zoom)
     this.pointerYaw = 0;
     this.pointerPitch = 0;
     this.targetYaw = 0;
     this.targetPitch = 0;
+    this.velYaw = 0;
+    this.velPitch = 0;
+    this.zoomOffset = 0;
+    this.targetZoomOffset = 0;
+    this.baseFov = 56;
+    this.activePointers = new Map();
+    this.lastPinchDist = null;
+    this.lastTapTime = 0;
     this.isDragging = false;
+    this.dragMoved = false;
+    this.dragPointerType = "mouse";
     this.dragStartX = 0;
     this.dragStartY = 0;
-    this.dragMoved = false;
 
     // Door animation targets
     this.doorState = {
@@ -186,7 +195,8 @@ export class ChurchScene3D {
 
   _syncFovForAspect(aspect) {
     // Slightly wider FOV so both left counter & right scrolls fit comfortably across screens
-    this.camera.fov = aspect < 0.85 ? 70 : aspect < 1.2 ? 62 : 56;
+    this.baseFov = aspect < 0.85 ? 70 : aspect < 1.2 ? 62 : 56;
+    this.camera.fov = Math.max(34, Math.min(80, this.baseFov + this.zoomOffset));
     this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
   }
@@ -324,6 +334,9 @@ export class ChurchScene3D {
     this.isTransitioning = true;
     this.targetYaw = 0;
     this.targetPitch = 0;
+    this.velYaw = 0;
+    this.velPitch = 0;
+    this.targetZoomOffset = 0;
 
     // Update target door openings along the journey
     this.doorState.entrance = clamped >= 1 || fromIdx >= 1 ? 1 : 0;
@@ -343,15 +356,45 @@ export class ChurchScene3D {
       this.renderer.setSize(w, h);
     });
 
-    // Pointer hover + drag micro-look + 3D object raycast click
+    // Photo-viewer style touch pan (1:1 finger tracking + inertia + 2-finger pinch zoom) + desktop mouse parallax
     this.container.addEventListener("pointerdown", (e) => {
+      if (e.target !== this.renderer.domElement) return;
+      this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+      this.dragPointerType = e.pointerType || "mouse";
+      if (this.activePointers.size === 2) {
+        // Start 2-finger pinch-to-zoom
+        const pts = Array.from(this.activePointers.values());
+        this.lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        this.isDragging = false;
+        this.dragMoved = true;
+        return;
+      }
       this.isDragging = true;
       this.dragMoved = false;
+      this.velYaw = 0;
+      this.velPitch = 0;
       this.dragStartX = e.clientX;
       this.dragStartY = e.clientY;
     });
 
     window.addEventListener("pointermove", (e) => {
+      if (this.activePointers.has(e.pointerId)) {
+        this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+      }
+
+      // 2-finger pinch-to-zoom (just like zooming a photo on mobile!)
+      if (this.activePointers.size === 2) {
+        const pts = Array.from(this.activePointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (this.lastPinchDist !== null) {
+          const delta = dist - this.lastPinchDist;
+          this.targetZoomOffset = Math.max(-30, Math.min(8, this.targetZoomOffset - delta * 0.11));
+        }
+        this.lastPinchDist = dist;
+        this.dragMoved = true;
+        return;
+      }
+
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
       const ny = -(e.clientY / window.innerHeight) * 2 + 1;
 
@@ -359,28 +402,47 @@ export class ChurchScene3D {
         const dx = e.clientX - this.dragStartX;
         const dy = e.clientY - this.dragStartY;
         if (Math.hypot(dx, dy) > 6) this.dragMoved = true;
-        this.targetYaw = Math.max(-0.62, Math.min(0.62, this.targetYaw - dx * 0.0026));
-        this.targetPitch = Math.max(-0.24, Math.min(0.24, this.targetPitch - dy * 0.0018));
+
+        // Photo-style 1:1 drag: swiping right pulls the left side into view (scene moves WITH finger!)
+        const isTouch = e.pointerType === "touch";
+        const sensX = isTouch ? 0.0036 : 0.0028;
+        const sensY = isTouch ? 0.0024 : 0.0018;
+        const maxYaw = isTouch ? 0.96 : 0.72;
+        const maxPitch = isTouch ? 0.36 : 0.26;
+        const stepYaw = dx * sensX;
+        const stepPitch = dy * sensY;
+        this.targetYaw = Math.max(-maxYaw, Math.min(maxYaw, this.targetYaw + stepYaw));
+        this.targetPitch = Math.max(-maxPitch, Math.min(maxPitch, this.targetPitch + stepPitch));
+        if (isTouch) {
+          this.velYaw = stepYaw * 0.65;
+          this.velPitch = stepPitch * 0.65;
+        }
         this.dragStartX = e.clientX;
         this.dragStartY = e.clientY;
-      } else {
-        // Gentle parallax micro-look on desktop mouse move
-        this.targetYaw = -nx * 0.22;
-        this.targetPitch = ny * 0.1;
+      } else if (e.pointerType === "mouse") {
+        // Gentle parallax micro-look ONLY on desktop mouse hover (never snaps mobile touch back!)
+        this.targetYaw = -nx * 0.2;
+        this.targetPitch = ny * 0.09;
       }
 
-      // Hover cursor check
-      this.pointerNdc.set(nx, ny);
-      this.raycaster.setFromCamera(this.pointerNdc, this.camera);
-      const hits = this.raycaster.intersectObjects(this.clickableMeshes, false);
-      const validHit = hits.find((hit) => {
-        const hs = this.hotspots.find((h) => h.id === hit.object.userData.hotspotId);
-        return hs && hs.station === this.currentStation;
-      });
-      this.container.classList.toggle("is-hovering-hotspot", Boolean(validHit));
+      if (e.pointerType === "mouse") {
+        // Hover cursor check on desktop
+        this.pointerNdc.set(nx, ny);
+        this.raycaster.setFromCamera(this.pointerNdc, this.camera);
+        const hits = this.raycaster.intersectObjects(this.clickableMeshes, false);
+        const validHit = hits.find((hit) => {
+          const hs = this.hotspots.find((h) => h.id === hit.object.userData.hotspotId);
+          return hs && hs.station === this.currentStation;
+        });
+        this.container.classList.toggle("is-hovering-hotspot", Boolean(validHit));
+      }
     });
 
-    window.addEventListener("pointerup", (e) => {
+    const handlePointerEnd = (e) => {
+      this.activePointers.delete(e.pointerId);
+      if (this.activePointers.size < 2) {
+        this.lastPinchDist = null;
+      }
       if (!this.isDragging) return;
       this.isDragging = false;
       if (this.dragMoved || e.target !== this.renderer.domElement) return;
@@ -390,15 +452,32 @@ export class ChurchScene3D {
       this.pointerNdc.set(nx, ny);
       this.raycaster.setFromCamera(this.pointerNdc, this.camera);
       const hits = this.raycaster.intersectObjects(this.clickableMeshes, false);
+      let triggered = false;
       for (const hit of hits) {
         const hid = hit.object.userData.hotspotId;
         const hs = this.hotspots.find((h) => h.id === hid);
         if (hs && hs.station === this.currentStation) {
           this.triggerHotspot(hid);
+          triggered = true;
           break;
         }
       }
-    });
+      // Double-tap empty space on mobile smoothly resets photo pan & zoom
+      if (!triggered && e.pointerType === "touch") {
+        const now = performance.now();
+        if (now - this.lastTapTime < 320) {
+          this.targetYaw = 0;
+          this.targetPitch = 0;
+          this.targetZoomOffset = 0;
+          this.velYaw = 0;
+          this.velPitch = 0;
+        }
+        this.lastTapTime = now;
+      }
+    };
+
+    window.addEventListener("pointerup", handlePointerEnd);
+    window.addEventListener("pointercancel", handlePointerEnd);
   }
 
   _updateDoors() {
@@ -474,9 +553,21 @@ export class ChurchScene3D {
       this.camLook.lerp(st.look, 0.07);
     }
 
-    // Apply damped micro-look rotation around camera position
-    this.pointerYaw += (this.targetYaw - this.pointerYaw) * 0.08;
-    this.pointerPitch += (this.targetPitch - this.pointerPitch) * 0.08;
+    // Apply smooth photo-gallery inertia on touch release + damped micro-look & pinch-zoom
+    if (!this.isDragging && (Math.abs(this.velYaw) > 0.0002 || Math.abs(this.velPitch) > 0.0002)) {
+      this.targetYaw = Math.max(-0.96, Math.min(0.96, this.targetYaw + this.velYaw));
+      this.targetPitch = Math.max(-0.36, Math.min(0.36, this.targetPitch + this.velPitch));
+      this.velYaw *= 0.90;
+      this.velPitch *= 0.90;
+    }
+    this.pointerYaw += (this.targetYaw - this.pointerYaw) * 0.14;
+    this.pointerPitch += (this.targetPitch - this.pointerPitch) * 0.14;
+
+    if (Math.abs(this.targetZoomOffset - this.zoomOffset) > 0.02) {
+      this.zoomOffset += (this.targetZoomOffset - this.zoomOffset) * 0.14;
+      this.camera.fov = Math.max(34, Math.min(80, this.baseFov + this.zoomOffset));
+      this.camera.updateProjectionMatrix();
+    }
 
     this.camera.position.copy(this.camPos);
     const dir = new THREE.Vector3().subVectors(this.camLook, this.camPos);

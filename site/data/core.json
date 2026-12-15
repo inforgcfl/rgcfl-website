@@ -63,27 +63,35 @@
   ],
   "fellowships": [
     {
-      "name": "老友記天地",
-      "audience": "長者"
+      "name": "基督少年軍 393 分隊",
+      "audience": "中學生"
     },
     {
-      "name": "兄ZONE團契",
-      "audience": "男士"
+      "name": "耶果團",
+      "audience": "初中"
     },
     {
-      "name": "樂靈團契",
-      "audience": "婦女"
+      "name": "耶青團",
+      "audience": "高中至大專"
     },
     {
-      "name": "多加團契",
-      "audience": "在職女士"
+      "name": "唯團",
+      "audience": "初職"
+    },
+    {
+      "name": "以勒團契",
+      "audience": "職青"
+    },
+    {
+      "name": "Doulos 忠僕團",
+      "audience": "初職至初婚"
     },
     {
       "name": "迦密團契",
       "audience": "已婚人士"
     },
     {
-      "name": "YC小組",
+      "name": "YC 小組",
       "audience": "已婚人士"
     },
     {
@@ -91,32 +99,32 @@
       "audience": "已婚人士"
     },
     {
-      "name": "以勒團契",
-      "audience": "職青"
+      "name": "香柏樹團契",
+      "audience": "已婚人士"
     },
     {
-      "name": "Doulos忠僕團",
-      "audience": "大專至初職"
+      "name": "多加團契",
+      "audience": "在職女士"
     },
     {
-      "name": "唯衪小組",
-      "audience": "初職"
+      "name": "姊妹組",
+      "audience": "在職女士"
     },
     {
-      "name": "唯基小組",
-      "audience": "大專至初職"
+      "name": "樂靈團契",
+      "audience": "婦女"
     },
     {
-      "name": "耶青團",
-      "audience": "初中至高中"
+      "name": "兄 ZONE 團契",
+      "audience": "男士"
+    },
+    {
+      "name": "老友記天地",
+      "audience": "長者"
     },
     {
       "name": "精靈團契",
       "audience": "盛愛之家舍友"
-    },
-    {
-      "name": "基督少年軍",
-      "audience": "學生"
     }
   ],
   "weatherRules": [

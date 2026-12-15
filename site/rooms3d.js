@@ -1066,8 +1066,8 @@ export function buildChurchWorld(scene, mats) {
   box(3.54, 0.88, 0.65, mats.darkWalnut, 15.1, 0.44, -13.75, root);
   box(3.58, 0.045, 0.68, mats.metalSilver, 15.1, 0.895, -13.74, root);
   // Inset stainless steel sink basin (neatly inside countertop bounds, placed right beside fridge at x = 16.32!)
-  box(0.56, 0.018, 0.40, mats.sinkSteel, 16.32, 0.922, -13.76, root);
-  box(0.46, 0.022, 0.30, mats.metalDark, 16.32, 0.924, -13.76, root);
+  const sinkRim = box(0.56, 0.018, 0.40, mats.sinkSteel, 16.32, 0.922, -13.76, root);
+  const sinkBasin = box(0.46, 0.022, 0.30, mats.metalDark, 16.32, 0.924, -13.76, root);
   const tapBase = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.026, 0.25, 12), mats.sinkSteel);
   tapBase.position.set(16.32, 1.04, -13.98);
   root.add(tapBase);
@@ -1075,6 +1075,18 @@ export function buildChurchWorld(scene, mats) {
   tapCurve.position.set(16.32, 1.16, -13.90);
   tapCurve.rotation.y = Math.PI / 2;
   root.add(tapCurve);
+
+  // "會友預約場地" hotspot placed cleanly BELOW the Activity Room kitchen sink!
+  registerHotspot({
+    id: "activity-room-booking",
+    station: 3,
+    title: "會友預約場地",
+    subtitle: "密碼登入 · 場地借用",
+    anchor: [16.32, 0.54, -13.38],
+    camFocus: { pos: [14.3, 1.5, -11.5], look: [16.32, 0.72, -13.6] },
+    meshes: [sinkRim, sinkBasin, tapBase, tapCurve],
+    action: { type: "drawer", view: "booking", location: "會友預約場地" }
+  });
 
   // Upper walnut pantry cabinets (ends cleanly at x = 16.15 so "CRYSTALLIZATION 凝點" is 100% unobstructed!)
   box(2.8, 0.72, 0.42, mats.darkWalnut, 14.7, 2.15, -13.86, root);

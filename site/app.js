@@ -59,6 +59,18 @@ function showToast(msg, durationMs = 2600) {
   showToast._t = setTimeout(() => { box.innerHTML = ""; }, durationMs);
 }
 
+const BOOKING_SHEET_URL =
+  "https://docs.google.com/spreadsheets/d/1C282TlsbLnOA4T0SXpAUD3kigvZ3yhVg/edit?usp=sharing&ouid=114751789047077396863&rtpof=true&sd=true";
+const BOOKING_PASS_HASH = "2066";
+
+function isBookingUnlocked() {
+  try {
+    return sessionStorage.getItem("rgcfl_booking_ok") === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
 const FRIDGE_EASTER_VERSES = [
   "🎉 哇！你打開咗雪櫃彩蛋！入面有檸檬茶、生果同蛋糕——「你們要嘗嘗主恩的滋味，便知道祂是美善！」（詩篇 34:8）",
   "🍰 叮咚！雪櫃著燈啦！多謝天父滿滿嘅恩典——「喜樂的心，乃是良藥！」（箴言 17:22）",
@@ -538,6 +550,36 @@ async function renderDrawerContent() {
     return;
   }
 
+  if (v === "booking") {
+    const unlocked = isBookingUnlocked();
+    body.innerHTML = unlocked ? `
+      <h2 id="drawer-title">會友預約場地</h2>
+      <div class="giving-card" style="border-left:4px solid #1B874B;">
+        <p style="font-weight:700;color:#146E3C;margin-bottom:0.6rem;">✓ 已完成會友密碼驗證</p>
+        <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">請點擊下方按鈕打開粉嶺堂網上場地預約表（Google Sheet 已開啟編輯權限，可直接填寫預約時段及房間）：</p>
+        <div class="btn-row" style="margin-bottom:1rem;">
+          <a href="${esc(BOOKING_SHEET_URL)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">打開「會友場地預約表」（Google Sheet）</a>
+          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 幹事查詢</a>
+        </div>
+        <button type="button" class="btn btn--subtle" id="booking-logout-btn" style="min-height:36px;padding:0.28rem 0.8rem;font-size:0.84rem;">登出預約系統</button>
+      </div>
+    ` : `
+      <h2 id="drawer-title">會友預約場地 · 密碼登入</h2>
+      <div class="giving-card">
+        <p style="color:var(--ink-secondary);margin-bottom:1rem;">本功能供粉嶺堂弟兄姊妹及同工網上預約教會房間／場地。無須輸入帳號，請直接輸入預約密碼：</p>
+        <form id="booking-login-form" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:0.85rem;">
+          <input id="booking-pass-input" type="password" inputmode="numeric" autocomplete="off" class="search-input" style="max-width:260px;" placeholder="請輸入預約密碼" required />
+          <button type="submit" class="btn btn--primary">登入並前往預約表</button>
+        </form>
+        <div id="booking-error-msg" style="color:var(--brand-crimson);font-weight:600;font-size:0.9rem;min-height:1.4em;"></div>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.75rem 0 0;">如忘記密碼或需查詢特別場地安排，歡迎 <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp 聯絡教會幹事（9659 6227）</a>。</p>
+      </div>`;
+    if (!unlocked) {
+      setTimeout(() => document.getElementById("booking-pass-input")?.focus(), 120);
+    }
+    return;
+  }
+
   if (v === "fellowships") {
     body.innerHTML = `
       <h2 id="drawer-title">各團契及小組</h2>
@@ -724,7 +766,13 @@ function syncStationHud(stationObj) {
   const roomLbl = document.getElementById("hud-room-name");
   const hintLbl = document.getElementById("hud-hint");
   if (roomLbl) roomLbl.textContent = stationObj.name;
-  if (hintLbl) hintLbl.textContent = stationObj.hint;
+  const isTouchDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  if (hintLbl) {
+    hintLbl.textContent =
+      isTouchDevice && stationObj.index > 0
+        ? "單指如睇相般拖動環視 · 雙指縮放 · 雙擊重設視角"
+        : stationObj.hint;
+  }
 
   document.querySelectorAll(".station-btn").forEach((b) => {
     b.classList.toggle("is-active", Number(b.dataset.station) === stationObj.index);
@@ -819,6 +867,11 @@ function bindUiEvents() {
     }
     const atab = e.target.closest("[data-atab]");
     if (atab) { state.aboutSubtab = atab.dataset.atab; renderDrawerContent(); return; }
+    if (e.target.closest("#booking-logout-btn")) {
+      try { sessionStorage.removeItem("rgcfl_booking_ok"); } catch (err) {}
+      renderDrawerContent();
+      return;
+    }
     const sp = e.target.closest("[data-spage]");
     if (sp && !sp.disabled) { state.sermonPage = Number(sp.dataset.spage); renderDrawerContent(); body.scrollTop = 0; return; }
     const dp = e.target.closest("[data-dpage]");
@@ -858,6 +911,23 @@ function bindUiEvents() {
       state.devotionalSeries = e.target.value;
       state.devotionalPage = 1;
       renderDrawerContent();
+    }
+  });
+
+  // Venue booking password login submit (opens Google Sheet directly inside user gesture!)
+  body?.addEventListener("submit", (e) => {
+    if (e.target.id !== "booking-login-form") return;
+    e.preventDefault();
+    const inp = document.getElementById("booking-pass-input");
+    const err = document.getElementById("booking-error-msg");
+    const val = (inp?.value || "").trim();
+    if (val === BOOKING_PASS_HASH) {
+      try { sessionStorage.setItem("rgcfl_booking_ok", "1"); } catch (ex) {}
+      window.open(BOOKING_SHEET_URL, "_blank", "noopener,noreferrer");
+      renderDrawerContent();
+    } else {
+      if (err) err.textContent = "密碼不正確，請重新輸入（或 WhatsApp 教會幹事 9659 6227 查詢）。";
+      if (inp) { inp.value = ""; inp.focus(); }
     }
   });
 }

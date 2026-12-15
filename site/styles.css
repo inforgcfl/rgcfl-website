@@ -123,6 +123,8 @@ p {
   inset: 0;
   z-index: 1;
   cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
 }
 
 #webgl-container:active {
