@@ -229,6 +229,75 @@ function buildDetailedDrumKit(x, y, z, mats, parent) {
   return meshes;
 }
 
+/* Detailed White Yamaha Digital Piano with Real Interleaved 3D Black & White Keys, Music Stand & Bench */
+function buildDetailedDigitalPiano(x, z, rotY, mats, parent) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.rotation.y = rotY;
+  const meshes = [];
+  const addBox = (w, h, d, mat, px, py, pz) => {
+    const m = box(w, h, d, mat, px, py, pz, g);
+    meshes.push(m);
+    return m;
+  };
+
+  // Console legs, side cheeks, back modesty panel & pedal rail with 3 brass pedals
+  addBox(0.05, 0.76, 0.38, mats.pianoWhiteGloss, -0.66, 0.38, -0.02);
+  addBox(0.05, 0.76, 0.38, mats.pianoWhiteGloss, 0.66, 0.38, -0.02);
+  addBox(1.28, 0.56, 0.03, mats.pianoWhiteGloss, 0, 0.44, -0.18); // Back modesty panel
+  addBox(1.28, 0.08, 0.07, mats.pianoWhiteGloss, 0, 0.07, -0.08); // Bottom pedal beam
+  for (const px of [-0.08, 0, 0.08]) {
+    addBox(0.026, 0.022, 0.08, mats.goldFoil, px, 0.07, -0.01);
+  }
+
+  // Main upper console body + raised cheek blocks + control strip
+  addBox(1.38, 0.07, 0.44, mats.pianoWhiteGloss, 0, 0.74, 0.0); // Keybed base
+  addBox(1.38, 0.14, 0.21, mats.pianoWhiteGloss, 0, 0.84, -0.115); // Rear control deck
+  addBox(0.06, 0.11, 0.23, mats.pianoWhiteGloss, -0.66, 0.82, 0.105); // Left cheek block
+  addBox(0.06, 0.11, 0.23, mats.pianoWhiteGloss, 0.66, 0.82, 0.105); // Right cheek block
+  // Subtle red felt strip behind keys
+  addBox(1.24, 0.014, 0.016, mats.poinsettiaRed, 0, 0.79, 0.002);
+
+  // Textured white keybed base + genuine 3D raised black sharp/flat keys in authentic 2+3 octave pattern!
+  const keybedTop = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.028, 0.20), mats.pianoKeysTop);
+  keybedTop.position.set(0, 0.785, 0.105);
+  keybedTop.castShadow = true;
+  g.add(keybedTop);
+  meshes.push(keybedTop);
+
+  // Individual 3D black keys (2+3 pattern across 5 octaves = 25 raised black keys!)
+  const whiteCount = 36;
+  const kw = 1.24 / whiteCount;
+  const sharpOffsets = [0, 1, 3, 4, 5];
+  for (let i = 0; i < whiteCount - 1; i++) {
+    if (sharpOffsets.includes(i % 7)) {
+      const kx = -0.62 + (i + 1) * kw;
+      addBox(kw * 0.62, 0.024, 0.125, mats.metalDark, kx, 0.808, 0.068);
+    }
+  }
+
+  // Angled white music rest + open sheet music hymnal
+  const musicRest = addBox(0.54, 0.24, 0.018, mats.pianoWhiteGloss, 0, 1.01, -0.14);
+  musicRest.rotation.x = -0.24;
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.24), mats.sheetMusic);
+  sheet.position.set(0, 1.02, -0.125);
+  sheet.rotation.x = -0.24;
+  g.add(sheet);
+  meshes.push(sheet);
+
+  // Matching white console piano bench with cream cushion in front (+Z) of keyboard
+  addBox(0.72, 0.06, 0.34, mats.sofaCream, 0, 0.49, 0.56);
+  addBox(0.70, 0.05, 0.32, mats.pianoWhiteGloss, 0, 0.44, 0.56);
+  for (const bx of [-0.31, 0.31]) {
+    for (const bz of [0.43, 0.69]) {
+      addBox(0.04, 0.42, 0.04, mats.pianoWhiteGloss, bx, 0.21, bz);
+    }
+  }
+
+  parent.add(g);
+  return meshes;
+}
+
 export function buildChurchWorld(scene, mats) {
   const root = new THREE.Group();
   scene.add(root);
@@ -368,7 +437,7 @@ export function buildChurchWorld(scene, mats) {
     station: 1,
     title: "銘恩園服務中心",
     subtitle: "社工接待 · Facebook 專頁",
-    anchor: [-1.72, 1.98, -4.65],
+    anchor: [-1.78, 0.85, -3.15],
     camFocus: { pos: [-0.25, 1.56, -1.35], look: [-1.72, 1.44, -4.3] },
     meshes: [swFront, swSide, centerWallPlaqueBox, centerWallPlaqueFace, ...socialWorker.group.children],
     action: { type: "drawer", view: "mingen", location: "銘恩園服務中心" }
@@ -388,7 +457,7 @@ export function buildChurchWorld(scene, mats) {
     station: 1,
     title: "奉獻方法",
     subtitle: "轉數快 · 銀行 · 支票",
-    anchor: [1.02, 1.25, -4.85],
+    anchor: [1.02, 1.56, -4.85],
     camFocus: { pos: [0.65, 1.48, -3.15], look: [1.02, 0.95, -4.92] },
     meshes: [offerStand, offerBox],
     action: { type: "drawer", view: "giving", location: "奉獻方法" }
@@ -411,7 +480,7 @@ export function buildChurchWorld(scene, mats) {
     station: 1,
     title: "崇拜程序表",
     subtitle: "聚會時間 · 表格",
-    anchor: [2.08, 1.04, -3.35],
+    anchor: [2.08, 0.44, -3.02],
     camFocus: { pos: [0.7, 1.55, -1.85], look: [2.08, 0.8, -3.45] },
     meshes: [...recDesk.children, bulletinSheet1, bulletinSheet2],
     action: { type: "drawer", view: "bulletins", location: "崇拜程序表及聚會時間" }
@@ -485,23 +554,23 @@ export function buildChurchWorld(scene, mats) {
   box(0.05, 2.1, 0.85, mats.warmTanPartition, -1.07, 1.05, -6.9, root);
   box(0.05, 2.1, 0.85, mats.warmTanPartition, 0.47, 1.05, -6.9, root);
 
-  // Frosted Sage Glass Double Doors with Real Cross-Shaped Black Metal Handles (打橫＋打直交錯十字架型)
+  // Frosted Sage Glass Double Doors — SINGLE centered vertical black bar + horizontal push bar forming one clean cross (matching 20261215_123328.jpg!)
   const frostedLeftPivot = new THREE.Group();
   frostedLeftPivot.position.set(-1.08, 0, -8.4);
   root.add(frostedLeftPivot);
   const flGlass = box(0.76, 2.38, 0.045, mats.frostedSageGlass, 0.38, 1.19, 0, frostedLeftPivot);
-  // Horizontal push bar on corridor (+Z) side + Tall vertical pull handle intersecting it on sanctuary (-Z) side
-  const flBarH = box(0.56, 0.036, 0.045, mats.metalDark, 0.44, 1.06, 0.045, frostedLeftPivot);
-  const flBarV = box(0.036, 1.08, 0.045, mats.metalDark, 0.64, 0.92, -0.045, frostedLeftPivot);
-  box(0.06, 0.06, 0.07, mats.metalDark, 0.04, 2.36, 0, frostedLeftPivot); // Top pivot clamp
-  box(0.06, 0.06, 0.07, mats.metalDark, 0.04, 0.03, 0, frostedLeftPivot); // Bottom pivot clamp
+  // Horizontal bar extending across left leaf + SINGLE vertical bar along center meeting edge!
+  const flBarH = box(0.46, 0.036, 0.042, mats.metalDark, 0.51, 1.06, 0.044, frostedLeftPivot);
+  const flBarV = box(0.038, 1.24, 0.046, mats.metalDark, 0.735, 0.82, 0.044, frostedLeftPivot);
+  box(0.06, 0.06, 0.07, mats.metalDark, 0.04, 2.36, 0, frostedLeftPivot);
+  box(0.06, 0.06, 0.07, mats.metalDark, 0.04, 0.03, 0, frostedLeftPivot);
 
   const frostedRightPivot = new THREE.Group();
   frostedRightPivot.position.set(0.48, 0, -8.4);
   root.add(frostedRightPivot);
   const frGlass = box(0.76, 2.38, 0.045, mats.frostedSageGlass, -0.38, 1.19, 0, frostedRightPivot);
-  const frBarH = box(0.56, 0.036, 0.045, mats.metalDark, -0.44, 1.06, 0.045, frostedRightPivot);
-  const frBarV = box(0.036, 1.08, 0.045, mats.metalDark, -0.64, 0.92, -0.045, frostedRightPivot);
+  // Matching horizontal bar on right leaf (NO second vertical bar, so closed doors form ONE clean cross!)
+  const frBarH = box(0.46, 0.036, 0.042, mats.metalDark, -0.51, 1.06, 0.044, frostedRightPivot);
   box(0.06, 0.06, 0.07, mats.metalDark, -0.04, 2.36, 0, frostedRightPivot);
   box(0.06, 0.06, 0.07, mats.metalDark, -0.04, 0.03, 0, frostedRightPivot);
 
@@ -513,17 +582,17 @@ export function buildChurchWorld(scene, mats) {
     subtitle: "",
     isCta: true,
     anchor: [-0.3, 1.48, -6.4],
-    meshes: [flGlass, flBarH, flBarV, frGlass, frBarH, frBarV, jufangPlaque],
+    meshes: [flGlass, flBarH, flBarV, frGlass, frBarH, jufangPlaque],
     action: { type: "goto-station", station: 2 }
   });
 
   /* ========================================================================
      ZONE 3: L304 MAIN SANCTUARY — CENTERED PULPIT & DETAILED ROLAND DRUMS
      ======================================================================== */
-  // Chancel Wall (x = -4.2) + flanking light-oak vertical pilasters (z = -8.9 & z = -12.5 -> exact center z = -10.70!)
+  // Chancel Wall (x = -4.2) + flanking light-oak vertical pilasters (right trim flush against air-con soffit at z = -13.38!)
   box(0.22, 5.7, 6.0, mats.whiteWall, -4.2, 2.85, -11.3, root);
   box(0.12, 4.9, 0.42, mats.lightOak, -4.08, 2.45, -8.9, root);
-  box(0.12, 4.9, 0.42, mats.lightOak, -4.08, 2.45, -12.5, root);
+  box(0.12, 4.9, 0.42, mats.lightOak, -4.08, 2.45, -13.22, root);
 
   // Sanctuary +Z Wall (z = -8.4) completely sealed around frosted doors
   box(3.15, 3.3, 0.2, mats.warmWall, -2.65, 1.65, -8.4, root);
@@ -608,22 +677,22 @@ export function buildChurchWorld(scene, mats) {
   crossLight.position.set(-3.75, 3.72, -9.85);
   root.add(crossLight);
 
-  // Clean 2-line Sanctuary Hotspots ("講道與靈修" first, NO counts per item 6 & 7!)
+  // Clean 2-line Sanctuary Hotspots — placed to the RIGHT of the pulpit so mic & Bible stay 100% visible!
   registerHotspot({
     id: "sanctuary-pulpit-cross",
     station: 2,
     title: "講道與靈修",
     subtitle: "崇拜講道 · 釋經靈修",
-    anchor: [-2.92, 1.65, -10.7],
+    anchor: [-2.88, 1.56, -11.82],
     camFocus: { pos: [0.55, 1.65, -10.7], look: [-3.3, 1.9, -10.7] },
     meshes: [pulpitBody, pulpitTop, bible, crossV, crossH, crossHalo],
     action: { type: "drawer", view: "pastoral", location: "牧聲道 · 講道與靈修" }
   });
 
-  // Borderless White-Wall Projection (2027 Annual Theme)
-  const wallProj = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.58), mats.wallProjection2027);
+  // Borderless White-Wall Projection (2027 Annual Theme) — icon placed cleanly on right white wall beside projection!
+  const wallProj = new THREE.Mesh(new THREE.PlaneGeometry(2.02, 1.52), mats.wallProjection2027);
   wallProj.rotation.y = Math.PI / 2;
-  wallProj.position.set(-4.06, 2.86, -11.35);
+  wallProj.position.set(-4.06, 2.86, -11.18);
   root.add(wallProj);
 
   registerHotspot({
@@ -631,27 +700,23 @@ export function buildChurchWorld(scene, mats) {
     station: 2,
     title: "年度主題",
     subtitle: "主日午堂直播",
-    anchor: [-4.0, 2.86, -11.35],
+    anchor: [-4.0, 2.82, -13.02],
     camFocus: { pos: [0.85, 1.72, -11.2], look: [-4.0, 2.75, -11.35] },
     meshes: [wallProj],
     action: { type: "drawer", view: "theme-live", location: "年度主題與主日午堂直播" }
   });
 
-  // Right-Angle Corner White Yamaha Digital Piano & Bench
-  const pianoBody = box(1.36, 0.16, 0.42, mats.whiteWall, -1.85, 0.82, -13.35, root);
-  const pianoKeys = box(1.22, 0.04, 0.16, mats.metalDark, -1.85, 0.91, -13.22, root);
-  box(0.06, 0.76, 0.36, mats.metalDark, -2.4, 0.38, -13.35, root);
-  box(0.06, 0.76, 0.36, mats.metalDark, -1.3, 0.38, -13.35, root);
-  const pianoBench = box(0.68, 0.48, 0.34, mats.metalDark, -1.85, 0.24, -13.78, root);
+  // Detailed Right-Angle Corner White Yamaha Digital Piano (real interleaved 3D black & white keys + music stand + bench!)
+  const pianoMeshes = buildDetailedDigitalPiano(-1.72, -13.42, 0.24, mats, root);
 
   registerHotspot({
     id: "sanctuary-white-piano",
     station: 2,
     title: "原創詩歌",
     subtitle: "試聽 · 歌詞 · 琴譜",
-    anchor: [-1.85, 1.15, -13.35],
-    camFocus: { pos: [0.6, 1.55, -11.6], look: [-1.85, 0.85, -13.35] },
-    meshes: [pianoBody, pianoKeys, pianoBench, ...drumMeshes],
+    anchor: [-1.72, 1.42, -13.25],
+    camFocus: { pos: [0.55, 1.48, -11.55], look: [-1.72, 0.85, -13.38] },
+    meshes: [...pianoMeshes, ...drumMeshes],
     action: { type: "drawer", view: "hymns", location: "粉嶺堂原創詩歌" }
   });
 
@@ -692,32 +757,32 @@ export function buildChurchWorld(scene, mats) {
   root.add(libLight2);
 
   // Left Wall (-Z = -13.7): Detailed Pantry with Recessed 3D Stainless Steel Sink & Curved Chrome Faucet!
-  box(3.4, 0.88, 0.65, mats.darkWalnut, 15.0, 0.44, -13.75, root);
-  box(3.44, 0.045, 0.68, mats.metalSilver, 15.0, 0.895, -13.74, root);
+  box(2.9, 0.88, 0.65, mats.darkWalnut, 14.75, 0.44, -13.75, root);
+  box(2.94, 0.045, 0.68, mats.metalSilver, 14.75, 0.895, -13.74, root);
   // Stainless steel sink basin rim + recessed dark interior + curved chrome gooseneck faucet!
-  box(0.68, 0.02, 0.46, mats.sinkSteel, 15.55, 0.925, -13.72, root);
-  box(0.56, 0.025, 0.36, mats.metalDark, 15.55, 0.927, -13.72, root);
+  box(0.68, 0.02, 0.46, mats.sinkSteel, 15.35, 0.925, -13.72, root);
+  box(0.56, 0.025, 0.36, mats.metalDark, 15.35, 0.927, -13.72, root);
   const tapBase = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 0.24, 12), mats.sinkSteel);
-  tapBase.position.set(15.55, 1.04, -13.94);
+  tapBase.position.set(15.35, 1.04, -13.94);
   root.add(tapBase);
   const tapCurve = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.015, 8, 16, Math.PI), mats.sinkSteel);
-  tapCurve.position.set(15.55, 1.15, -13.855);
+  tapCurve.position.set(15.35, 1.15, -13.855);
   tapCurve.rotation.y = Math.PI / 2;
   root.add(tapCurve);
 
-  // Upper walnut pantry cabinets, blue microwave, white hot water dispenser, grey-silver fridge & "CRYSTALLIZATION 凝點" wooden plaque!
-  box(3.4, 0.72, 0.42, mats.darkWalnut, 15.0, 2.15, -13.86, root);
-  box(0.54, 0.34, 0.4, new THREE.MeshStandardMaterial({ color: 0x5CC2D6, roughness: 0.4 }), 13.78, 1.09, -13.74, root);
-  box(0.32, 0.42, 0.32, mats.whiteWall, 14.52, 1.13, -13.74, root);
-  // Brushed Grey-Silver Two-Door Refrigerator (Item 11)
-  box(0.68, 1.72, 0.68, mats.fridgeGreySilver, 17.12, 0.86, -13.74, root);
-  box(0.7, 0.02, 0.7, mats.metalDark, 17.12, 0.74, -13.74, root); // Lower freezer door seam
-  box(0.03, 0.42, 0.04, mats.metalDark, 16.84, 1.25, -13.38, root);
-  box(0.03, 0.28, 0.04, mats.metalDark, 16.84, 0.52, -13.38, root);
-  // 3D Wooden Wall Plaque "CRYSTALLIZATION 凝點" right above the grey-silver fridge!
-  box(0.78, 0.32, 0.035, mats.lightOak, 17.12, 2.18, -14.07, root);
-  const crystallPlaque = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.29), mats.signCrystallization);
-  crystallPlaque.position.set(17.12, 2.18, -14.05);
+  // Upper walnut pantry cabinets (ends cleanly at x = 16.15 so "CRYSTALLIZATION 凝點" is 100% unobstructed!)
+  box(2.8, 0.72, 0.42, mats.darkWalnut, 14.7, 2.15, -13.86, root);
+  box(0.54, 0.34, 0.4, new THREE.MeshStandardMaterial({ color: 0x5CC2D6, roughness: 0.4 }), 13.75, 1.09, -13.74, root);
+  box(0.32, 0.42, 0.32, mats.whiteWall, 14.48, 1.13, -13.74, root);
+  // Light Brushed Silver-Grey Two-Door Refrigerator (bright, clean silver!)
+  box(0.68, 1.72, 0.68, mats.fridgeGreySilver, 17.28, 0.86, -13.74, root);
+  box(0.7, 0.018, 0.7, mats.metalSilver, 17.28, 0.74, -13.74, root); // Lower freezer door seam
+  box(0.03, 0.42, 0.04, mats.metalSilver, 17.0, 1.25, -13.38, root);
+  box(0.03, 0.28, 0.04, mats.metalSilver, 17.0, 0.52, -13.38, root);
+  // 3D Wooden Wall Plaque "CRYSTALLIZATION 凝點" cleanly positioned above/right of fridge, 100% visible from Station 3!
+  box(0.86, 0.34, 0.04, mats.lightOak, 17.65, 2.12, -14.04, root);
+  const crystallPlaque = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.31), mats.signCrystallization);
+  crystallPlaque.position.set(17.65, 2.12, -14.015);
   root.add(crystallPlaque);
 
   // Center: Refined, Neat 2-Section Long Light-Oak Fellowship Table + 8 Symmetrically Aligned Detailed Chairs
@@ -785,23 +850,8 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "fellowships", location: "各團契及小組" }
   });
 
-  // Far End Wall (x = 19.35): Open Long Dark-Walnut Bar Counter Table beneath Giant TV (per Item 10!)
-  const barTable = new THREE.Group();
-  root.add(barTable);
-  // Long open bar tabletop (3.1m wide along Z, slender legs, open space below with white keyboard + bar stools)
-  box(0.58, 0.055, 3.1, mats.darkWalnut, 19.06, 0.86, -10.35, barTable);
-  for (const bz of [-8.92, -10.35, -11.78]) {
-    box(0.055, 0.84, 0.055, mats.darkWalnut, 18.82, 0.42, bz, barTable);
-    box(0.055, 0.84, 0.055, mats.darkWalnut, 19.3, 0.42, bz, barTable);
-  }
-  box(0.04, 0.04, 2.9, mats.darkWalnut, 19.22, 0.22, -10.35, barTable); // Footrest stretcher
-  // White Korg keyboard on X-stand + 2 neat wooden bar stools tucked under bar table
-  box(0.28, 0.09, 1.12, mats.whiteWall, 18.92, 0.66, -10.55, barTable);
-  for (const sz of [-9.55, -9.95]) {
-    box(0.32, 0.04, 0.32, mats.lightOak, 18.72, 0.62, sz, barTable);
-    box(0.04, 0.6, 0.04, mats.darkWalnut, 18.62, 0.3, sz - 0.1, barTable);
-    box(0.04, 0.6, 0.04, mats.darkWalnut, 18.82, 0.3, sz + 0.1, barTable);
-  }
+  // Far End Wall (x = 19.35): Clean Floating Long Dark-Walnut Bar Tabletop ONLY beneath Giant TV (zero legs or clutter!)
+  box(0.58, 0.06, 3.1, mats.darkWalnut, 19.06, 0.86, -10.35, root);
 
   const giantTvFrame = box(0.08, 1.08, 1.92, mats.metalDark, 19.32, 1.48, -10.35, root);
   const giantTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.82, 0.98), mats.tvScreen2027);

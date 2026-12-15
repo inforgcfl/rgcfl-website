@@ -168,7 +168,7 @@ export function createMaterials() {
     ctx.restore();
   });
 
-  // 8. Clean Digital Banner: "聚坊 · 詩 95:6-7" (crisp warm parchment, zero silver tinsel)
+  // 8. Clean Digital Banner: "聚坊 · 詩 95:6-7" (crisp warm parchment, NO crossing line, generous spacing)
   const signJufangDigitalTex = makeCanvasTex(960, 230, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, w, h);
     g.addColorStop(0, "#F8F3E8");
@@ -184,32 +184,24 @@ export function createMaterials() {
     ctx.lineWidth = 2;
     ctx.strokeRect(22, 22, w - 44, h - 44);
 
-    // Decorative divider line
-    ctx.strokeStyle = "#B8A78A";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(310, 42);
-    ctx.lineTo(310, h - 42);
-    ctx.stroke();
-
-    // "聚坊" bold serif calligraphy on left
+    // "聚坊" bold serif calligraphy on left (generous clearance from verse)
     ctx.fillStyle = "#52624D";
-    ctx.font = "700 96px 'Noto Serif TC', 'Songti TC', serif";
+    ctx.font = "700 88px 'Noto Serif TC', 'Songti TC', serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("聚 坊", 164, h / 2 + 4);
+    ctx.fillText("聚 坊", 156, h / 2 + 4);
 
-    // Psalm 95:6-7 cleanly typeset on right
+    // Psalm 95:6-7 cleanly typeset on right with zero overlap
     ctx.fillStyle = "#3E362E";
-    ctx.font = "600 28px 'Noto Serif TC', 'Songti TC', serif";
+    ctx.font = "600 24px 'Noto Serif TC', 'Songti TC', serif";
     ctx.textAlign = "center";
-    ctx.fillText("來啊，我們要俯伏敬拜，在造我們的耶和華面前跪拜。", 630, 62);
-    ctx.fillText("因為祂是我們的上帝；", 630, 104);
-    ctx.fillText("我們是祂草場的百姓，是祂手中的羊。", 630, 146);
-    ctx.fillText("惟願你們今天聽祂的話！", 605, 186);
-    ctx.font = "600 20px 'Noto Sans TC', sans-serif";
+    ctx.fillText("來啊，我們要俯伏敬拜，在造我們的耶和華面前跪拜。", 618, 64);
+    ctx.fillText("因為祂是我們的上帝；", 618, 104);
+    ctx.fillText("我們是祂草場的百姓，是祂手中的羊。", 618, 144);
+    ctx.fillText("惟願你們今天聽祂的話！", 595, 184);
+    ctx.font = "600 19px 'Noto Sans TC', sans-serif";
     ctx.fillStyle = "#6E6356";
-    ctx.fillText("詩 95:6–7", 865, 192);
+    ctx.fillText("詩 95:6–7", 862, 188);
   });
 
   // 9. Clean Digital Pastors' Door Plate
@@ -254,6 +246,52 @@ export function createMaterials() {
     ctx.fillText("凝  點", w / 2, 144);
   });
 
+  // 11. Crisp Black & White Piano Keybed Texture (for high-contrast visible keys from afar + 3D raised keys)
+  const pianoKeysTex = makeCanvasTex(1024, 180, (ctx, w, h) => {
+    ctx.fillStyle = "#FCFBF7";
+    ctx.fillRect(0, 0, w, h);
+    const whiteCount = 36;
+    const kw = w / whiteCount;
+    ctx.strokeStyle = "#C8C2B8";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < whiteCount; i++) {
+      ctx.strokeRect(i * kw, 0, kw, h);
+    }
+    // Draw authentic 2-3 black key groups across octaves
+    ctx.fillStyle = "#19191B";
+    const sharpOffsets = [0, 1, 3, 4, 5]; // C#, D#, F#, G#, A#
+    for (let i = 0; i < whiteCount - 1; i++) {
+      if (sharpOffsets.includes(i % 7)) {
+        ctx.fillRect((i + 1) * kw - kw * 0.34, 0, kw * 0.68, h * 0.63);
+      }
+    }
+  });
+
+  // 12. Open Sheet Music Hymnal Texture for Digital Piano Music Stand
+  const sheetMusicTex = makeCanvasTex(256, 180, (ctx, w, h) => {
+    ctx.fillStyle = "#FAF6EE";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#CFC5B4";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 0);
+    ctx.lineTo(w / 2, h);
+    ctx.stroke();
+    ctx.strokeStyle = "#6A6258";
+    ctx.lineWidth = 1.2;
+    for (const px of [16, w / 2 + 12]) {
+      for (let st = 0; st < 4; st++) {
+        const sy = 26 + st * 36;
+        for (let l = 0; l < 5; l++) {
+          ctx.beginPath();
+          ctx.moveTo(px, sy + l * 4.2);
+          ctx.lineTo(px + 98, sy + l * 4.2);
+          ctx.stroke();
+        }
+      }
+    }
+  });
+
   const proj2027Tex = loadImg("./assets/theme-2027.jpg");
   const scrollMingEnTex = loadImg("./assets/textures/scroll-mingen.jpg");
   const scrollJingXieTex = loadImg("./assets/textures/scroll-jingxie.jpg");
@@ -284,10 +322,13 @@ export function createMaterials() {
       opacity: 0.74,
       roughness: 0.42
     }),
-    metalSilver: new THREE.MeshStandardMaterial({ color: 0xCFD3D8, roughness: 0.24, metalness: 0.84 }),
-    fridgeGreySilver: new THREE.MeshStandardMaterial({ color: 0x9DA4AC, roughness: 0.3, metalness: 0.72 }),
-    sinkSteel: new THREE.MeshStandardMaterial({ color: 0xB8BEC5, roughness: 0.22, metalness: 0.88 }),
-    metalDark: new THREE.MeshStandardMaterial({ color: 0x1F2022, roughness: 0.38, metalness: 0.62 }),
+    metalSilver: new THREE.MeshStandardMaterial({ color: 0xD2D6DC, roughness: 0.32, metalness: 0.45 }),
+    fridgeGreySilver: new THREE.MeshStandardMaterial({ color: 0xDDE2E7, roughness: 0.42, metalness: 0.16 }),
+    sinkSteel: new THREE.MeshStandardMaterial({ color: 0xC6CCD3, roughness: 0.28, metalness: 0.52 }),
+    metalDark: new THREE.MeshStandardMaterial({ color: 0x1F2022, roughness: 0.38, metalness: 0.42 }),
+    pianoWhiteGloss: new THREE.MeshStandardMaterial({ color: 0xFBF9F5, roughness: 0.24, metalness: 0.05 }),
+    pianoKeysTop: new THREE.MeshStandardMaterial({ map: pianoKeysTex, roughness: 0.28 }),
+    sheetMusic: new THREE.MeshStandardMaterial({ map: sheetMusicTex, roughness: 0.75 }),
     cymbalBronze: new THREE.MeshStandardMaterial({ color: 0xB6924E, roughness: 0.32, metalness: 0.76 }),
     drumMeshHead: new THREE.MeshStandardMaterial({ color: 0xEAE4D7, roughness: 0.72 }),
     velvetPurple: new THREE.MeshStandardMaterial({ color: 0x3D1538, roughness: 0.9 }),
