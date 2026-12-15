@@ -415,6 +415,32 @@ p {
   background: var(--brand-navy-hover);
 }
 
+.hotspot-pin--wa {
+  background: #1B874B;
+  border-color: rgba(255, 255, 255, 0.72);
+  color: #FFFFFF;
+  padding: 0.32rem 0.68rem 0.34rem 0.52rem;
+  border-radius: 999px;
+  gap: 0.36rem;
+  box-shadow: 0 6px 18px rgba(27, 135, 75, 0.34);
+}
+
+.hotspot-pin--wa:hover {
+  background: #136B39;
+  border-color: #FFFFFF;
+}
+
+.hotspot-pin--wa .hotspot-main {
+  font-size: 0.9rem;
+}
+
+.hotspot-pin--wa .wa-pin-icon {
+  width: 20px;
+  height: 20px;
+  fill: #FFFFFF;
+  flex-shrink: 0;
+}
+
 .hotspot-dot {
   width: 10px;
   height: 10px;

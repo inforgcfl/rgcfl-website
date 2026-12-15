@@ -142,6 +142,165 @@ function buildWavingSocialWorker(x, z, mats, parent) {
   return { group: g, wavingArmPivot };
 }
 
+/* Friendly static church admin staff figurine seated calmly behind the reception desk laptop */
+function buildStaticStaffFigurine(x, z, mats, parent) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.rotation.y = -0.18; // Facing slightly toward arriving visitors
+
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.34, 8, 16), mats.figureStaffNavy);
+  torso.position.set(0, 0.94, 0);
+  torso.castShadow = true;
+  g.add(torso);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.138, 20, 16), mats.figureSkin);
+  head.position.set(0, 1.35, 0);
+  head.castShadow = true;
+  g.add(head);
+
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.146, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.65), mats.figureHair);
+  hair.position.set(0, 1.37, -0.02);
+  hair.rotation.x = -0.22;
+  g.add(hair);
+
+  for (const ex of [-0.044, 0.044]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 8), mats.metalDark);
+    eye.position.set(ex, 1.36, 0.126);
+    g.add(eye);
+  }
+
+  // Calm static arms resting neatly toward the reception laptop
+  for (const sx of [-1, 1]) {
+    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.24, 6, 10), mats.figureStaffNavy);
+    arm.position.set(sx * 0.16, 0.94, 0.11);
+    arm.rotation.x = -0.82;
+    arm.rotation.z = sx * -0.14;
+    g.add(arm);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), mats.figureSkin);
+    hand.position.set(sx * 0.14, 0.84, 0.23);
+    g.add(hand);
+  }
+
+  parent.add(g);
+  return g;
+}
+
+/* Miniature 3D Holy Bible placed neatly at each Activity Room seat */
+function buildTableBible(x, y, z, rotY, coverColor, parent) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  g.rotation.y = rotY;
+  const coverMat = new THREE.MeshStandardMaterial({ color: coverColor, roughness: 0.65 });
+  const pagesMat = new THREE.MeshStandardMaterial({ color: 0xFAF5E8, roughness: 0.85 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xD8B464, roughness: 0.35, metalness: 0.45 });
+  const ribbonMat = new THREE.MeshStandardMaterial({ color: 0xB82B2B, roughness: 0.7 });
+
+  // Page block + slightly larger top/bottom hardcover & spine
+  box(0.155, 0.026, 0.21, pagesMat, 0.004, 0.018, 0, g);
+  box(0.17, 0.006, 0.225, coverMat, 0, 0.003, 0, g);
+  box(0.17, 0.006, 0.225, coverMat, 0, 0.033, 0, g);
+  box(0.012, 0.036, 0.225, coverMat, -0.082, 0.018, 0, g);
+  // Embossed tiny gold cross on cover
+  box(0.01, 0.003, 0.055, goldMat, 0.005, 0.037, -0.01, g);
+  box(0.036, 0.003, 0.01, goldMat, 0.005, 0.037, -0.022, g);
+  // Subtle red ribbon bookmark peeking out
+  box(0.012, 0.002, 0.045, ribbonMat, 0.02, 0.014, 0.125, g);
+
+  parent.add(g);
+  return g;
+}
+
+/* Interactive Openable 3D Silver Refrigerator Easter Egg (with glowing interior, glass shelves, juice boxes, fruit & cake!) */
+function buildInteractiveFridge(x, z, mats, parent) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  const clickable = [];
+
+  // Lower freezer section (solid, y = 0 to 0.74)
+  const freezer = box(0.68, 0.74, 0.68, mats.fridgeGreySilver, 0, 0.37, 0, g);
+  box(0.03, 0.28, 0.04, mats.metalSilver, -0.28, 0.52, 0.36, g);
+  clickable.push(freezer);
+
+  // Upper hollow illuminated fridge cabinet (y = 0.74 to 1.72)
+  const innerWhite = new THREE.MeshStandardMaterial({ color: 0xFAFDFD, roughness: 0.45 });
+  const shelfGlass = new THREE.MeshPhysicalMaterial({ color: 0xDCF2F5, transparent: true, opacity: 0.42, roughness: 0.15 });
+  box(0.68, 0.04, 0.68, mats.fridgeGreySilver, 0, 0.76, 0, g); // Bottom divider
+  box(0.68, 0.05, 0.68, mats.fridgeGreySilver, 0, 1.70, 0, g); // Top roof
+  box(0.04, 0.92, 0.68, mats.fridgeGreySilver, -0.32, 1.23, 0, g); // Left outer wall
+  box(0.04, 0.92, 0.68, mats.fridgeGreySilver, 0.32, 1.23, 0, g);  // Right outer wall
+  box(0.62, 0.90, 0.04, innerWhite, 0, 1.23, -0.31, g); // Bright inner back wall
+
+  // Two clear glass shelves inside
+  box(0.58, 0.016, 0.56, shelfGlass, 0, 1.08, -0.02, g);
+  box(0.58, 0.016, 0.56, shelfGlass, 0, 1.38, -0.02, g);
+
+  // Warm interior fridge light (turns ON brightly when kids open the door!)
+  const fridgeLight = new THREE.PointLight(0xFFF9E2, 0, 3.2);
+  fridgeLight.position.set(0, 1.56, 0.02);
+  g.add(fridgeLight);
+
+  // Cute 3D snacks & drinks inside!
+  // Top shelf (y = 1.39): Lemon tea cartons + milk bottle + blue soda cans
+  const yellowBox = new THREE.MeshStandardMaterial({ color: 0xF5C842, roughness: 0.45 });
+  const greenBox = new THREE.MeshStandardMaterial({ color: 0x4EA85E, roughness: 0.45 });
+  const redCan = new THREE.MeshStandardMaterial({ color: 0xD93B3B, roughness: 0.35, metalness: 0.3 });
+  const blueCan = new THREE.MeshStandardMaterial({ color: 0x357EC7, roughness: 0.35, metalness: 0.3 });
+  box(0.07, 0.14, 0.05, yellowBox, -0.18, 1.46, 0.06, g);
+  box(0.07, 0.14, 0.05, yellowBox, -0.09, 1.46, 0.08, g);
+  box(0.07, 0.14, 0.05, greenBox, 0.01, 1.46, 0.05, g);
+  const milk = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, 0.19, 12), innerWhite);
+  milk.position.set(0.14, 1.48, -0.04);
+  g.add(milk);
+  for (const [cx, cm] of [[0.22, redCan], [0.14, blueCan]]) {
+    const can = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.11, 12), cm);
+    can.position.set(cx, 1.44, 0.10);
+    g.add(can);
+  }
+
+  // Middle shelf (y = 1.09): Cute celebration cake with strawberry + golden candle!
+  const cakeCream = new THREE.MeshStandardMaterial({ color: 0xFFF3DC, roughness: 0.6 });
+  const cakePink = new THREE.MeshStandardMaterial({ color: 0xF59FB0, roughness: 0.55 });
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.13, 0.015, 18), innerWhite);
+  plate.position.set(-0.02, 1.10, 0.04);
+  g.add(plate);
+  const cakeBase = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.09, 18), cakeCream);
+  cakeBase.position.set(-0.02, 1.15, 0.04);
+  g.add(cakeBase);
+  const cakeIcing = new THREE.Mesh(new THREE.CylinderGeometry(0.114, 0.114, 0.025, 18), cakePink);
+  cakeIcing.position.set(-0.02, 1.195, 0.04);
+  g.add(cakeIcing);
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2;
+    const berry = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), redCan);
+    berry.position.set(-0.02 + Math.cos(a) * 0.065, 1.22, 0.04 + Math.sin(a) * 0.065);
+    g.add(berry);
+  }
+  const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.06, 8), yellowBox);
+  candle.position.set(-0.02, 1.24, 0.04);
+  g.add(candle);
+
+  // Bottom shelf (y = 0.78): Crisp apples & oranges bowl!
+  const orangeMat = new THREE.MeshStandardMaterial({ color: 0xF28C28, roughness: 0.55 });
+  for (const [fx, fz, fm] of [[-0.14, 0.06, redCan], [-0.06, 0.10, orangeMat], [0.02, 0.06, redCan], [0.11, 0.09, orangeMat], [0.19, 0.04, greenBox]]) {
+    const fruit = new THREE.Mesh(new THREE.SphereGeometry(0.046, 10, 10), fm);
+    fruit.position.set(fx, 0.83, fz);
+    g.add(fruit);
+  }
+
+  // Animated Hinged Upper Fridge Door (pivots cleanly at right-front edge x = +0.34, z = +0.34!)
+  const doorPivot = new THREE.Group();
+  doorPivot.position.set(0.34, 1.23, 0.34);
+  g.add(doorPivot);
+  const doorSlab = box(0.68, 0.96, 0.05, mats.fridgeGreySilver, -0.34, 0, 0.01, doorPivot);
+  const doorHandle = box(0.032, 0.42, 0.045, mats.metalSilver, -0.62, 0.02, 0.055, doorPivot);
+  // Subtle playful magnet note on door front
+  box(0.11, 0.12, 0.008, yellowBox, -0.26, 0.14, 0.04, doorPivot);
+  clickable.push(doorSlab, doorHandle);
+
+  parent.add(g);
+  return { group: g, doorPivot, fridgeLight, clickable };
+}
+
 /* Detailed Roland V-Drums electronic drum kit on sanctuary stage */
 function buildDetailedDrumKit(x, y, z, mats, parent) {
   const g = new THREE.Group();
@@ -414,7 +573,7 @@ export function buildChurchWorld(scene, mats) {
   const clickableMeshes = [];
   const hotspots = [];
 
-  function registerHotspot({ id, station, title, subtitle = "", isCta = false, anchor, camFocus, meshes, action }) {
+  function registerHotspot({ id, station, title, subtitle = "", isCta = false, isWhatsApp = false, hiddenPin = false, anchor, camFocus, meshes, action }) {
     for (const m of meshes) {
       m.userData.hotspotId = id;
       clickableMeshes.push(m);
@@ -425,6 +584,8 @@ export function buildChurchWorld(scene, mats) {
       title,
       subtitle,
       isCta,
+      isWhatsApp,
+      hiddenPin,
       anchor: new THREE.Vector3(...anchor),
       camFocus: camFocus ? { pos: new THREE.Vector3(...camFocus.pos), look: new THREE.Vector3(...camFocus.look) } : null,
       action
@@ -561,6 +722,18 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "mingen", location: "銘恩園服務中心" }
   });
 
+  // Dedicated WhatsApp shortcut pin right beside the waving social worker -> 銘恩園服務中心 WhatsApp (5404 3245)
+  registerHotspot({
+    id: "whatsapp-social-worker",
+    station: 1,
+    title: "中心",
+    subtitle: "",
+    isWhatsApp: true,
+    anchor: [-1.18, 1.48, -4.35],
+    meshes: [],
+    action: { type: "external-url", url: "https://wa.me/85254043245" }
+  });
+
   // 2) Center-Right: Carved Wooden Cross Offering Box on White Stand
   const offerStand = box(0.76, 0.04, 0.54, mats.whiteWall, 1.02, 0.74, -4.92, root);
   box(0.06, 0.73, 0.06, mats.metalSilver, 1.02, 0.365, -4.92, root);
@@ -589,9 +762,10 @@ export function buildChurchWorld(scene, mats) {
   box(0.32, 0.016, 0.22, mats.metalSilver, 2.58, 0.74, -3.45, root);
   const laptopLid = box(0.32, 0.21, 0.014, mats.metalSilver, 2.58, 0.84, -3.55, root);
   laptopLid.rotation.x = -0.18;
-  // Neat light-oak wooden chairs with cream cushions tucked behind/beside reception table
+  // Neat light-oak wooden chairs + friendly STATIC church admin staff figurine seated at the computer!
   addDetailedChair(1.78, -4.05, 0, mats.sofaCream, mats.lightOak, root);
   addDetailedChair(2.42, -4.05, 0, mats.sofaCream, mats.lightOak, root);
+  const adminStaff = buildStaticStaffFigurine(2.46, -3.92, mats, root);
 
   registerHotspot({
     id: "reception-worship-desk",
@@ -602,6 +776,18 @@ export function buildChurchWorld(scene, mats) {
     camFocus: { pos: [0.7, 1.55, -1.85], look: [2.08, 0.8, -3.45] },
     meshes: [...recDesk.children, bulletinSheet1, bulletinSheet2],
     action: { type: "drawer", view: "bulletins", location: "崇拜程序表及聚會時間" }
+  });
+
+  // Dedicated WhatsApp shortcut pin right beside the church admin staff figurine -> 教會幹事 WhatsApp (9659 6227)
+  registerHotspot({
+    id: "whatsapp-church-staff",
+    station: 1,
+    title: "幹事",
+    subtitle: "",
+    isWhatsApp: true,
+    anchor: [2.98, 1.44, -3.72],
+    meshes: [...adminStaff.children],
+    action: { type: "external-url", url: "https://wa.me/85296596227" }
   });
 
   // 4) Far Right: 街坊心晴閣 Café Light-Oak Tables + Wooden Chairs, Both "銘恩" & "靜寫" Visible Together, & TV!
@@ -692,14 +878,14 @@ export function buildChurchWorld(scene, mats) {
   box(0.06, 0.06, 0.07, mats.metalDark, -0.04, 2.36, 0, frostedRightPivot);
   box(0.06, 0.06, 0.07, mats.metalDark, -0.04, 0.03, 0, frostedRightPivot);
 
-  // Dedicated single-line button to enter the Sanctuary from Reception (per items 5 & 18!)
+  // Dedicated single-line button to enter the Sanctuary — placed higher (y = 2.08) so it NEVER covers the door cross handle!
   registerHotspot({
     id: "enter-sanctuary-doors",
     station: 1,
     title: "進入禮堂",
     subtitle: "",
     isCta: true,
-    anchor: [-0.3, 1.48, -6.4],
+    anchor: [-0.3, 2.08, -6.4],
     meshes: [flGlass, flBarH, flBarV, frGlass, frBarH, jufangPlaque],
     action: { type: "goto-station", station: 2 }
   });
@@ -738,7 +924,7 @@ export function buildChurchWorld(scene, mats) {
   const roofSlope2 = box(16.4, 0.16, 3.6, mats.ceilingWhite, 3.9, 4.45, -12.65, root);
   roofSlope2.rotation.x = -0.62;
 
-  for (const px of [-1.8, 0.8, 3.4, 6.0, 8.6, 10.8]) {
+  for (const px of [-0.6, 1.6, 4.0, 6.4, 8.8, 10.8]) {
     for (const pz of [-10.0, -12.6]) {
       const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1.85, 6), mats.whiteWall);
       cord.position.set(px, 4.25, pz);
@@ -788,14 +974,14 @@ export function buildChurchWorld(scene, mats) {
   box(0.28, 0.05, 0.14, bagMat, -2.02, 0.77, -10.84, root);
   box(0.28, 0.05, 0.14, bagMat, -2.02, 0.77, -10.66, root);
 
-  // Sculpted 3D Backlit Wooden Cross on Upper-Left White Chancel Wall (z = -9.62 -> 45cm clear of projection!)
-  const crossV = box(0.08, 1.28, 0.075, mats.lightOak, -4.01, 3.55, -9.62, root);
-  const crossH = box(0.08, 0.085, 0.78, mats.lightOak, -4.01, 3.86, -9.62, root);
+  // Sculpted 3D Backlit Wooden Cross on White Chancel Wall — lowered nicely away from ceiling & completely clear of pendant lamps!
+  const crossV = box(0.08, 1.18, 0.075, mats.lightOak, -4.01, 2.94, -9.45, root);
+  const crossH = box(0.08, 0.085, 0.74, mats.lightOak, -4.01, 3.22, -9.45, root);
   // Subtle recessed LED strips strictly behind the cross bars (NO boxy halo rectangle, zero wall Z-fighting!)
-  const crossGlowV = box(0.024, 1.32, 0.11, mats.glowWarm, -4.07, 3.55, -9.62, root);
-  const crossGlowH = box(0.024, 0.12, 0.82, mats.glowWarm, -4.07, 3.86, -9.62, root);
+  const crossGlowV = box(0.024, 1.22, 0.11, mats.glowWarm, -4.07, 2.94, -9.45, root);
+  const crossGlowH = box(0.024, 0.12, 0.78, mats.glowWarm, -4.07, 3.22, -9.45, root);
   const crossLight = new THREE.PointLight(0xFFE4AD, 4.2, 4.5);
-  crossLight.position.set(-3.72, 3.62, -9.62);
+  crossLight.position.set(-3.72, 3.02, -9.45);
   root.add(crossLight);
 
   // Clean 2-line Sanctuary Hotspots — placed to the RIGHT of the centered pulpit so mic & Bible stay 100% visible!
@@ -895,18 +1081,26 @@ export function buildChurchWorld(scene, mats) {
   box(2.8, 0.72, 0.42, mats.darkWalnut, 14.7, 2.15, -13.86, root);
   box(0.54, 0.34, 0.4, new THREE.MeshStandardMaterial({ color: 0x5CC2D6, roughness: 0.4 }), 13.78, 1.09, -13.74, root);
   box(0.32, 0.42, 0.32, mats.whiteWall, 14.52, 1.13, -13.74, root);
-  // Light Brushed Silver-Grey Two-Door Refrigerator (bright, clean silver!)
-  box(0.68, 1.72, 0.68, mats.fridgeGreySilver, 17.28, 0.86, -13.74, root);
-  box(0.7, 0.018, 0.7, mats.metalSilver, 17.28, 0.74, -13.74, root); // Lower freezer door seam
-  box(0.03, 0.42, 0.04, mats.metalSilver, 17.0, 1.25, -13.38, root);
-  box(0.03, 0.28, 0.04, mats.metalSilver, 17.0, 0.52, -13.38, root);
-  // Authentic "CRYSTALLIZATION / 凝點" Plaque: 3D wood plank strictly behind lower half + bold cut-out letters standing proud above top edge!
-  box(0.84, 0.20, 0.03, mats.lightOak, 17.65, 2.04, -14.045, root);
-  const crystallPlaque = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.36), mats.signCrystallization);
-  crystallPlaque.position.set(17.65, 2.12, -14.02);
+  // Interactive Openable Silver Fridge Easter Egg for Kids (click fridge door to swing open & reveal glowing snacks!)
+  const fridgeObj = buildInteractiveFridge(17.28, -13.74, mats, root);
+  registerHotspot({
+    id: "easter-egg-fridge",
+    station: 3,
+    title: "",
+    subtitle: "",
+    hiddenPin: true,
+    anchor: [17.28, 1.3, -13.3],
+    meshes: fridgeObj.clickable,
+    action: { type: "toggle-fridge" }
+  });
+
+  // Authentic "CRYSTALLIZATION / 凝點" Plaque (1.5x larger with chunky bold Chinese characters!)
+  box(1.26, 0.30, 0.035, mats.lightOak, 17.78, 2.08, -14.045, root);
+  const crystallPlaque = new THREE.Mesh(new THREE.PlaneGeometry(1.32, 0.54), mats.signCrystallization);
+  crystallPlaque.position.set(17.78, 2.20, -14.02);
   root.add(crystallPlaque);
 
-  // Center: Refined, Neat 2-Section Long Light-Oak Fellowship Table + 8 Symmetrically Aligned Detailed Chairs
+  // Center: Refined, Neat 2-Section Long Light-Oak Fellowship Table + 8 Symmetrically Aligned Detailed Chairs + a 3D Bible at EVERY seat!
   const longTable = new THREE.Group();
   root.add(longTable);
   const ltTop1 = box(1.88, 0.055, 1.18, mats.lightOak, 14.72, 0.75, -11.35, longTable);
@@ -917,17 +1111,19 @@ export function buildChurchWorld(scene, mats) {
     box(0.07, 0.7, 0.07, mats.lightOak, lx, 0.35, -11.35, longTable);
     box(0.07, 0.05, 0.86, mats.lightOak, lx, 0.03, -11.35, longTable);
   }
-  // Neat open notebook/Bible accent on center table
-  box(0.28, 0.025, 0.36, mats.whiteWall, 15.35, 0.79, -11.35, longTable);
-  box(0.24, 0.025, 0.32, mats.sofaCream, 16.1, 0.79, -11.28, longTable);
 
-  // 8 Neatly Aligned Detailed Chairs (4 on each long side, symmetrically spaced!)
+  // 8 Neatly Aligned Detailed Chairs + 8 Individual 3D Holy Bibles (1 at each seat!)
   const chairMeshes = [];
-  for (const cx of [14.25, 15.2, 16.15, 17.1]) {
+  const bibleColors = [0x26344D, 0x6B2630, 0x2F3338, 0x3A4F3E];
+  const seatXs = [14.25, 15.2, 16.15, 17.1];
+  seatXs.forEach((cx, idx) => {
     const c1 = addDetailedChair(cx, -10.52, Math.PI, mats.chairLeather, mats.lightOak, root);
     const c2 = addDetailedChair(cx, -12.18, 0, mats.chairLeather, mats.lightOak, root);
     chairMeshes.push(...c1.children, ...c2.children);
-  }
+    // Bible placed cleanly in front of each seat on the tabletop (y = 0.778)
+    buildTableBible(cx, 0.778, -10.98, Math.PI + (idx % 2 ? 0.05 : -0.05), bibleColors[idx % bibleColors.length], root);
+    buildTableBible(cx, 0.778, -11.72, (idx % 2 ? -0.04 : 0.06), bibleColors[(idx + 2) % bibleColors.length], root);
+  });
 
   // Right Wall (+Z = -8.78): Authentic 3-Tier Dark Walnut Library Wall with Real 3D Shelf Bays & Pure Book Rows!
   const libLower = box(5.8, 0.86, 0.54, mats.darkWalnut, 15.7, 0.43, -8.78, root);
@@ -1032,6 +1228,7 @@ export function buildChurchWorld(scene, mats) {
       frostedRightPivot,
       partitionSlider
     },
+    fridge: fridgeObj,
     wavingArmPivot: socialWorker.wavingArmPivot,
     clickableMeshes,
     hotspots

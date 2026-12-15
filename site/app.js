@@ -50,14 +50,22 @@ function esc(str) {
     .replace(/'/g, "&#39;");
 }
 
-function showToast(msg) {
+function showToast(msg, durationMs = 2600) {
   const box = document.getElementById("toast-live");
   if (!box) return;
   box.innerHTML =
-    `<div style="background:#1E327E;color:#fff;padding:0.62rem 1.1rem;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.2);font-weight:600;">${esc(msg)}</div>`;
+    `<div style="background:#1E327E;color:#fff;padding:0.72rem 1.2rem;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,0.24);font-weight:600;max-width:min(460px, 88vw);line-height:1.55;">${esc(msg)}</div>`;
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => { box.innerHTML = ""; }, 2400);
+  showToast._t = setTimeout(() => { box.innerHTML = ""; }, durationMs);
 }
+
+const FRIDGE_EASTER_VERSES = [
+  "🎉 哇！你打開咗活動室雪櫃彩蛋！入面有檸檬茶、生果同生日蛋糕——「你們要嘗嘗主恩的滋味，便知道祂是美善！」（詩篇 34:8）",
+  "🍰 叮咚！雪櫃亮燈啦！多謝天父賜俾我哋滿滿嘅恩典——「喜樂的心，乃是良藥！」（箴言 17:22）",
+  "🍊 搵到隱藏驚喜！耶穌最鍾意小朋友——「讓小孩子到我這裏來，不要禁止他們！」（馬可福音 10:14）",
+  "🧃 飲啖涼茶再繼續探索教會啦！——「我靠著那加給我力量的，凡事都能做！」（腓立比書 4:13）"
+];
+let fridgeVerseIdx = 0;
 
 window.copyTextValue = function (val, label) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -205,10 +213,10 @@ async function renderDrawerContent() {
       <div class="giving-card" style="margin-bottom:1.2rem;">
         <h3 style="margin-bottom:0.45rem;">中心服務及聯絡資料</h3>
         <p style="margin-bottom:0.4rem;"><strong>地址：</strong>${esc(c.church.address)}（推開正門左邊即為中心社工接待櫃位）</p>
-        <p class="tabular" style="margin-bottom:1rem;"><strong>查詢電話／WhatsApp：</strong><a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.church.phone)}</a></p>
+        <p class="tabular" style="margin-bottom:1rem;"><strong>中心社工 WhatsApp：</strong><a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer">5404 3245</a>（教會查詢：<a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.church.phone)}</a>）</p>
         <div class="btn-row">
           <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">前往「銘恩園服務中心」Facebook 專頁</a>
-          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 查詢活動</a>
+          <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 中心社工（5404 3245）</a>
           <button type="button" class="btn btn--oak" data-open-view="news" data-open-loc="最新消息及活動報名">查看近期教會及中心活動</button>
         </div>
       </div>`;
@@ -836,6 +844,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         state.scene3d.goToStation(1);
       } else if (hs.action.type === "goto-station") {
         state.scene3d.goToStation(hs.action.station);
+      } else if (hs.action.type === "external-url") {
+        window.open(hs.action.url, "_blank", "noopener,noreferrer");
+      } else if (hs.action.type === "toggle-fridge") {
+        const isOpen = state.scene3d.toggleFridge();
+        if (isOpen) {
+          const msg = FRIDGE_EASTER_VERSES[fridgeVerseIdx % FRIDGE_EASTER_VERSES.length];
+          fridgeVerseIdx += 1;
+          showToast(msg, 6500);
+        } else {
+          showToast("❄️ 雪櫃門關好啦，節約能源！", 2400);
+        }
       } else if (hs.action.type === "drawer") {
         state.selectedNewsId = null;
         if (hs.action.view === "pastoral") state.pastoralSubtab = "sermons";

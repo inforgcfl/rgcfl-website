@@ -19,7 +19,7 @@ export const STATIONS = [
   },
   {
     index: 2,
-    name: "L304 禮堂主堂",
+    name: "L304 禮堂",
     hint: "左右輕移視角，點擊查閱講道與靈修、年度主題直播或原創詩歌",
     pos: new THREE.Vector3(2.45, 1.68, -11.08),
     look: new THREE.Vector3(-3.85, 2.05, -11.08)
@@ -173,6 +173,8 @@ export class ChurchScene3D {
     this.mats = createMaterials();
     const built = buildChurchWorld(this.scene, this.mats);
     this.doors = built.doors;
+    this.fridge = built.fridge;
+    this.fridgeOpen = false;
     this.wavingArmPivot = built.wavingArmPivot;
     this.clickableMeshes = built.clickableMeshes;
     this.hotspots = built.hotspots;
@@ -191,13 +193,23 @@ export class ChurchScene3D {
   _buildDomPins() {
     this.hotspotsLayer.innerHTML = "";
     this.pinElements = new Map();
+    const waSvg = `<svg class="wa-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 13.99c-.25.7-1.44 1.34-1.99 1.42-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/></svg>`;
     for (const hs of this.hotspots) {
+      if (hs.hiddenPin) continue;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "hotspot-pin" + (hs.isCta ? " hotspot-pin--cta" : "");
+      let cls = "hotspot-pin";
+      if (hs.isCta) cls += " hotspot-pin--cta";
+      if (hs.isWhatsApp) cls += " hotspot-pin--wa";
+      btn.className = cls;
       btn.dataset.hotspotId = hs.id;
-      const subHtml = hs.subtitle ? `<span class="hotspot-sub">${hs.subtitle}</span>` : "";
-      btn.innerHTML = `<span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-text"><span class="hotspot-main">${hs.title}</span>${subHtml}</span>`;
+      if (hs.isWhatsApp) {
+        btn.innerHTML = `${waSvg}<span class="hotspot-main">${hs.title}</span>`;
+        btn.title = `WhatsApp 聯絡${hs.title}`;
+      } else {
+        const subHtml = hs.subtitle ? `<span class="hotspot-sub">${hs.subtitle}</span>` : "";
+        btn.innerHTML = `<span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-text"><span class="hotspot-main">${hs.title}</span>${subHtml}</span>`;
+      }
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         this.triggerHotspot(hs.id);
@@ -205,6 +217,11 @@ export class ChurchScene3D {
       this.hotspotsLayer.appendChild(btn);
       this.pinElements.set(hs.id, btn);
     }
+  }
+
+  toggleFridge() {
+    this.fridgeOpen = !this.fridgeOpen;
+    return this.fridgeOpen;
   }
 
   triggerHotspot(hotspotId) {
@@ -326,6 +343,14 @@ export class ChurchScene3D {
 
     const targetSlideZ = this.currentStation >= 3 || (this.isTransitioning && this.doorState.partition) ? -9.85 : -11.35;
     this.doors.partitionSlider.position.z += (targetSlideZ - this.doors.partitionSlider.position.z) * 0.08;
+
+    // Interactive kids' Easter egg silver fridge door & interior glow!
+    if (this.fridge) {
+      const targetFridgeRot = this.fridgeOpen ? 1.88 : 0;
+      this.fridge.doorPivot.rotation.y += (targetFridgeRot - this.fridge.doorPivot.rotation.y) * 0.1;
+      const targetLight = this.fridgeOpen ? 4.4 : 0;
+      this.fridge.fridgeLight.intensity += (targetLight - this.fridge.fridgeLight.intensity) * 0.12;
+    }
   }
 
   _updateProjectedPins() {

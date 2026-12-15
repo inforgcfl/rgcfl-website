@@ -168,41 +168,107 @@ export function createMaterials() {
     ctx.restore();
   });
 
-  // 8. Clean Digital Banner: "聚坊 · 詩 95:6-7" (crisp warm parchment, NO crossing line, generous spacing)
-  const signJufangDigitalTex = makeCanvasTex(960, 230, (ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, "#F8F3E8");
-    g.addColorStop(1, "#EFE7D6");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
+  // 8. Artistic Calligraphic Banner: "聚坊 · 詩 95:6-7" with watercolor olive-vine border, brush Kaiti font & vermilion seal!
+  const jufangCanvas = document.createElement("canvas");
+  jufangCanvas.width = 1024;
+  jufangCanvas.height = 248;
+  const jCtx = jufangCanvas.getContext("2d");
+  const signJufangDigitalTex = new THREE.CanvasTexture(jufangCanvas);
+  signJufangDigitalTex.colorSpace = THREE.SRGBColorSpace;
 
-    // Subtle olive botanical border frame
-    ctx.strokeStyle = "#8C9C7E";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(12, 12, w - 24, h - 24);
-    ctx.strokeStyle = "#C9B99B";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(22, 22, w - 44, h - 44);
+  function drawJufangBanner() {
+    const w = jufangCanvas.width;
+    const h = jufangCanvas.height;
+    // Warm handmade rice-paper wash
+    const g = jCtx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#FAF6EC");
+    g.addColorStop(0.5, "#F5EFE1");
+    g.addColorStop(1, "#EFE6D4");
+    jCtx.fillStyle = g;
+    jCtx.fillRect(0, 0, w, h);
 
-    // "聚坊" bold serif calligraphy on left (generous clearance from verse)
-    ctx.fillStyle = "#52624D";
-    ctx.font = "700 88px 'Noto Serif TC', 'Songti TC', serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("聚 坊", 156, h / 2 + 4);
+    // Subtle delicate sage frame
+    jCtx.strokeStyle = "#8FA081";
+    jCtx.lineWidth = 4;
+    jCtx.strokeRect(10, 10, w - 20, h - 20);
+    jCtx.strokeStyle = "rgba(182, 166, 138, 0.65)";
+    jCtx.lineWidth = 1.5;
+    jCtx.strokeRect(18, 18, w - 36, h - 36);
 
-    // Psalm 95:6-7 cleanly typeset on right with zero overlap
-    ctx.fillStyle = "#3E362E";
-    ctx.font = "600 24px 'Noto Serif TC', 'Songti TC', serif";
-    ctx.textAlign = "center";
-    ctx.fillText("來啊，我們要俯伏敬拜，在造我們的耶和華面前跪拜。", 618, 64);
-    ctx.fillText("因為祂是我們的上帝；", 618, 104);
-    ctx.fillText("我們是祂草場的百姓，是祂手中的羊。", 618, 144);
-    ctx.fillText("惟願你們今天聽祂的話！", 595, 184);
-    ctx.font = "600 19px 'Noto Sans TC', sans-serif";
-    ctx.fillStyle = "#6E6356";
-    ctx.fillText("詩 95:6–7", 862, 188);
-  });
+    // Delicate hand-drawn botanical olive vine & tiny leaves curving gracefully across top border (inspired by real banner!)
+    jCtx.save();
+    jCtx.strokeStyle = "rgba(122, 145, 108, 0.72)";
+    jCtx.lineWidth = 2.2;
+    jCtx.beginPath();
+    jCtx.moveTo(28, 36);
+    jCtx.bezierCurveTo(220, 16, 420, 44, 640, 26);
+    jCtx.bezierCurveTo(790, 14, 910, 38, w - 28, 28);
+    jCtx.stroke();
+    jCtx.strokeStyle = "rgba(145, 165, 128, 0.45)";
+    jCtx.lineWidth = 1.4;
+    jCtx.beginPath();
+    jCtx.moveTo(28, 28);
+    jCtx.bezierCurveTo(260, 44, 520, 16, 780, 36);
+    jCtx.bezierCurveTo(880, 42, 950, 22, w - 28, 34);
+    jCtx.stroke();
+    // Little sage leaves along the vine
+    const leafPts = [[70, 31, -0.4], [148, 24, 0.5], [270, 29, -0.3], [360, 34, 0.4], [520, 28, -0.4], [690, 24, 0.5], [840, 31, -0.3], [940, 28, 0.4]];
+    jCtx.fillStyle = "rgba(130, 154, 114, 0.75)";
+    for (const [lx, ly, rot] of leafPts) {
+      jCtx.save();
+      jCtx.translate(lx, ly);
+      jCtx.rotate(rot);
+      jCtx.beginPath();
+      jCtx.ellipse(0, 0, 11, 4.5, 0, 0, Math.PI * 2);
+      jCtx.fill();
+      jCtx.restore();
+    }
+    jCtx.restore();
+
+    // Expressive brush-calligraphy "聚 坊" in LXGW WenKai TC / Kaiti TC
+    const kaiFont = "'LXGW WenKai TC', 'Kaiti TC', 'STKaiti', 'DFKai-SB', 'Noto Serif TC', serif";
+    jCtx.save();
+    jCtx.textAlign = "center";
+    jCtx.textBaseline = "middle";
+    jCtx.font = `700 112px ${kaiFont}`;
+    // Soft ink shadow for calligraphic richness
+    jCtx.fillStyle = "rgba(92, 108, 82, 0.14)";
+    jCtx.fillText("聚  坊", 184, h / 2 + 12);
+    jCtx.fillStyle = "#4F6146";
+    jCtx.fillText("聚  坊", 181, h / 2 + 9);
+    jCtx.restore();
+
+    // Subtle traditional vermilion calligraphy seal stamp beside "坊"
+    jCtx.save();
+    jCtx.fillStyle = "#B54137";
+    jCtx.fillRect(322, 152, 24, 34);
+    jCtx.fillStyle = "#FAF6EC";
+    jCtx.font = "700 13px 'Noto Serif TC', serif";
+    jCtx.textAlign = "center";
+    jCtx.textBaseline = "middle";
+    jCtx.fillText("銘", 334, 162);
+    jCtx.fillText("恩", 334, 177);
+    jCtx.restore();
+
+    // Psalm 95:6-7 cleanly typeset in graceful Kaiti calligraphy on the right
+    jCtx.fillStyle = "#3B342C";
+    jCtx.font = `700 26px ${kaiFont}`;
+    jCtx.textAlign = "center";
+    jCtx.textBaseline = "middle";
+    jCtx.fillText("來啊，我們要俯伏敬拜，在造我們的耶和華面前跪拜。", 668, 72);
+    jCtx.fillText("因為祂是我們的上帝；", 668, 112);
+    jCtx.fillText("我們是祂草場的百姓，是祂手中的羊。", 668, 152);
+    jCtx.fillText("惟願你們今天聽祂的話！", 644, 192);
+    jCtx.font = `700 20px ${kaiFont}`;
+    jCtx.fillStyle = "#6C6458";
+    jCtx.fillText("詩 95:6–7", 920, 198);
+    signJufangDigitalTex.needsUpdate = true;
+  }
+
+  drawJufangBanner();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => drawJufangBanner());
+  }
 
   // 9. Clean Digital Pastors' Door Plate
   const doorPlateTex = makeCanvasTex(320, 110, (ctx, w, h) => {
@@ -261,11 +327,15 @@ export function createMaterials() {
     ctx.fillText("CRYSTALLIZATION", 0, 0);
     ctx.restore();
 
-    // "凝點" cleanly engraved in the center of the lower wooden plank
-    ctx.fillStyle = "#261B12";
+    // "凝點" extra-bold carved engraving in the center of the lower wooden plank
+    ctx.fillStyle = "#20150D";
+    ctx.strokeStyle = "#20150D";
+    ctx.lineWidth = 3.5;
+    ctx.lineJoin = "round";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = "700 54px 'Noto Serif TC', 'Songti TC', serif";
+    ctx.font = "900 74px 'Noto Serif TC', 'Songti TC', serif";
+    ctx.strokeText("凝 點", w / 2, plankY + plankH / 2 + 4);
     ctx.fillText("凝 點", w / 2, plankY + plankH / 2 + 4);
   });
 
@@ -464,9 +534,10 @@ export function createMaterials() {
     poinsettiaRed: new THREE.MeshStandardMaterial({ color: 0xB81D24, roughness: 0.7 }),
     leafGreen: new THREE.MeshStandardMaterial({ color: 0x22542F, roughness: 0.7 }),
     goldFoil: new THREE.MeshStandardMaterial({ color: 0xD1A347, roughness: 0.35, metalness: 0.65 }),
-    // Friendly social worker figurine materials
+    // Friendly social worker & church staff figurine materials
     figureSkin: new THREE.MeshStandardMaterial({ color: 0xF5D9BC, roughness: 0.55 }),
     figureCardigan: new THREE.MeshStandardMaterial({ color: 0x5E8E85, roughness: 0.68 }),
+    figureStaffNavy: new THREE.MeshStandardMaterial({ color: 0x3D5685, roughness: 0.66 }),
     figureHair: new THREE.MeshStandardMaterial({ color: 0x3A2E28, roughness: 0.7 }),
     glowWarm: new THREE.MeshStandardMaterial({
       color: 0xFFF4DC,
