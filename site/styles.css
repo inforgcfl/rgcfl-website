@@ -355,20 +355,37 @@ p {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background: rgba(255, 252, 246, 0.92);
+  gap: 0.55rem;
+  background: rgba(255, 252, 246, 0.93);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--ink-primary);
-  border: 1px solid rgba(184, 142, 88, 0.65);
-  border-radius: 999px;
-  padding: 0.36rem 0.82rem 0.36rem 0.55rem;
-  font-size: 0.84rem;
-  font-weight: 600;
+  border: 1px solid rgba(184, 142, 88, 0.68);
+  border-radius: 16px;
+  padding: 0.42rem 0.92rem 0.44rem 0.65rem;
+  text-align: left;
   white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(34, 24, 12, 0.16);
   transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.25s ease;
+}
+
+.hotspot-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.24;
+}
+
+.hotspot-main {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.hotspot-sub {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--oak-deep);
+  margin-top: 0.08rem;
 }
 
 .hotspot-pin:hover {
@@ -377,13 +394,21 @@ p {
   color: #FFFFFF;
 }
 
+.hotspot-pin:hover .hotspot-sub,
+.hotspot-pin--cta .hotspot-sub {
+  color: rgba(255, 246, 228, 0.9);
+}
+
 .hotspot-pin--cta {
   background: var(--brand-navy);
   border-color: rgba(255, 255, 255, 0.55);
   color: #FFFFFF;
-  padding: 0.58rem 1.2rem 0.58rem 0.85rem;
-  font-size: 0.98rem;
+  padding: 0.52rem 1.15rem 0.54rem 0.82rem;
   box-shadow: 0 10px 28px rgba(30, 50, 126, 0.38);
+}
+
+.hotspot-pin--cta .hotspot-main {
+  font-size: 0.96rem;
 }
 
 .hotspot-pin--cta:hover {

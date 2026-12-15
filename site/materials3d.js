@@ -8,17 +8,24 @@ function makeCanvasTex(w, h, drawFn, repeatX = 1, repeatY = 1) {
   drawFn(ctx, w, h);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(repeatX, repeatY);
+  if (repeatX !== 1 || repeatY !== 1) {
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(repeatX, repeatY);
+  }
   return tex;
 }
 
 export function createMaterials() {
   const loader = new THREE.TextureLoader();
-  const loadImg = (path) => {
+  const loadImg = (path, repeatX = 1, repeatY = 1) => {
     const t = loader.load(path);
     t.colorSpace = THREE.SRGBColorSpace;
+    if (repeatX !== 1 || repeatY !== 1) {
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(repeatX, repeatY);
+    }
     return t;
   };
 
@@ -58,7 +65,7 @@ export function createMaterials() {
     }
   }, 6, 2);
 
-  // 4. Natural light oak wood grain (Pulpit, tables, cabinets)
+  // 4. Natural light oak wood grain
   const lightOakTex = makeCanvasTex(256, 256, (ctx, w, h) => {
     ctx.fillStyle = "#D8BE98";
     ctx.fillRect(0, 0, w, h);
@@ -98,21 +105,130 @@ export function createMaterials() {
     }
   }, 8, 1);
 
-  // 7. Calligraphy hanging scrolls ("銘恩" & "靜寫")
-  const makeScrollTex = (c1, c2) => makeCanvasTex(160, 360, (ctx, w, h) => {
-    ctx.fillStyle = "#F5F0E5";
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#E3A79B";
-    ctx.fillRect(22, 48, w - 44, h - 96);
-    ctx.fillStyle = "#241E1A";
-    ctx.font = "bold 64px 'Noto Serif TC', serif";
+  // 7. Clean Digital Plaque: "街坊心晴閣" (transparent organic cloud shape — zero boxy photo frame)
+  const signCafeDigitalTex = makeCanvasTex(640, 300, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    // Organic peanut/cloud silhouette matching the real wood plaque
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(110, 48);
+    ctx.bezierCurveTo(210, 22, 305, 62, 415, 36);
+    ctx.bezierCurveTo(545, 8, 622, 72, 608, 168);
+    ctx.bezierCurveTo(596, 252, 495, 272, 392, 252);
+    ctx.bezierCurveTo(295, 232, 222, 286, 118, 264);
+    ctx.bezierCurveTo(22, 244, 14, 152, 40, 94);
+    ctx.bezierCurveTo(55, 62, 76, 56, 110, 48);
+    ctx.closePath();
+
+    const bgGrad = ctx.createLinearGradient(0, 25, 0, 270);
+    bgGrad.addColorStop(0, "#F6ECDA");
+    bgGrad.addColorStop(0.68, "#EFE0C2");
+    bgGrad.addColorStop(1, "#D8DFB4");
+    ctx.fillStyle = bgGrad;
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#C6AF88";
+    ctx.stroke();
+
+    // Soft rolling sunlit hills clipped inside organic shape
+    ctx.clip();
+    ctx.fillStyle = "#B7C88B";
+    ctx.beginPath();
+    ctx.moveTo(0, 225);
+    ctx.quadraticCurveTo(180, 178, 355, 212);
+    ctx.quadraticCurveTo(500, 238, 640, 184);
+    ctx.lineTo(640, 300);
+    ctx.lineTo(0, 300);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#88A569";
+    ctx.beginPath();
+    ctx.moveTo(0, 255);
+    ctx.quadraticCurveTo(230, 208, 435, 240);
+    ctx.quadraticCurveTo(555, 256, 640, 216);
+    ctx.lineTo(640, 300);
+    ctx.lineTo(0, 300);
+    ctx.closePath();
+    ctx.fill();
+
+    // Warm sun glow
+    const sun = ctx.createRadialGradient(485, 92, 6, 485, 92, 68);
+    sun.addColorStop(0, "rgba(255, 236, 175, 0.85)");
+    sun.addColorStop(1, "rgba(255, 236, 175, 0)");
+    ctx.fillStyle = sun;
+    ctx.fillRect(390, 20, 190, 160);
+
+    // Clean warm calligraphic title
+    ctx.fillStyle = "#2E3A2B";
+    ctx.font = "700 66px 'Noto Serif TC', 'Songti TC', serif";
     ctx.textAlign = "center";
-    ctx.fillText(c1, w / 2, 150);
-    ctx.fillText(c2, w / 2, 245);
+    ctx.textBaseline = "middle";
+    ctx.fillText("街 坊 心 晴 閣", w / 2, 134);
+    ctx.restore();
   });
 
-  // 8. Projected borderless 2027 theme texture (feathered warm wall projection)
+  // 8. Clean Digital Banner: "聚坊 · 詩 95:6-7" (crisp warm parchment, zero silver tinsel)
+  const signJufangDigitalTex = makeCanvasTex(960, 230, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#F8F3E8");
+    g.addColorStop(1, "#EFE7D6");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle olive botanical border frame
+    ctx.strokeStyle = "#8C9C7E";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(12, 12, w - 24, h - 24);
+    ctx.strokeStyle = "#C9B99B";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(22, 22, w - 44, h - 44);
+
+    // Decorative divider line
+    ctx.strokeStyle = "#B8A78A";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(310, 42);
+    ctx.lineTo(310, h - 42);
+    ctx.stroke();
+
+    // "聚坊" bold serif calligraphy on left
+    ctx.fillStyle = "#52624D";
+    ctx.font = "700 96px 'Noto Serif TC', 'Songti TC', serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("聚 坊", 164, h / 2 + 4);
+
+    // Psalm 95:6-7 cleanly typeset on right
+    ctx.fillStyle = "#3E362E";
+    ctx.font = "600 28px 'Noto Serif TC', 'Songti TC', serif";
+    ctx.textAlign = "center";
+    ctx.fillText("來啊，我們要俯伏敬拜，在造我們的耶和華面前跪拜。", 630, 62);
+    ctx.fillText("因為祂是我們的上帝；", 630, 104);
+    ctx.fillText("我們是祂草場的百姓，是祂手中的羊。", 630, 146);
+    ctx.fillText("惟願你們今天聽祂的話！", 605, 186);
+    ctx.font = "600 20px 'Noto Sans TC', sans-serif";
+    ctx.fillStyle = "#6E6356";
+    ctx.fillText("詩 95:6–7", 865, 192);
+  });
+
+  // 9. Clean Digital Pastors' Door Plate
+  const doorPlateTex = makeCanvasTex(320, 110, (ctx, w, h) => {
+    ctx.fillStyle = "#564A42";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#DFC9A8";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(6, 6, w - 12, h - 12);
+    ctx.fillStyle = "#FAF5EB";
+    ctx.font = "700 32px 'Noto Serif TC', serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("會議室 · 牧者間", w / 2, h / 2 + 2);
+  });
+
   const proj2027Tex = loadImg("./assets/theme-2027.jpg");
+  const scrollMingEnTex = loadImg("./assets/textures/scroll-mingen.jpg");
+  const scrollJingXieTex = loadImg("./assets/textures/scroll-jingxie.jpg");
 
   return {
     whiteWall: new THREE.MeshStandardMaterial({ color: 0xF7F3EC, roughness: 0.88 }),
@@ -124,28 +240,38 @@ export function createMaterials() {
     lightOak: new THREE.MeshStandardMaterial({ map: lightOakTex, roughness: 0.55 }),
     warmTanPartition: new THREE.MeshStandardMaterial({ color: 0xC6B094, roughness: 0.7 }),
     darkWalnut: new THREE.MeshStandardMaterial({ map: darkWalnutTex, roughness: 0.58 }),
+    doorFrameAccent: new THREE.MeshStandardMaterial({ color: 0x7A5736, roughness: 0.52 }),
     curtain: new THREE.MeshStandardMaterial({ map: curtainTex, roughness: 0.85 }),
     clearGlass: new THREE.MeshPhysicalMaterial({
       color: 0xEEF6F5,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.22,
       roughness: 0.08,
-      metalness: 0.1
+      metalness: 0.08,
+      depthWrite: false
     }),
     frostedSageGlass: new THREE.MeshPhysicalMaterial({
-      color: 0x9BB5A8,
+      color: 0x99B4A6,
       transparent: true,
-      opacity: 0.76,
+      opacity: 0.74,
       roughness: 0.42
     }),
-    metalSilver: new THREE.MeshStandardMaterial({ color: 0xC9CDD1, roughness: 0.28, metalness: 0.78 }),
-    metalDark: new THREE.MeshStandardMaterial({ color: 0x242426, roughness: 0.4, metalness: 0.6 }),
+    metalSilver: new THREE.MeshStandardMaterial({ color: 0xCFD3D8, roughness: 0.24, metalness: 0.84 }),
+    sinkSteel: new THREE.MeshStandardMaterial({ color: 0xB8BEC5, roughness: 0.22, metalness: 0.88 }),
+    metalDark: new THREE.MeshStandardMaterial({ color: 0x1F2022, roughness: 0.38, metalness: 0.62 }),
+    cymbalBronze: new THREE.MeshStandardMaterial({ color: 0xB6924E, roughness: 0.32, metalness: 0.76 }),
+    drumMeshHead: new THREE.MeshStandardMaterial({ color: 0xEAE4D7, roughness: 0.72 }),
     velvetPurple: new THREE.MeshStandardMaterial({ color: 0x3D1538, roughness: 0.9 }),
     chairSage: new THREE.MeshStandardMaterial({ color: 0xBAC4BE, roughness: 0.6 }),
+    chairLeather: new THREE.MeshStandardMaterial({ color: 0x8C5E42, roughness: 0.65 }),
     sofaCream: new THREE.MeshStandardMaterial({ color: 0xF1ECE2, roughness: 0.75 }),
     poinsettiaRed: new THREE.MeshStandardMaterial({ color: 0xB81D24, roughness: 0.7 }),
     leafGreen: new THREE.MeshStandardMaterial({ color: 0x22542F, roughness: 0.7 }),
     goldFoil: new THREE.MeshStandardMaterial({ color: 0xD1A347, roughness: 0.35, metalness: 0.65 }),
+    // Friendly social worker figurine materials
+    figureSkin: new THREE.MeshStandardMaterial({ color: 0xF5D9BC, roughness: 0.55 }),
+    figureCardigan: new THREE.MeshStandardMaterial({ color: 0x5E8E85, roughness: 0.68 }),
+    figureHair: new THREE.MeshStandardMaterial({ color: 0x3A2E28, roughness: 0.7 }),
     glowWarm: new THREE.MeshStandardMaterial({
       color: 0xFFF4DC,
       emissive: 0xFFE3AC,
@@ -157,7 +283,7 @@ export function createMaterials() {
       emissive: 0x17C976,
       emissiveIntensity: 1.8
     }),
-    // Real church photographic signage & artwork
+    // Real photographic signage + digital redrawn plaques
     signMingEn: new THREE.MeshStandardMaterial({
       map: loadImg("./assets/textures/sign-mingen.jpg"),
       emissive: 0xFFDFA6,
@@ -169,23 +295,18 @@ export function createMaterials() {
       map: loadImg("./assets/textures/sign-storefront-banner.jpg"),
       roughness: 0.35
     }),
-    signJufang: new THREE.MeshStandardMaterial({
-      map: loadImg("./assets/textures/sign-jufang.jpg"),
-      roughness: 0.7
-    }),
+    signJufang: new THREE.MeshStandardMaterial({ map: signJufangDigitalTex, roughness: 0.55 }),
     signCafe: new THREE.MeshStandardMaterial({
-      map: loadImg("./assets/textures/sign-cafe.jpg"),
-      roughness: 0.6
-    }),
-    booksShelf: new THREE.MeshStandardMaterial({
-      map: loadImg("./assets/textures/books-shelf.jpg"),
-      roughness: 0.75
-    }),
-    wallProjection2027: new THREE.MeshBasicMaterial({
-      map: proj2027Tex,
+      map: signCafeDigitalTex,
       transparent: true,
-      opacity: 0.93
+      alphaTest: 0.15,
+      roughness: 0.5
     }),
+    doorPlate: new THREE.MeshStandardMaterial({ map: doorPlateTex, roughness: 0.45 }),
+    // Pure tight book-spine strips (zero clutter)
+    booksRowTop: new THREE.MeshStandardMaterial({ map: loadImg("./assets/textures/books-row-clean.jpg", 3, 1), roughness: 0.72 }),
+    booksRowBot: new THREE.MeshStandardMaterial({ map: loadImg("./assets/textures/books-row-clean-2.jpg", 3, 1), roughness: 0.72 }),
+    wallProjection2027: new THREE.MeshBasicMaterial({ map: proj2027Tex, transparent: true, opacity: 0.93 }),
     tvScreen2027: new THREE.MeshStandardMaterial({
       map: proj2027Tex,
       emissive: 0xFFFFFF,
@@ -193,11 +314,21 @@ export function createMaterials() {
       emissiveIntensity: 0.45,
       roughness: 0.25
     }),
-    banner2027: new THREE.MeshStandardMaterial({
-      map: loadImg("./assets/theme-2027-banner.jpg"),
-      roughness: 0.5
+    banner2027: new THREE.MeshStandardMaterial({ map: loadImg("./assets/theme-2027-banner.jpg"), roughness: 0.5 }),
+    // Real brushwork calligraphy scrolls white-balanced to 3D wall
+    scrollMingEn: new THREE.MeshStandardMaterial({
+      map: scrollMingEnTex,
+      emissive: 0xFFFFFF,
+      emissiveMap: scrollMingEnTex,
+      emissiveIntensity: 0.16,
+      roughness: 0.78
     }),
-    scrollMingEn: new THREE.MeshStandardMaterial({ map: makeScrollTex("銘", "恩"), roughness: 0.8 }),
-    scrollJingXie: new THREE.MeshStandardMaterial({ map: makeScrollTex("靜", "寫"), roughness: 0.8 })
+    scrollJingXie: new THREE.MeshStandardMaterial({
+      map: scrollJingXieTex,
+      emissive: 0xFFFFFF,
+      emissiveMap: scrollJingXieTex,
+      emissiveIntensity: 0.16,
+      roughness: 0.78
+    })
   };
 }

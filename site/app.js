@@ -759,6 +759,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (hs.action.type === "enter-church") {
         window.startEntranceMusic?.();
         state.scene3d.goToStation(1);
+      } else if (hs.action.type === "goto-station") {
+        state.scene3d.goToStation(hs.action.station);
       } else if (hs.action.type === "drawer") {
         state.selectedNewsId = null;
         if (hs.action.view === "pastoral") state.pastoralSubtab = "devotionals";
