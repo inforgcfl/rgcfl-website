@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAF8F4" />
-  <title>基督教銘恩堂粉嶺堂 — Remembrance of Grace Church Fanling Church</title>
-  <meta name="description" content="基督教銘恩堂粉嶺堂官方網站。聚會地址：新界粉嶺新運路38號祥華商場3樓L304室。查閱崇拜時間、本週程序表、最新消息、牧聲道講道、釋經靈修及原創詩歌。" />
+  <title>基督教銘恩堂粉嶺堂 — 3D 空間導覽 (Remembrance of Grace Church Fanling Church)</title>
+  <meta name="description" content="推門步入基督教銘恩堂粉嶺堂（粉嶺祥華商場3樓L304室）：探索接待處、銘恩園服務中心、白牆淺木禮堂與教會圖書館，查閱本週程序表、438篇釋經靈修、神學課程及原創詩歌。" />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,114 +23,81 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">跳至主要內容</a>
-
-  <!-- 緊急／惡劣天氣通告欄（由 Google Sheet「特別通告」控制自動顯示） -->
-  <div id="urgent-banner" class="urgent-banner" role="region" aria-label="特別聚會通告" hidden>
-    <div class="urgent-banner__inner">
-      <span class="urgent-badge" id="urgent-badge">特別通告</span>
-      <span id="urgent-text"></span>
-    </div>
+  <!-- 載入過場 -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <img src="./assets/logo.png" alt="基督教銘恩堂粉嶺堂會徽" class="preloader__logo" width="64" height="64" />
+    <div class="preloader__title">基督教銘恩堂粉嶺堂</div>
+    <div style="font-size:0.86rem;color:var(--ink-secondary);">預備 L304 禮堂空間中…</div>
+    <div class="preloader__bar"><div class="preloader__fill"></div></div>
   </div>
 
-  <!-- 頂部資訊及長者字體大小切換列 -->
-  <div class="utility-bar">
-    <div class="utility-bar__inner">
-      <div class="utility-bar__info">
-        <span>粉嶺祥華商場 3 樓 L304 室</span>
-        <span aria-hidden="true">|</span>
-        <a href="https://wa.me/85296596227" target="_blank" rel="noopener noreferrer" class="tabular">電話 / WhatsApp：9659 6227</a>
-        <span aria-hidden="true">|</span>
-        <a href="#weather">惡劣天氣指引</a>
-      </div>
-      <div class="font-switcher" role="group" aria-label="字體大小選擇">
-        <span class="font-switcher__label">字體大小：</span>
-        <button type="button" class="font-btn" data-scale="normal" aria-pressed="true">標準</button>
-        <button type="button" class="font-btn" data-scale="large" aria-pressed="false">大字</button>
-        <button type="button" class="font-btn" data-scale="xlarge" aria-pressed="false">特大</button>
-      </div>
-    </div>
-  </div>
+  <!-- Three.js 3D 空間畫布 -->
+  <div id="webgl-container" aria-label="基督教銘恩堂粉嶺堂 3D 空間互動場景"></div>
 
-  <!-- 主導航欄 -->
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a href="#home" class="brand-link">
-        <img src="./assets/logo.png" alt="基督教銘恩堂粉嶺堂會徽" class="brand-logo" width="46" height="46" fetchpriority="high" />
-        <span class="brand-text">
-          <span class="brand-name">基督教銘恩堂粉嶺堂</span>
-          <span class="brand-sub" translate="no">Remembrance of Grace Church Fanling Church</span>
-        </span>
-      </a>
+  <!-- 3D 物件對應懸浮熱點標籤層 -->
+  <div id="hotspots-layer" aria-label="空間內可點擊資訊項目"></div>
 
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav">
-        <span>選單</span>
-      </button>
+  <!-- 頂部極簡 HUD：左邊會徽與所在空間、中間特別通告、右邊旋轉黑膠唱片開關 -->
+  <header class="hud-top">
+    <button type="button" class="hud-brand" id="hud-brand-home" title="返回 L304 正門走廊">
+      <img src="./assets/logo.png" alt="粉嶺堂會徽" class="hud-brand__logo" width="38" height="38" />
+      <span style="text-align:left;">
+        <span class="hud-brand__title">基督教銘恩堂粉嶺堂</span>
+        <span class="hud-brand__room" id="hud-room-name">01 · 祥華商場 L304 正門</span>
+      </span>
+    </button>
 
-      <nav class="main-nav" id="main-nav" aria-label="主導航">
-        <a href="#home" class="nav-link is-active" data-route="home">首頁</a>
-        <a href="#worship" class="nav-link" data-route="worship">聚會及程序表</a>
-        <a href="#news" class="nav-link" data-route="news">最新消息</a>
-        <a href="#pastoral" class="nav-link" data-route="pastoral">牧聲道</a>
-        <a href="#hymns" class="nav-link" data-route="hymns">原創詩歌</a>
-        <a href="#about" class="nav-link" data-route="about">認識及奉獻</a>
-      </nav>
-    </div>
+    <div id="urgent-banner" class="hud-urgent" role="region" aria-label="特別聚會通告" hidden></div>
+
+    <button type="button" id="vinyl-btn" class="vinyl-btn" aria-label="播放或暫停背景詩歌《獻呈銘恩祭》" aria-pressed="false" title="開關背景詩歌">
+      <div class="vinyl-disc"></div>
+      <svg class="vinyl-tonearm" viewBox="0 0 24 34" fill="none" aria-hidden="true">
+        <circle cx="18" cy="6" r="4" fill="#D9D2C5" stroke="#5A5147" stroke-width="1.2" />
+        <path d="M18 6 L13 24 L8 28" stroke="#E5DDD0" stroke-width="2.2" stroke-linecap="round" />
+        <rect x="5" y="26" width="5" height="4" rx="1" transform="rotate(-25 5 26)" fill="#B88E58" />
+      </svg>
+    </button>
   </header>
 
-  <!-- 主要內容區 -->
-  <main id="main-content" tabindex="-1">
-    <div class="container section">
-      <p aria-live="polite">載入教會資料中…</p>
-    </div>
-  </main>
+  <!-- 操作小提示 -->
+  <div id="hud-hint" class="hud-hint">點擊 L304 玻璃大門推門進入教會</div>
 
-  <!-- 頁尾 -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h3>基督教銘恩堂粉嶺堂</h3>
-          <p style="color:#D8CFC2; max-width:44ch;">
-            在神所託付的社區內，建立一個有耶穌基督生命的門徒群體，透過聖經教導、愛心服侍和門徒訓練，改變生命。
-          </p>
-          <p class="tabular" style="margin-bottom:0.35rem;">地址：新界粉嶺新運路 38 號祥華商場 3 樓 L304 室</p>
-          <p class="tabular" style="margin-bottom:0.35rem;">電話 / WhatsApp：<a href="https://wa.me/85296596227" target="_blank" rel="noopener noreferrer">9659 6227</a></p>
-          <p style="margin-bottom:0;">電郵：<a href="mailto:rgcflc@gmail.com">rgcflc@gmail.com</a></p>
+  <!-- 底部 4 站快速跳轉列 -->
+  <nav class="station-bar" aria-label="教會空間導覽站點">
+    <button type="button" class="station-step-btn" id="prev-station-btn" aria-label="返回上一個空間" disabled>‹</button>
+    <button type="button" class="station-btn is-active" data-station="0">01 正門</button>
+    <button type="button" class="station-btn" data-station="1">02 接待處 · 銘恩園</button>
+    <button type="button" class="station-btn" data-station="2">03 禮堂主堂</button>
+    <button type="button" class="station-btn" data-station="3">04 活動室 · 圖書館</button>
+    <button type="button" class="station-step-btn" id="next-station-btn" aria-label="前往下一個空間">›</button>
+  </nav>
+
+  <!-- 內容閱讀側欄彈窗（保留長者字體切換及全站 646 篇資料庫） -->
+  <div id="drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-header__left">
+          <span id="drawer-location-tag" class="drawer-location-tag">接待處</span>
         </div>
-
-        <div>
-          <h4>崇拜聚會時間</h4>
-          <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.45rem;" class="tabular">
-            <li>主日早堂：上午 9:00 – 10:15</li>
-            <li>主日午堂：上午 10:30 – 12:00（附直播）</li>
-            <li>青年崇拜：主日中午 12:30 – 1:30</li>
-            <li>週六晚堂：晚上 7:30 – 9:00</li>
-            <li>週五崇拜：上午 10:00 – 11:00</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>常用快速連結</h4>
-          <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.45rem;">
-            <li><a href="#bulletins">本週及歷年崇拜程序表</a></li>
-            <li><a href="#pastoral">牧聲道（講道重溫 · 課程 · 438 篇靈修）</a></li>
-            <li><a href="#giving">奉獻方法（轉數快 FPS / 銀行轉帳）</a></li>
-            <li><a href="#weather">惡劣天氣聚會安排</a></li>
-            <li><a href="https://www.youtube.com/channel/UCgDiAM-OxEeT17BmwsvDzZw" target="_blank" rel="noopener noreferrer">粉嶺堂 YouTube 頻道</a></li>
-          </ul>
+        <div class="drawer-controls">
+          <div role="group" aria-label="字體大小" style="display:inline-flex;align-items:center;gap:0.3rem;margin-right:0.35rem;">
+            <span style="font-size:0.8rem;color:var(--ink-secondary);">字體：</span>
+            <button type="button" class="font-btn" data-scale="normal" aria-pressed="true">標準</button>
+            <button type="button" class="font-btn" data-scale="large" aria-pressed="false">大字</button>
+            <button type="button" class="font-btn" data-scale="xlarge" aria-pressed="false">特大</button>
+          </div>
+          <button type="button" id="drawer-close-btn" class="drawer-close-btn">✕ 返回空間</button>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="footer-year">2026</span> 基督教銘恩堂粉嶺堂有限公司 版權所有</span>
-        <span>堂主任：鄭才之牧師</span>
-      </div>
+      <div id="drawer-body" class="drawer-body" tabindex="-1"></div>
     </div>
-  </footer>
+  </div>
 
-  <div id="toast-live" aria-live="polite" style="position:fixed; bottom:20px; right:20px; z-index:999; pointer-events:none;"></div>
+  <!-- 背景原創詩歌音檔 -->
+  <audio id="bgm-audio" src="./assets/audio/grace-offering.mp3" preload="auto" loop></audio>
 
-  <script src="./app.js" defer></script>
+  <div id="toast-live" aria-live="polite" style="position:fixed; bottom:84px; right:20px; z-index:999; pointer-events:none;"></div>
+
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
