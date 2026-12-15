@@ -226,6 +226,34 @@ export function createMaterials() {
     ctx.fillText("會議室 · 牧者間", w / 2, h / 2 + 2);
   });
 
+  // 10. Clean Digital Wooden Plaque above Activity Room Fridge: "CRYSTALLIZATION 凝點"
+  const signCrystallizationTex = makeCanvasTex(480, 200, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#D3B287");
+    g.addColorStop(1, "#BE9A6C");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#9C7B50";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(4, 4, w - 8, h - 8);
+    // Subtle wood grain streaks
+    ctx.strokeStyle = "rgba(110, 80, 44, 0.16)";
+    ctx.lineWidth = 2;
+    for (let y = 16; y < h; y += 14) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y + 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#2A1F16";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "800 44px 'Noto Sans TC', Impact, sans-serif";
+    ctx.fillText("CRYSTALLIZATION", w / 2, 74);
+    ctx.font = "700 54px 'Noto Serif TC', 'Songti TC', serif";
+    ctx.fillText("凝  點", w / 2, 144);
+  });
+
   const proj2027Tex = loadImg("./assets/theme-2027.jpg");
   const scrollMingEnTex = loadImg("./assets/textures/scroll-mingen.jpg");
   const scrollJingXieTex = loadImg("./assets/textures/scroll-jingxie.jpg");
@@ -257,6 +285,7 @@ export function createMaterials() {
       roughness: 0.42
     }),
     metalSilver: new THREE.MeshStandardMaterial({ color: 0xCFD3D8, roughness: 0.24, metalness: 0.84 }),
+    fridgeGreySilver: new THREE.MeshStandardMaterial({ color: 0x9DA4AC, roughness: 0.3, metalness: 0.72 }),
     sinkSteel: new THREE.MeshStandardMaterial({ color: 0xB8BEC5, roughness: 0.22, metalness: 0.88 }),
     metalDark: new THREE.MeshStandardMaterial({ color: 0x1F2022, roughness: 0.38, metalness: 0.62 }),
     cymbalBronze: new THREE.MeshStandardMaterial({ color: 0xB6924E, roughness: 0.32, metalness: 0.76 }),
@@ -303,6 +332,7 @@ export function createMaterials() {
       roughness: 0.5
     }),
     doorPlate: new THREE.MeshStandardMaterial({ map: doorPlateTex, roughness: 0.45 }),
+    signCrystallization: new THREE.MeshStandardMaterial({ map: signCrystallizationTex, roughness: 0.55 }),
     // Pure tight book-spine strips (zero clutter)
     booksRowTop: new THREE.MeshStandardMaterial({ map: loadImg("./assets/textures/books-row-clean.jpg", 3, 1), roughness: 0.72 }),
     booksRowBot: new THREE.MeshStandardMaterial({ map: loadImg("./assets/textures/books-row-clean-2.jpg", 3, 1), roughness: 0.72 }),

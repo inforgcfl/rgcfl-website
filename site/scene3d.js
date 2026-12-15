@@ -5,29 +5,29 @@ import { buildChurchWorld } from "./rooms3d.js";
 export const STATIONS = [
   {
     index: 0,
-    name: "01 · 祥華商場 L304 正門",
+    name: "祥華商場 L304 正門",
     hint: "點擊 L304 玻璃大門推門進入教會",
     pos: new THREE.Vector3(-0.35, 1.56, 3.85),
     look: new THREE.Vector3(0.45, 1.45, -0.5)
   },
   {
     index: 1,
-    name: "02 · 接待處 · 銘恩園服務中心",
-    hint: "左右輕移視角，點擊揮手社工、程序表、奉獻箱、大電視或「進入禮堂」",
-    pos: new THREE.Vector3(-0.05, 1.6, -1.05),
-    look: new THREE.Vector3(0.75, 1.44, -5.2)
+    name: "接待處 · 銘恩園服務中心",
+    hint: "左右輕移視角，點擊揮手社工、程序表、奉獻箱、最新消息或「進入禮堂」",
+    pos: new THREE.Vector3(0.15, 1.62, -0.18),
+    look: new THREE.Vector3(1.15, 1.48, -5.2)
   },
   {
     index: 2,
-    name: "03 · L304 禮堂主堂",
-    hint: "左右輕移視角，點擊查閱靈修講道、年度主題直播或原創詩歌",
+    name: "L304 禮堂主堂",
+    hint: "左右輕移視角，點擊查閱講道與靈修、年度主題直播或原創詩歌",
     pos: new THREE.Vector3(2.45, 1.68, -10.8),
     look: new THREE.Vector3(-3.85, 2.1, -10.85)
   },
   {
     index: 3,
-    name: "04 · 多功能活動室 · 教會圖書館",
-    hint: "點擊查閱 30 套神學查經課程、13 個團契小組或認識教會",
+    name: "多功能活動室 · 教會圖書館",
+    hint: "點擊查閱神學及聖經課程、各團契及小組、主內連結或認識粉嶺堂",
     pos: new THREE.Vector3(13.25, 1.64, -11.45),
     look: new THREE.Vector3(18.5, 1.44, -10.65)
   }
@@ -182,8 +182,8 @@ export class ChurchScene3D {
   }
 
   _syncFovForAspect(aspect) {
-    // Slightly wider FOV on vertical mobile screens so rooms stay spacious
-    this.camera.fov = aspect < 0.85 ? 68 : aspect < 1.2 ? 60 : 53;
+    // Slightly wider FOV so both left counter & right scrolls fit comfortably across screens
+    this.camera.fov = aspect < 0.85 ? 70 : aspect < 1.2 ? 62 : 56;
     this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
   }

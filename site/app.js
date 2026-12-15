@@ -13,7 +13,7 @@ const state = {
   selectedBulletinYear: "all",
   selectedBulletinId: null,
   selectedNewsId: null,
-  pastoralSubtab: "devotionals", // devotionals | sermons | article
+  pastoralSubtab: "sermons", // sermons | devotionals | article
   selectedArticleId: null,
   devotionalQuery: "",
   devotionalSeries: "all",
@@ -21,10 +21,24 @@ const state = {
   sermonQuery: "",
   sermonPage: 1,
   librarySubtab: "series", // series | guide
-  aboutSubtab: "welcome", // welcome | map | links
+  aboutSubtab: "welcome", // welcome | map
   musicStartedOnce: false,
   musicUserMuted: false
 };
+
+const WA_ICON_SVG = `<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 13.99c-.25.7-1.44 1.34-1.99 1.42-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/></svg>`;
+
+function enhanceWhatsAppLinks(container) {
+  if (!container) return;
+  container.querySelectorAll('.reader-content a[href*="wa.me"], .reader-content a[href*="whatsapp.com"]').forEach((a) => {
+    a.classList.add("wa-inline-btn");
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+    if (!a.querySelector(".wa-icon")) {
+      a.insertAdjacentHTML("afterbegin", WA_ICON_SVG);
+    }
+  });
+}
 
 function esc(str) {
   if (str === null || str === undefined) return "";
@@ -191,10 +205,11 @@ async function renderDrawerContent() {
       <div class="giving-card" style="margin-bottom:1.2rem;">
         <h3 style="margin-bottom:0.45rem;">中心服務及聯絡資料</h3>
         <p style="margin-bottom:0.4rem;"><strong>地址：</strong>${esc(c.church.address)}（推開正門左邊即為中心社工接待櫃位）</p>
-        <p class="tabular" style="margin-bottom:1rem;"><strong>查詢電話 / WhatsApp：</strong><a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.church.phone)}</a></p>
+        <p class="tabular" style="margin-bottom:1rem;"><strong>查詢電話／WhatsApp：</strong><a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.church.phone)}</a></p>
         <div class="btn-row">
-          <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">前往「銘恩園服務中心」專頁</a>
-          <button type="button" class="btn btn--oak" data-open-view="news" data-open-loc="街坊心晴閣 · 最新活動">查看近期中心及教會活動</button>
+          <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">前往「銘恩園服務中心」Facebook 專頁</a>
+          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 查詢活動</a>
+          <button type="button" class="btn btn--oak" data-open-view="news" data-open-loc="最新消息及活動報名">查看近期教會及中心活動</button>
         </div>
       </div>`;
     return;
@@ -270,8 +285,8 @@ async function renderDrawerContent() {
     body.innerHTML = `
       <h2 id="drawer-title">崇拜程序表及聚會時間</h2>
       <div class="subtabs">
-        <button type="button" class="chip ${sub === "pdf" ? "is-active" : ""}" data-btab="pdf">本週及歷年程序表（${state.bulletins.length}）</button>
-        <button type="button" class="chip ${sub === "schedule" ? "is-active" : ""}" data-btab="schedule">五堂崇拜時間</button>
+        <button type="button" class="chip ${sub === "pdf" ? "is-active" : ""}" data-btab="pdf">本週及歷年程序表</button>
+        <button type="button" class="chip ${sub === "schedule" ? "is-active" : ""}" data-btab="schedule">各堂崇拜時間</button>
         <button type="button" class="chip ${sub === "weather" ? "is-active" : ""}" data-btab="weather">惡劣天氣指引</button>
         <button type="button" class="chip ${sub === "forms" ? "is-active" : ""}" data-btab="forms">點到卡表格</button>
       </div>
@@ -312,7 +327,7 @@ async function renderDrawerContent() {
       <div class="giving-card" style="background:var(--bg-linen);">
         <p style="margin-bottom:0.8rem;">${esc(g.recordReminder)}</p>
         <div class="btn-row">
-          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">WhatsApp 入數紀錄（9659 6227）</a>
+          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 入數紀錄（9659 6227）</a>
           <a href="mailto:${esc(c.church.email)}" class="btn btn--oak">電郵通知教會</a>
         </div>
       </div>`;
@@ -327,8 +342,9 @@ async function renderDrawerContent() {
           <div style="margin-bottom:1rem;"><button type="button" class="btn btn--subtle" data-clear-news="1">← 返回活動消息列表</button></div>
           <div class="card__date tabular">${esc(item.date)}</div>
           <h2 id="drawer-title" style="margin-top:0.2rem;">${esc(item.title)}</h2>
-          ${item.formUrl ? `<div style="margin-bottom:1rem;"><a href="${esc(item.formUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">填寫網上報名表格</a></div>` : ""}
+          ${item.formUrl ? `<div style="margin-bottom:1rem;"><a href="${esc(item.formUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${/wa\.me|whatsapp\.com/i.test(item.formUrl) ? "btn--whatsapp" : "btn--primary"}">${/wa\.me|whatsapp\.com/i.test(item.formUrl) ? WA_ICON_SVG + "經教會 WhatsApp 馬上報名" : "填寫網上報名表格"}</a></div>` : ""}
           <div class="giving-card reader-content">${item.html}</div>`;
+        enhanceWhatsAppLinks(body);
         return;
       }
     }
@@ -385,39 +401,40 @@ async function renderDrawerContent() {
             <h2 id="drawer-title" style="margin-top:0.2rem;">${esc(item.title)}</h2>
             <div class="reader-content">${item.html}</div>
           </div>`;
+        enhanceWhatsAppLinks(body);
         return;
       }
     }
 
-    const sub = state.pastoralSubtab === "sermons" ? "sermons" : "devotionals";
+    const sub = state.pastoralSubtab === "devotionals" ? "devotionals" : "sermons";
     if (sub === "sermons") {
       const sRes = buildSermonTableHtml();
       body.innerHTML = `
-        <h2 id="drawer-title">牧聲道 — 靈修與崇拜講道</h2>
+        <h2 id="drawer-title">牧聲道 — 講道與靈修</h2>
         <div class="subtabs">
-          <button type="button" class="chip" data-ptab="devotionals">釋經靈修及文章（${state.devotionals.items.length} 篇）</button>
-          <button type="button" class="chip is-active" data-ptab="sermons">崇拜講道紀錄（${c.sermons.length} 堂）</button>
+          <button type="button" class="chip is-active" data-ptab="sermons">崇拜講道紀錄</button>
+          <button type="button" class="chip" data-ptab="devotionals">釋經靈修及文章</button>
         </div>
         <div class="toolbar">
           <input id="sermon-search" type="search" class="search-input" placeholder="搜尋講題、牧者、經文或日期…" value="${esc(state.sermonQuery)}" />
-          <span id="sermon-count-lbl" class="tabular" style="font-size:0.86rem;color:var(--ink-secondary);">共 ${sRes.count} 堂</span>
+          <span id="sermon-count-lbl" class="tabular" style="font-size:0.86rem;color:var(--ink-secondary);">顯示 ${sRes.count} 項</span>
         </div>
         <div id="sermon-results-box">${sRes.html}</div>`;
     } else {
       const dRes = buildDevotionalListHtml();
       body.innerHTML = `
-        <h2 id="drawer-title">牧聲道 — 靈修與崇拜講道</h2>
+        <h2 id="drawer-title">牧聲道 — 講道與靈修</h2>
         <div class="subtabs">
-          <button type="button" class="chip is-active" data-ptab="devotionals">釋經靈修及文章（${state.devotionals.items.length} 篇）</button>
-          <button type="button" class="chip" data-ptab="sermons">崇拜講道紀錄（${c.sermons.length} 堂）</button>
+          <button type="button" class="chip" data-ptab="sermons">崇拜講道紀錄</button>
+          <button type="button" class="chip is-active" data-ptab="devotionals">釋經靈修及文章</button>
         </div>
         <div class="toolbar">
           <select id="series-select" class="select-input">
-            <option value="all">全部系列（${state.devotionals.items.length}）</option>
-            ${state.devotionals.series.map((sr) => `<option value="${esc(sr.name)}" ${sr.name === state.devotionalSeries ? "selected" : ""}>${esc(sr.name)}（${sr.count}）</option>`).join("")}
+            <option value="all">全部系列</option>
+            ${state.devotionals.series.map((sr) => `<option value="${esc(sr.name)}" ${sr.name === state.devotionalSeries ? "selected" : ""}>${esc(sr.name)}</option>`).join("")}
           </select>
           <input id="dev-search" type="search" class="search-input" placeholder="搜尋靈修標題或經文關鍵字…" value="${esc(state.devotionalQuery)}" />
-          <span id="dev-count-lbl" class="tabular" style="font-size:0.86rem;color:var(--ink-secondary);">共 ${dRes.count} 篇</span>
+          <span id="dev-count-lbl" class="tabular" style="font-size:0.86rem;color:var(--ink-secondary);">顯示 ${dRes.count} 項</span>
         </div>
         <div id="dev-results-box">${dRes.html}</div>`;
     }
@@ -450,10 +467,10 @@ async function renderDrawerContent() {
     await ensureDevotionals();
     const sub = state.librarySubtab;
     body.innerHTML = `
-      <h2 id="drawer-title">教會圖書館 · 神學及查經影片課程</h2>
+      <h2 id="drawer-title">神學及聖經課程 · 教會圖書館</h2>
       <div class="subtabs">
-        <button type="button" class="chip ${sub === "series" ? "is-active" : ""}" data-ltab="series">30 套神學及靈修課程系列</button>
-        <button type="button" class="chip ${sub === "guide" ? "is-active" : ""}" data-ltab="guide">實體圖書館借閱書藏方法</button>
+        <button type="button" class="chip ${sub === "series" ? "is-active" : ""}" data-ltab="series">神學及聖經課程系列</button>
+        <button type="button" class="chip ${sub === "guide" ? "is-active" : ""}" data-ltab="guide">實體圖書館借閱方法</button>
       </div>
       ${sub === "guide" ? `
         <div class="giving-card">
@@ -465,10 +482,9 @@ async function renderDrawerContent() {
         <div class="worship-grid">
           ${state.devotionals.series.map((sr) => `
             <article class="worship-card ${sr.kind === "course" ? "worship-card--featured" : ""}">
-              <div class="worship-card__day">${sr.kind === "course" ? "神學 / 聖經導論課程" : "釋經靈修專題"}</div>
+              <div class="worship-card__day">${sr.kind === "course" ? "神學／聖經課程" : "釋經靈修專題"}</div>
               <h3 class="worship-card__name">${esc(sr.name)}</h3>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.6rem;">
-                <span class="tabular" style="font-size:0.85rem;color:var(--ink-secondary);">共 ${sr.count} 課</span>
+              <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:0.6rem;">
                 <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.25rem 0.8rem;font-size:0.85rem;" data-pick-series="${esc(sr.name)}">進入觀看</button>
               </div>
             </article>`).join("")}
@@ -479,63 +495,122 @@ async function renderDrawerContent() {
 
   if (v === "fellowships") {
     body.innerHTML = `
-      <h2 id="drawer-title">團契及小組（共 ${c.fellowships.length} 個群體）</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">歡迎按年齡層或生活階段加入團契小組，彼此同行守望（查詢 WhatsApp：9659 6227）：</p>
-      <div class="table-wrap" style="margin-bottom:1.5rem;">
+      <h2 id="drawer-title">各團契及小組</h2>
+      <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">歡迎按年齡層或生活階段加入團契及小組，彼此同行守望：</p>
+      <div class="table-wrap" style="margin-bottom:1.25rem;">
         <table class="data-table">
-          <thead><tr><th>團契 / 小組名稱</th><th>牧養對象</th></tr></thead>
+          <thead><tr><th>團契／小組名稱</th><th>牧養對象</th></tr></thead>
           <tbody>${c.fellowships.map((f) => `<tr><td><strong>${esc(f.name)}</strong></td><td>${esc(f.audience)}</td></tr>`).join("")}</tbody>
         </table>
       </div>
-      <h3>基督教銘恩堂各姊妹堂會</h3>
-      <div class="article-list">
+      <div class="btn-row">
+        <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 查詢加入團契（9659 6227）</a>
+      </div>`;
+    return;
+  }
+
+  if (v === "links") {
+    body.innerHTML = `
+      <h2 id="drawer-title">主內連結</h2>
+      <p style="color:var(--ink-secondary);margin-bottom:1.2rem;">基督教銘恩堂各姊妹堂會及合作主內機構網站：</p>
+      <h3 class="welcome-section-title" style="margin-top:0.2rem;">各姊妹堂會</h3>
+      <div class="article-list" style="margin-bottom:1.5rem;">
         ${c.sisterChurches.map((s) => `
           <div class="article-row">
             <strong>${esc(s.name)}</strong>
-            <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:38px;padding:0.3rem 0.85rem;">堂會網頁</a>
+            <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:38px;padding:0.3rem 0.85rem;">前往堂會網頁</a>
+          </div>`).join("")}
+      </div>
+      <h3 class="welcome-section-title">主內機構連結</h3>
+      <div class="article-list">
+        ${c.resources.ministryLinks.map((m) => `
+          <div class="article-row">
+            <div><strong>${esc(m.name)}</strong><div style="font-size:0.86rem;color:var(--ink-secondary);">${esc(m.desc)}</div></div>
+            <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:38px;padding:0.3rem 0.85rem;">前往網站</a>
           </div>`).join("")}
       </div>`;
     return;
   }
 
-  // Default: "about" (傳道人會議室門)
-  const asub = state.aboutSubtab;
+  // Default: "about" (認識粉嶺堂)
+  const asub = state.aboutSubtab === "map" ? "map" : "welcome";
   body.innerHTML = `
     <h2 id="drawer-title">認識粉嶺堂 · 聯絡牧者及前往方法</h2>
     <div class="subtabs">
       <button type="button" class="chip ${asub === "welcome" ? "is-active" : ""}" data-atab="welcome">牧者歡迎辭及異象</button>
       <button type="button" class="chip ${asub === "map" ? "is-active" : ""}" data-atab="map">前往地圖及聯絡同工</button>
-      <button type="button" class="chip ${asub === "links" ? "is-active" : ""}" data-atab="links">主內機構連結</button>
     </div>
     ${asub === "welcome" ? `
-      <div class="giving-card">
-        ${c.church.welcome.split("\n").filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("")}
-        <div style="background:var(--bg-linen);padding:1.1rem;border-radius:10px;border-left:4px solid var(--oak-mid);margin-top:1rem;">
-          <h3 style="margin-bottom:0.35rem;">本堂異象與使命</h3>
-          <p style="margin:0;">${esc(c.church.vision)}</p>
+      <div class="giving-card welcome-prose">
+        <h3 class="welcome-section-title" style="margin-top:0;">牧者歡迎辭</h3>
+        <p><strong>歡迎您來到基督教銘恩堂粉嶺堂！</strong>我是堂主任<strong>鄭才之牧師</strong>，謹代表本堂全體同工及弟兄姊妹，誠摯歡迎您認識我們。</p>
+        <p>本堂自 <strong>2002 年</strong>起扎根粉嶺區，致力服侍社區街坊及牧養不同年齡層的會眾。教會位於<strong>粉嶺祥華商場 3 樓 L304 室</strong>，逢<strong>星期五、星期六及主日</strong>均設有不同時段及對象的崇拜聚會，誠邀您與親友一同參與，親身體驗基督的愛與群體的溫暖。</p>
+
+        <div style="background:var(--bg-linen);padding:1.15rem 1.25rem;border-radius:10px;border-left:4px solid var(--oak-mid);margin:1.2rem 0;">
+          <h3 style="margin-bottom:0.45rem;color:var(--brand-navy);">本堂使命宣言</h3>
+          <p style="margin:0;font-weight:500;">「在神所託付的社區內，建立一個有耶穌基督生命的門徒群體，透過聖經教導、愛心服侍和門徒訓練，改變生命，為基督耶穌不斷衍生更多屬祂的門徒，靠著聖靈彰顯神國的福音。」</p>
+        </div>
+
+        <h3 class="welcome-section-title">教牧同工團隊</h3>
+        <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <table class="data-table">
+            <thead><tr><th>同工及職銜</th><th>負責部門</th><th>主要牧養及服侍對象</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>鄭才之牧師</strong><div style="font-size:0.84rem;color:var(--ink-secondary);">堂主任、聯會董事、執事會主席</div></td>
+                <td>關顧部</td>
+                <td>初婚、在職人士、男士、金齡夫婦、全教會會眾及教會禮儀</td>
+              </tr>
+              <tr>
+                <td><strong>廖坤儀傳道</strong><div style="font-size:0.84rem;color:var(--ink-secondary);">銘恩園服務中心主任</div></td>
+                <td>宣教部、銘恩園服務中心、教會行政</td>
+                <td>初婚、在職人士、社區人士及神學生督導</td>
+              </tr>
+              <tr>
+                <td><strong>鍾振華傳道</strong></td>
+                <td>基教部、總務部</td>
+                <td>夫婦</td>
+              </tr>
+              <tr>
+                <td><strong>楊寶琪傳道</strong></td>
+                <td>傳道部</td>
+                <td>長者、智障人士、兒童與家長、婦女</td>
+              </tr>
+              <tr>
+                <td><strong>蕭浩文傳道</strong></td>
+                <td>青少年事工部、敬拜部</td>
+                <td>青少年、基督少年軍、校園事工</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="welcome-section-title">行政及中心同工</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>同工姓名</th><th>崗位及事奉範疇</th></tr></thead>
+            <tbody>
+              <tr><td><strong>馮金雪</strong></td><td>高級幹事（會計）</td></tr>
+              <tr><td><strong>袁玉麟</strong></td><td>幹事（行政）</td></tr>
+              <tr><td><strong>王小雯</strong></td><td>福音幹事（兒童、長者）</td></tr>
+              <tr><td><strong>余景浚</strong></td><td>中心社工</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    ` : asub === "map" ? `
+    ` : `
       <div class="giving-card" style="margin-bottom:1rem;">
         <p><strong>聚會地址：</strong>${esc(c.church.address)}（港鐵東鐵綫<strong>粉嶺站 A2 出口</strong>沿天橋步行約 5 分鐘直達祥華商場 3 樓）</p>
         <div class="copy-box">
-          <span>新界粉嶺新運路38號祥華商場3樓L304室</span>
+          <span>新界粉嶺新運路 38 號祥華商場 3 樓 L304 室</span>
           <button type="button" class="copy-btn" onclick="copyTextValue('新界粉嶺新運路38號祥華商場3樓L304室','教會地址')">複製地址</button>
         </div>
         <div class="btn-row" style="margin-top:0.9rem;">
           <a href="${esc(c.church.googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Google Maps 路線導航</a>
-          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak">WhatsApp 聯絡同工（9659 6227）</a>
+          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 聯絡同工（9659 6227）</a>
         </div>
       </div>
       <iframe title="粉嶺祥華商場地圖" src="https://maps.google.com/maps?q=%E7%B2%89%E5%B6%BA%E7%A5%A5%E8%8F%AF%E5%95%86%E5%A0%B4&t=&z=16&ie=UTF8&iwloc=&output=embed" style="width:100%;height:340px;border:0;border-radius:12px;" loading="lazy"></iframe>
-    ` : `
-      <div class="article-list">
-        ${c.resources.ministryLinks.map((m) => `
-          <div class="article-row">
-            <div><strong>${esc(m.name)}</strong><div style="font-size:0.86rem;color:var(--ink-secondary);">${esc(m.desc)}</div></div>
-            <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:38px;padding:0.3rem 0.85rem;">前往</a>
-          </div>`).join("")}
-      </div>
     `}`;
 }
 
@@ -715,7 +790,7 @@ function bindUiEvents() {
       const box = document.getElementById("sermon-results-box");
       const lbl = document.getElementById("sermon-count-lbl");
       if (box) box.innerHTML = res.html;
-      if (lbl) lbl.textContent = `共 ${res.count} 堂`;
+      if (lbl) lbl.textContent = `顯示 ${res.count} 項`;
     } else if (e.target.id === "dev-search" && state.devotionals) {
       state.devotionalQuery = e.target.value;
       state.devotionalPage = 1;
@@ -723,7 +798,7 @@ function bindUiEvents() {
       const box = document.getElementById("dev-results-box");
       const lbl = document.getElementById("dev-count-lbl");
       if (box) box.innerHTML = res.html;
-      if (lbl) lbl.textContent = `共 ${res.count} 篇`;
+      if (lbl) lbl.textContent = `顯示 ${res.count} 項`;
     }
   });
 
@@ -763,7 +838,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         state.scene3d.goToStation(hs.action.station);
       } else if (hs.action.type === "drawer") {
         state.selectedNewsId = null;
-        if (hs.action.view === "pastoral") state.pastoralSubtab = "devotionals";
+        if (hs.action.view === "pastoral") state.pastoralSubtab = "sermons";
         openDrawer(hs.action.view, hs.action.location);
       }
     }

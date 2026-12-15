@@ -24,6 +24,24 @@ function addTableWithLegs(w, d, h, topMat, legMat, x, z, parent) {
   return g;
 }
 
+function addOakTTable(w, d, h, oakMat, x, z, parent) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  // Warm light-oak tabletop + thin recessed apron
+  box(w, 0.04, d, oakMat, 0, h, 0, g);
+  box(w - 0.16, 0.05, d - 0.16, oakMat, 0, h - 0.04, 0, g);
+  // Twin warm light-oak T-shaped trestle legs (matching 20261215_123216.jpg)
+  const ox = w / 2 - 0.16;
+  for (const sx of [-1, 1]) {
+    box(0.055, h - 0.06, 0.055, oakMat, sx * ox, (h - 0.04) / 2, 0, g);
+    box(0.065, 0.04, d - 0.1, oakMat, sx * ox, 0.02, 0, g);
+  }
+  // Low oak stretcher bar
+  box(w - 0.32, 0.04, 0.04, oakMat, 0, 0.18, 0, g);
+  parent.add(g);
+  return g;
+}
+
 function addDetailedChair(x, z, rotY, seatMat, woodMat, parent) {
   const g = new THREE.Group();
   g.position.set(x, 0, z);
@@ -69,47 +87,46 @@ function addPoinsettiaPot(x, z, mats, parent) {
 function buildWavingSocialWorker(x, z, mats, parent) {
   const g = new THREE.Group();
   g.position.set(x, 0, z);
-  g.rotation.y = 0.22; // Facing gently toward visitors entering through glass door
+  g.rotation.y = 0.42; // Turned warmly toward entering visitor
 
   // Torso (warm sage cardigan)
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.38, 8, 16), mats.figureCardigan);
-  torso.position.set(0, 1.05, 0);
+  torso.position.set(0, 1.08, 0);
   torso.castShadow = true;
   g.add(torso);
 
-  // Lower stand/skirt hidden behind counter
-  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.78, 12), mats.darkWalnut);
-  legs.position.set(0, 0.42, 0);
+  // Lower stand hidden behind counter
+  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.8, 12), mats.darkWalnut);
+  legs.position.set(0, 0.44, 0);
   g.add(legs);
 
-  // Head + warm hair cap + subtle smiling eyes
+  // Head + warm hair cap + smiling eyes
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.145, 20, 16), mats.figureSkin);
-  head.position.set(0, 1.48, 0);
+  head.position.set(0, 1.52, 0);
   head.castShadow = true;
   g.add(head);
 
   const hair = new THREE.Mesh(new THREE.SphereGeometry(0.152, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.62), mats.figureHair);
-  hair.position.set(0, 1.5, -0.02);
+  hair.position.set(0, 1.54, -0.02);
   hair.rotation.x = -0.25;
   g.add(hair);
 
-  // Friendly eyes
   for (const ex of [-0.048, 0.048]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), mats.metalDark);
-    eye.position.set(ex, 1.49, 0.132);
+    eye.position.set(ex, 1.53, 0.132);
     g.add(eye);
   }
 
   // Left resting arm
   const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.28, 6, 10), mats.figureCardigan);
-  leftArm.position.set(-0.2, 1.06, 0.08);
+  leftArm.position.set(-0.2, 1.09, 0.08);
   leftArm.rotation.z = 0.22;
   leftArm.rotation.x = -0.35;
   g.add(leftArm);
 
   // Right animated waving arm pivot at shoulder
   const wavingArmPivot = new THREE.Group();
-  wavingArmPivot.position.set(0.19, 1.24, 0.02);
+  wavingArmPivot.position.set(0.19, 1.27, 0.02);
   g.add(wavingArmPivot);
 
   const upperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.044, 0.24, 6, 10), mats.figureCardigan);
@@ -249,29 +266,29 @@ export function buildChurchWorld(scene, mats) {
   root.add(mallFloor);
 
   box(14, 0.25, 7.5, mats.warmWall, 1.2, 3.16, 3.75, root);
-  box(11.4, 0.58, 0.36, mats.whiteWall, 1.2, 2.75, 0.0, root);
+  box(11.4, 0.58, 0.36, mats.whiteWall, 1.2, 2.75, 0.24, root);
 
-  // Cleanly offset mall columns (right face of left col = -3.22; left face of right col = +5.62)
-  box(0.76, 3.05, 0.56, mats.warmTanPartition, -3.6, 1.525, 0.12, root);
-  box(0.76, 3.05, 0.56, mats.warmTanPartition, 6.0, 1.525, 0.12, root);
+  // Cleanly separated mall columns strictly in front of glass (back face z = +0.08, strictly clear of interior walls!)
+  box(0.72, 3.05, 0.52, mats.warmTanPartition, -3.66, 1.525, 0.34, root);
+  box(0.72, 3.05, 0.52, mats.warmTanPartition, 5.66, 1.525, 0.34, root);
 
   addPoinsettiaPot(-2.98, 0.44, mats, root);
   addPoinsettiaPot(-2.58, 0.46, mats, root);
-  addPoinsettiaPot(5.08, 0.44, mats, root);
-  addPoinsettiaPot(5.48, 0.46, mats, root);
+  addPoinsettiaPot(4.68, 0.44, mats, root);
+  addPoinsettiaPot(5.06, 0.46, mats, root);
 
-  // Left fixed glass cleanly inset inside column (-3.14 to -2.52) — zero coplanar overlap!
-  box(0.62, 2.44, 0.03, mats.clearGlass, -2.83, 1.22, 0.0, root);
-  box(0.24, 0.1, 0.04, mats.darkWalnut, -2.83, 2.15, 0.04, root);
+  // Left fixed glass cleanly inset between column and door (-3.29 to -2.53) — zero coplanar overlap!
+  box(0.76, 2.44, 0.024, mats.clearGlass, -2.91, 1.22, 0.0, root);
+  box(0.24, 0.1, 0.04, mats.darkWalnut, -2.91, 2.15, 0.045, root);
 
-  // Animated Glass Entrance Door (-2.50 to -1.32)
+  // Animated Glass Entrance Door (-2.50 to -1.34)
   const entrancePivot = new THREE.Group();
   entrancePivot.position.set(-2.5, 0, 0.0);
   root.add(entrancePivot);
-  const doorGlass = box(1.16, 2.4, 0.03, mats.clearGlass, 0.58, 1.2, 0, entrancePivot);
-  const doorFrameTop = box(1.16, 0.055, 0.055, mats.metalSilver, 0.58, 2.41, 0, entrancePivot);
-  const doorFrameBot = box(1.16, 0.075, 0.055, mats.metalSilver, 0.58, 0.04, 0, entrancePivot);
-  const doorHandle = box(0.035, 0.94, 0.075, mats.metalSilver, 1.03, 1.18, 0.05, entrancePivot);
+  const doorGlass = box(1.16, 2.4, 0.024, mats.clearGlass, 0.58, 1.2, 0, entrancePivot);
+  const doorFrameTop = box(1.16, 0.055, 0.058, mats.metalSilver, 0.58, 2.41, 0, entrancePivot);
+  const doorFrameBot = box(1.16, 0.075, 0.058, mats.metalSilver, 0.58, 0.04, 0, entrancePivot);
+  const doorHandle = box(0.035, 0.94, 0.075, mats.metalSilver, 1.03, 1.18, 0.055, entrancePivot);
 
   registerHotspot({
     id: "push-entrance-door",
@@ -284,10 +301,10 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "enter-church" }
   });
 
-  // Right Storefront Large Glass Window (-1.28 to +5.54, zero overlap with right column at +5.62)
-  box(6.8, 2.44, 0.025, mats.clearGlass, 2.13, 1.22, 0.0, root);
-  for (const mx of [-1.29, 0.96, 3.25, 5.54]) {
-    box(0.038, 2.44, 0.055, mats.metalSilver, mx, 1.22, 0.015, root);
+  // Right Storefront Large Glass Window (-1.28 to +5.28, mullions centered at z=0 with depth 0.062 so ZERO coplanar faces!)
+  box(6.54, 2.42, 0.024, mats.clearGlass, 2.0, 1.21, 0.0, root);
+  for (const mx of [-3.30, -1.29, 0.92, 3.12, 5.29]) {
+    box(0.042, 2.46, 0.064, mats.metalSilver, mx, 1.23, 0.0, root);
   }
 
   // Hanging backlit wooden sign: "基督教銘恩堂粉嶺堂 · 銘恩園服務中心" (faces +Z corridor only)
@@ -314,121 +331,140 @@ export function buildChurchWorld(scene, mats) {
   interiorFloor.receiveShadow = true;
   root.add(interiorFloor);
 
-  box(9.2, 0.2, 5.65, mats.ceilingWhite, 1.2, 2.98, -2.85, root);
-  // Left & Right Reception interior walls start strictly at z = -0.12 so they never intersect storefront columns!
-  box(0.2, 3.0, 5.55, mats.whiteWall, -3.32, 1.5, -2.9, root);
-  box(0.2, 3.0, 5.55, mats.whiteWall, 5.72, 1.5, -2.9, root);
+  box(9.2, 0.2, 5.65, mats.ceilingWhite, 1.0, 2.98, -2.85, root);
+  // Interior walls cleanly stepped outside columns (-3.48 / +5.46) and starting strictly behind glass (z = -0.06)
+  box(0.2, 3.0, 5.56, mats.whiteWall, -3.48, 1.5, -2.84, root);
+  box(0.2, 3.0, 5.56, mats.whiteWall, 5.46, 1.5, -2.84, root);
 
   // Fluted Vertical Oak Back Wall (z = -5.6), split around Corridor Opening (x = -1.1 to +0.5)
-  box(2.14, 2.48, 0.15, mats.flutedOak, -2.18, 1.24, -5.6, root);
-  box(5.16, 2.48, 0.15, mats.flutedOak, 3.08, 1.24, -5.6, root);
-  box(9.2, 0.54, 0.17, mats.whiteWall, 1.2, 2.75, -5.6, root);
+  box(2.3, 2.48, 0.15, mats.flutedOak, -2.26, 1.24, -5.6, root);
+  box(4.92, 2.48, 0.15, mats.flutedOak, 2.96, 1.24, -5.6, root);
+  box(9.2, 0.54, 0.17, mats.whiteWall, 1.0, 2.75, -5.6, root);
 
   // Clean Digital "聚坊" Calligraphy Plaque (framed neatly in light oak — ZERO silver tinsel!)
-  box(1.94, 0.5, 0.04, mats.lightOak, -0.3, 2.68, -5.5, root);
+  box(1.94, 0.5, 0.04, mats.lightOak, -0.3, 2.68, -5.48, root);
   const jufangPlaque = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 0.44), mats.signJufang);
-  jufangPlaque.position.set(-0.3, 2.68, -5.475);
+  jufangPlaque.position.set(-0.3, 2.68, -5.455);
   root.add(jufangPlaque);
 
-  // 1) Left: 銘恩園服務中心 Social Worker L-Counter + Friendly Waving Figurine!
+  // 1) Left: 銘恩園服務中心 3D Backlit Wall Sign on Corridor-Left Fluted Wall + Repositioned L-Counter & Waving Social Worker!
+  const centerWallPlaqueBox = box(1.86, 0.34, 0.06, mats.lightOak, -2.18, 1.98, -5.48, root);
+  const centerWallPlaqueFace = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.3), mats.signMingEn);
+  centerWallPlaqueFace.position.set(-2.18, 1.98, -5.445);
+  root.add(centerWallPlaqueFace);
+
   const swCounterGrp = new THREE.Group();
   root.add(swCounterGrp);
-  const swFront = box(1.48, 1.06, 0.62, mats.whiteWall, -2.25, 0.53, -2.55, swCounterGrp);
-  box(1.46, 0.72, 0.64, mats.lightOak, -2.25, 0.36, -2.54, swCounterGrp);
-  const swSide = box(0.58, 1.06, 1.88, mats.whiteWall, -1.78, 0.53, -3.72, swCounterGrp);
-  box(0.6, 0.72, 1.86, mats.lightOak, -1.77, 0.36, -3.72, swCounterGrp);
+  // Non-coplanar oak front cladding panels on white counter body
+  const swFront = box(1.38, 1.0, 0.52, mats.whiteWall, -1.78, 0.5, -3.48, swCounterGrp);
+  box(1.36, 0.66, 0.03, mats.lightOak, -1.78, 0.34, -3.20, swCounterGrp);
+  const swSide = box(0.52, 1.0, 1.66, mats.whiteWall, -1.32, 0.5, -4.48, swCounterGrp);
+  box(0.03, 0.66, 1.64, mats.lightOak, -1.04, 0.34, -4.48, swCounterGrp);
 
-  const socialWorker = buildWavingSocialWorker(-2.35, -3.18, mats, root);
+  const socialWorker = buildWavingSocialWorker(-1.62, -4.32, mats, root);
 
   registerHotspot({
     id: "reception-mingen-counter",
     station: 1,
     title: "銘恩園服務中心",
-    subtitle: "社工接待 · 了解活動",
-    anchor: [-2.25, 1.72, -3.05],
-    camFocus: { pos: [-0.7, 1.56, -1.25], look: [-2.25, 1.25, -3.1] },
-    meshes: [swFront, swSide, ...socialWorker.group.children],
-    action: { type: "drawer", view: "mingen", location: "接待處 · 銘恩園服務中心" }
+    subtitle: "社工接待 · Facebook 專頁",
+    anchor: [-1.72, 1.98, -4.65],
+    camFocus: { pos: [-0.25, 1.56, -1.35], look: [-1.72, 1.44, -4.3] },
+    meshes: [swFront, swSide, centerWallPlaqueBox, centerWallPlaqueFace, ...socialWorker.group.children],
+    action: { type: "drawer", view: "mingen", location: "銘恩園服務中心" }
   });
 
   // 2) Center-Right: Carved Wooden Cross Offering Box on White Stand
-  const offerStand = box(0.76, 0.04, 0.54, mats.whiteWall, 1.02, 0.76, -4.92, root);
-  box(0.06, 0.75, 0.06, mats.metalSilver, 1.02, 0.375, -4.92, root);
-  const offerBox = box(0.34, 0.36, 0.26, mats.darkWalnut, 1.02, 0.96, -4.92, root);
-  box(0.035, 0.2, 0.02, mats.lightOak, 1.02, 0.96, -4.78, root);
-  box(0.12, 0.035, 0.02, mats.lightOak, 1.02, 1.0, -4.78, root);
-  box(0.1, 0.16, 0.1, mats.chairSage, 0.78, 0.86, -4.88, root);
-  box(0.1, 0.16, 0.1, mats.chairSage, 1.26, 0.86, -4.88, root);
+  const offerStand = box(0.76, 0.04, 0.54, mats.whiteWall, 1.02, 0.74, -4.92, root);
+  box(0.06, 0.73, 0.06, mats.metalSilver, 1.02, 0.365, -4.92, root);
+  const offerBox = box(0.34, 0.36, 0.26, mats.darkWalnut, 1.02, 0.94, -4.92, root);
+  box(0.035, 0.2, 0.02, mats.lightOak, 1.02, 0.94, -4.78, root);
+  box(0.12, 0.035, 0.02, mats.lightOak, 1.02, 0.98, -4.78, root);
+  box(0.1, 0.16, 0.1, mats.chairSage, 0.78, 0.84, -4.88, root);
+  box(0.1, 0.16, 0.1, mats.chairSage, 1.26, 0.84, -4.88, root);
 
   registerHotspot({
     id: "reception-offering-box",
     station: 1,
     title: "奉獻方法",
     subtitle: "轉數快 · 銀行 · 支票",
-    anchor: [1.02, 1.28, -4.85],
+    anchor: [1.02, 1.25, -4.85],
     camFocus: { pos: [0.65, 1.48, -3.15], look: [1.02, 0.95, -4.92] },
     meshes: [offerStand, offerBox],
     action: { type: "drawer", view: "giving", location: "奉獻方法" }
   });
 
-  // 3) Right: Worship Reception Desk (Weekly Bulletins, Schedule & Forms)
-  const recDesk = addTableWithLegs(1.75, 0.78, 0.75, mats.lightOak, mats.darkWalnut, 2.08, -3.45, root);
-  const bulletinSheet1 = box(0.32, 0.02, 0.42, mats.whiteWall, 1.78, 0.78, -3.35, root);
-  const bulletinSheet2 = box(0.32, 0.02, 0.42, mats.sofaCream, 2.25, 0.78, -3.35, root);
+  // 3) Right: Refined Light-Oak Worship Reception Desk (Warm Oak T-Legs, Clipboards, Laptop & Wooden Chairs!)
+  const recDesk = addOakTTable(1.68, 0.78, 0.71, mats.lightOak, 2.08, -3.45, root);
+  const bulletinSheet1 = box(0.28, 0.018, 0.38, mats.whiteWall, 1.72, 0.74, -3.38, root);
+  const bulletinSheet2 = box(0.28, 0.018, 0.38, mats.sofaCream, 2.12, 0.74, -3.38, root);
+  // Small silver reception laptop on right corner of reception table
+  box(0.32, 0.016, 0.22, mats.metalSilver, 2.58, 0.74, -3.45, root);
+  const laptopLid = box(0.32, 0.21, 0.014, mats.metalSilver, 2.58, 0.84, -3.55, root);
+  laptopLid.rotation.x = -0.18;
+  // Neat light-oak wooden chairs with cream cushions tucked behind/beside reception table
+  addDetailedChair(1.78, -4.05, 0, mats.sofaCream, mats.lightOak, root);
+  addDetailedChair(2.42, -4.05, 0, mats.sofaCream, mats.lightOak, root);
 
   registerHotspot({
     id: "reception-worship-desk",
     station: 1,
     title: "崇拜程序表",
     subtitle: "聚會時間 · 表格",
-    anchor: [2.08, 1.06, -3.35],
-    camFocus: { pos: [0.7, 1.55, -1.85], look: [2.08, 0.82, -3.45] },
+    anchor: [2.08, 1.04, -3.35],
+    camFocus: { pos: [0.7, 1.55, -1.85], look: [2.08, 0.8, -3.45] },
     meshes: [...recDesk.children, bulletinSheet1, bulletinSheet2],
     action: { type: "drawer", view: "bulletins", location: "崇拜程序表及聚會時間" }
   });
 
-  // 4) Far Right: 街坊心晴閣 Café Area, Real Brushwork Scrolls, Digital Cloud Plaque & TV
-  addTableWithLegs(1.3, 0.7, 0.74, mats.lightOak, mats.lightOak, 3.6, -2.55, root);
-  addTableWithLegs(1.4, 0.65, 0.74, mats.lightOak, mats.lightOak, 4.5, -4.55, root);
-  for (const cz of [-1.4, -2.3, -3.2]) {
-    box(0.68, 0.44, 0.68, mats.sofaCream, 5.12, 0.22, cz, root);
-    box(0.16, 0.78, 0.68, mats.sofaCream, 5.4, 0.39, cz, root);
+  // 4) Far Right: 街坊心晴閣 Café Light-Oak Tables + Wooden Chairs, Both "銘恩" & "靜寫" Visible Together, & TV!
+  addOakTTable(1.22, 0.66, 0.71, mats.lightOak, 3.52, -2.75, root);
+  addDetailedChair(3.24, -2.25, Math.PI, mats.sofaCream, mats.lightOak, root);
+  addDetailedChair(3.80, -2.25, Math.PI, mats.sofaCream, mats.lightOak, root);
+  addOakTTable(1.32, 0.64, 0.71, mats.lightOak, 4.35, -4.65, root);
+  addDetailedChair(4.06, -4.15, Math.PI, mats.sofaCream, mats.lightOak, root);
+  addDetailedChair(4.64, -4.15, Math.PI, mats.sofaCream, mats.lightOak, root);
+
+  for (const cz of [-1.45, -2.35, -3.25]) {
+    box(0.64, 0.44, 0.66, mats.sofaCream, 4.92, 0.22, cz, root);
+    box(0.16, 0.78, 0.66, mats.sofaCream, 5.18, 0.39, cz, root);
   }
 
-  // Real white-balanced brushwork calligraphy scrolls ("銘恩" & "靜寫") with top/bottom black dowels
-  for (const [sz, smat] of [[-4.25, mats.scrollMingEn], [-3.0, mats.scrollJingXie]]) {
-    const scrollPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 1.12), smat);
+  // BOTH "銘恩" & "靜寫" real brushwork scrolls hung neatly side-by-side in the deeper Café wall so BOTH are clearly visible on entry!
+  for (const [sz, smat] of [[-5.18, mats.scrollMingEn], [-4.62, mats.scrollJingXie]]) {
+    const scrollPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 1.04), smat);
     scrollPlane.rotation.y = -Math.PI / 2;
-    scrollPlane.position.set(5.59, 1.78, sz);
+    scrollPlane.position.set(5.32, 1.78, sz);
     root.add(scrollPlane);
-    box(0.028, 0.028, 0.54, mats.metalDark, 5.58, 2.34, sz, root);
-    box(0.032, 0.032, 0.56, mats.metalDark, 5.58, 1.22, sz, root);
+    box(0.026, 0.026, 0.48, mats.metalDark, 5.31, 2.30, sz, root);
+    box(0.03, 0.03, 0.50, mats.metalDark, 5.31, 1.26, sz, root);
   }
 
-  // 2026 -> 2027 Panoramic Annual Theme Framed Artwork on right wall
-  box(0.05, 0.78, 1.72, mats.lightOak, 5.59, 1.75, -1.45, root);
-  const bannerArt = new THREE.Mesh(new THREE.PlaneGeometry(1.64, 0.7), mats.banner2027);
+  // 2026 -> 2027 Panoramic Annual Theme Framed Artwork further right on wall
+  box(0.05, 0.74, 1.62, mats.lightOak, 5.32, 1.76, -2.35, root);
+  const bannerArt = new THREE.Mesh(new THREE.PlaneGeometry(1.54, 0.66), mats.banner2027);
   bannerArt.rotation.y = -Math.PI / 2;
-  bannerArt.position.set(5.56, 1.75, -1.45);
+  bannerArt.position.set(5.29, 1.76, -2.35);
   root.add(bannerArt);
 
-  // Clean Digital Organic Cloud Plaque "街坊心晴閣" floating on fluted oak wall (no boxy frame!)
+  // Clean Digital Organic Cloud Plaque "街坊心晴閣" + Unobstructed TV Screen
   const cafeSignMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.02, 0.48), mats.signCafe);
-  cafeSignMesh.position.set(3.85, 2.32, -5.5);
+  cafeSignMesh.position.set(3.85, 2.32, -5.48);
   root.add(cafeSignMesh);
 
-  const recTvFrame = box(1.42, 0.84, 0.07, mats.metalDark, 3.85, 1.56, -5.5, root);
+  const recTvFrame = box(1.42, 0.84, 0.07, mats.metalDark, 3.85, 1.56, -5.48, root);
   const recTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.34, 0.76), mats.tvScreen2027);
-  recTvScreen.position.set(3.85, 1.56, -5.46);
+  recTvScreen.position.set(3.85, 1.56, -5.44);
   root.add(recTvScreen);
 
+  // "最新消息" pin placed cleanly on the wood wall to the LEFT of the TV so it NEVER blocks the TV artwork!
   registerHotspot({
     id: "reception-news-tv",
     station: 1,
     title: "最新消息",
     subtitle: "活動報名",
-    anchor: [3.85, 1.56, -5.35],
-    camFocus: { pos: [2.2, 1.56, -2.8], look: [3.85, 1.56, -5.45] },
+    anchor: [2.42, 1.78, -5.42],
+    camFocus: { pos: [2.15, 1.56, -2.75], look: [3.8, 1.56, -5.45] },
     meshes: [recTvFrame, recTvScreen, cafeSignMesh],
     action: { type: "drawer", view: "news", location: "最新消息及活動報名" }
   });
@@ -469,12 +505,12 @@ export function buildChurchWorld(scene, mats) {
   box(0.06, 0.06, 0.07, mats.metalDark, -0.04, 2.36, 0, frostedRightPivot);
   box(0.06, 0.06, 0.07, mats.metalDark, -0.04, 0.03, 0, frostedRightPivot);
 
-  // Dedicated clickable button to enter the Sanctuary from Reception (per item 5!)
+  // Dedicated single-line button to enter the Sanctuary from Reception (per items 5 & 18!)
   registerHotspot({
     id: "enter-sanctuary-doors",
     station: 1,
     title: "進入禮堂",
-    subtitle: "推開磨砂玻璃門",
+    subtitle: "",
     isCta: true,
     anchor: [-0.3, 1.48, -6.4],
     meshes: [flGlass, flBarH, flBarV, frGlass, frBarH, frBarV, jufangPlaque],
@@ -572,16 +608,16 @@ export function buildChurchWorld(scene, mats) {
   crossLight.position.set(-3.75, 3.72, -9.85);
   root.add(crossLight);
 
-  // Clean 2-line Sanctuary Hotspots (NO physical object prefixes per item 7!)
+  // Clean 2-line Sanctuary Hotspots ("講道與靈修" first, NO counts per item 6 & 7!)
   registerHotspot({
     id: "sanctuary-pulpit-cross",
     station: 2,
-    title: "靈修與講道",
-    subtitle: "438 篇靈修 · 428 堂講道",
+    title: "講道與靈修",
+    subtitle: "崇拜講道 · 釋經靈修",
     anchor: [-2.92, 1.65, -10.7],
     camFocus: { pos: [0.55, 1.65, -10.7], look: [-3.3, 1.9, -10.7] },
     meshes: [pulpitBody, pulpitTop, bible, crossV, crossH, crossHalo],
-    action: { type: "drawer", view: "pastoral", location: "牧聲道 · 靈修與崇拜講道" }
+    action: { type: "drawer", view: "pastoral", location: "牧聲道 · 講道與靈修" }
   });
 
   // Borderless White-Wall Projection (2027 Annual Theme)
@@ -669,12 +705,20 @@ export function buildChurchWorld(scene, mats) {
   tapCurve.rotation.y = Math.PI / 2;
   root.add(tapCurve);
 
-  // Upper walnut pantry cabinets, blue microwave, white hot water dispenser & silver fridge with handles
+  // Upper walnut pantry cabinets, blue microwave, white hot water dispenser, grey-silver fridge & "CRYSTALLIZATION 凝點" wooden plaque!
   box(3.4, 0.72, 0.42, mats.darkWalnut, 15.0, 2.15, -13.86, root);
   box(0.54, 0.34, 0.4, new THREE.MeshStandardMaterial({ color: 0x5CC2D6, roughness: 0.4 }), 13.78, 1.09, -13.74, root);
-  box(0.32, 0.42, 0.32, mats.whiteWall, 14.52, 1.13, -13.74, root); // White water dispenser
-  box(0.68, 1.72, 0.68, mats.metalSilver, 17.12, 0.86, -13.74, root); // Silver fridge
-  box(0.03, 0.45, 0.04, mats.metalDark, 16.84, 1.15, -13.38, root); // Fridge handle
+  box(0.32, 0.42, 0.32, mats.whiteWall, 14.52, 1.13, -13.74, root);
+  // Brushed Grey-Silver Two-Door Refrigerator (Item 11)
+  box(0.68, 1.72, 0.68, mats.fridgeGreySilver, 17.12, 0.86, -13.74, root);
+  box(0.7, 0.02, 0.7, mats.metalDark, 17.12, 0.74, -13.74, root); // Lower freezer door seam
+  box(0.03, 0.42, 0.04, mats.metalDark, 16.84, 1.25, -13.38, root);
+  box(0.03, 0.28, 0.04, mats.metalDark, 16.84, 0.52, -13.38, root);
+  // 3D Wooden Wall Plaque "CRYSTALLIZATION 凝點" right above the grey-silver fridge!
+  box(0.78, 0.32, 0.035, mats.lightOak, 17.12, 2.18, -14.07, root);
+  const crystallPlaque = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.29), mats.signCrystallization);
+  crystallPlaque.position.set(17.12, 2.18, -14.05);
+  root.add(crystallPlaque);
 
   // Center: Refined, Neat 2-Section Long Light-Oak Fellowship Table + 8 Symmetrically Aligned Detailed Chairs
   const longTable = new THREE.Group();
@@ -729,34 +773,64 @@ export function buildChurchWorld(scene, mats) {
     box(0.03, 0.03, 0.04, mats.metalSilver, 13.55 + i * 1.42, 1.94, -9.06, root);
   }
 
+  // Single clean "各團契及小組" hotspot (no counts, per Item 7!)
   registerHotspot({
     id: "library-fellowship-table",
     station: 3,
-    title: "團契及小組",
-    subtitle: "13 個群體 · 姊妹堂會",
+    title: "各團契及小組",
+    subtitle: "",
     anchor: [15.68, 1.1, -11.35],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.8, 1.25, -10.2] },
     meshes: [ltTop1, ltTop2, fellowshipOverhead, ...chairMeshes],
-    action: { type: "drawer", view: "fellowships", location: "團契及小組" }
+    action: { type: "drawer", view: "fellowships", location: "各團契及小組" }
   });
 
-  // Far End Wall (x = 19.35): Giant Flat-Screen TV + High-Contrast Framed Pastors' Meeting Room Door!
-  box(2.1, 0.76, 0.48, mats.darkWalnut, 19.1, 0.38, -10.3, root);
-  const giantTvFrame = box(0.08, 1.08, 1.92, mats.metalDark, 19.32, 1.46, -10.3, root);
+  // Far End Wall (x = 19.35): Open Long Dark-Walnut Bar Counter Table beneath Giant TV (per Item 10!)
+  const barTable = new THREE.Group();
+  root.add(barTable);
+  // Long open bar tabletop (3.1m wide along Z, slender legs, open space below with white keyboard + bar stools)
+  box(0.58, 0.055, 3.1, mats.darkWalnut, 19.06, 0.86, -10.35, barTable);
+  for (const bz of [-8.92, -10.35, -11.78]) {
+    box(0.055, 0.84, 0.055, mats.darkWalnut, 18.82, 0.42, bz, barTable);
+    box(0.055, 0.84, 0.055, mats.darkWalnut, 19.3, 0.42, bz, barTable);
+  }
+  box(0.04, 0.04, 2.9, mats.darkWalnut, 19.22, 0.22, -10.35, barTable); // Footrest stretcher
+  // White Korg keyboard on X-stand + 2 neat wooden bar stools tucked under bar table
+  box(0.28, 0.09, 1.12, mats.whiteWall, 18.92, 0.66, -10.55, barTable);
+  for (const sz of [-9.55, -9.95]) {
+    box(0.32, 0.04, 0.32, mats.lightOak, 18.72, 0.62, sz, barTable);
+    box(0.04, 0.6, 0.04, mats.darkWalnut, 18.62, 0.3, sz - 0.1, barTable);
+    box(0.04, 0.6, 0.04, mats.darkWalnut, 18.82, 0.3, sz + 0.1, barTable);
+  }
+
+  const giantTvFrame = box(0.08, 1.08, 1.92, mats.metalDark, 19.32, 1.48, -10.35, root);
   const giantTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.82, 0.98), mats.tvScreen2027);
   giantTvScreen.rotation.y = -Math.PI / 2;
-  giantTvScreen.position.set(19.27, 1.46, -10.3);
+  giantTvScreen.position.set(19.27, 1.48, -10.35);
   root.add(giantTvScreen);
 
+  // Dedicated "主內連結 / 各姊妹堂 · 主內機構" hotspot right above the Activity Room giant TV (Items 8 & 13!)
+  registerHotspot({
+    id: "activity-links-above-tv",
+    station: 3,
+    title: "主內連結",
+    subtitle: "各姊妹堂 · 主內機構",
+    anchor: [19.15, 2.26, -10.35],
+    camFocus: { pos: [15.4, 1.75, -10.65], look: [19.25, 1.95, -10.35] },
+    meshes: [giantTvFrame, giantTvScreen],
+    action: { type: "drawer", view: "links", location: "主內連結" }
+  });
+
+  // "神學及聖經課程 / 各系列 · 圖書館借閱" (Item 9!)
   registerHotspot({
     id: "library-courses-books",
     station: 3,
-    title: "神學及查經課程",
-    subtitle: "30 套系列 · 圖書館借閱",
-    anchor: [17.4, 1.48, -9.25],
-    camFocus: { pos: [14.3, 1.62, -11.3], look: [18.4, 1.45, -9.7] },
-    meshes: [libLower, libMiddleBack, booksTopRow, booksBotRow, giantTvFrame, giantTvScreen],
-    action: { type: "drawer", view: "courses", location: "神學及查經課程 · 教會圖書館" }
+    title: "神學及聖經課程",
+    subtitle: "各系列 · 圖書館借閱",
+    anchor: [16.5, 1.52, -9.15],
+    camFocus: { pos: [14.3, 1.62, -11.3], look: [17.4, 1.45, -9.2] },
+    meshes: [libLower, libMiddleBack, booksTopRow, booksBotRow],
+    action: { type: "drawer", view: "courses", location: "神學及聖經課程 · 圖書館借閱" }
   });
 
   // Pastors' Meeting Room Door with High-Contrast Warm Walnut Frame, Glass Vision Slot, Handle & Door Plate!
