@@ -441,6 +441,77 @@ p {
   flex-shrink: 0;
 }
 
+/* Kids' Fridge Easter Egg Speech Bubble + Confetti Burst anchored right beside the fridge! */
+.fridge-egg-bubble {
+  position: fixed;
+  z-index: 60;
+  max-width: min(330px, 78vw);
+  background: linear-gradient(135deg, #FFFDF7 0%, #FFF3DA 100%);
+  color: #2A2118;
+  border: 2px solid #E5A53A;
+  border-radius: 18px;
+  padding: 0.72rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.55;
+  box-shadow: 0 12px 32px rgba(45, 30, 10, 0.24);
+  pointer-events: auto;
+  transform: translate(-50%, -108%);
+  animation: eggPopIn 0.34s cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+
+.fridge-egg-bubble[hidden] {
+  display: none;
+}
+
+.fridge-egg-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: #FFF5DF;
+  border-right: 2px solid #E5A53A;
+  border-bottom: 2px solid #E5A53A;
+}
+
+@keyframes eggPopIn {
+  from { opacity: 0; transform: translate(-50%, -92%) scale(0.75); }
+  to { opacity: 1; transform: translate(-50%, -108%) scale(1); }
+}
+
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiBurst 1.15s cubic-bezier(0.16, 0.88, 0.34, 1) forwards;
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot));
+  }
+}
+
 .hotspot-dot {
   width: 10px;
   height: 10px;

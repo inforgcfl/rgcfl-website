@@ -748,7 +748,7 @@ export function buildChurchWorld(scene, mats) {
     station: 1,
     title: "奉獻方法",
     subtitle: "轉數快 · 銀行 · 支票",
-    anchor: [1.02, 1.64, -4.85],
+    anchor: [1.02, 1.38, -4.85],
     camFocus: { pos: [0.65, 1.48, -3.15], look: [1.02, 0.95, -4.92] },
     meshes: [offerStand, offerBox],
     action: { type: "drawer", view: "giving", location: "奉獻方法" }
@@ -778,14 +778,14 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "bulletins", location: "崇拜程序表及聚會時間" }
   });
 
-  // Dedicated WhatsApp shortcut pin right beside the church admin staff figurine -> 教會幹事 WhatsApp (9659 6227)
+  // Dedicated WhatsApp shortcut pin lowered cleanly beside admin staff torso so it NEVER covers the TV!
   registerHotspot({
     id: "whatsapp-church-staff",
     station: 1,
     title: "幹事",
     subtitle: "",
     isWhatsApp: true,
-    anchor: [2.98, 1.44, -3.72],
+    anchor: [3.02, 1.06, -3.65],
     meshes: [...adminStaff.children],
     action: { type: "external-url", url: "https://wa.me/85296596227" }
   });
@@ -820,9 +820,9 @@ export function buildChurchWorld(scene, mats) {
   bannerArt.position.set(5.29, 1.76, -2.2);
   root.add(bannerArt);
 
-  // Clean Digital Organic Cloud Plaque "街坊心晴閣" + Unobstructed TV Screen
-  const cafeSignMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.02, 0.48), mats.signCafe);
-  cafeSignMesh.position.set(3.85, 2.32, -5.48);
+  // Larger Organic Cloud Plaque "街坊心晴閣" matching the 1.42m TV width + Unobstructed TV Screen
+  const cafeSignMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 0.64), mats.signCafe);
+  cafeSignMesh.position.set(3.85, 2.36, -5.48);
   root.add(cafeSignMesh);
 
   const recTvFrame = box(1.42, 0.84, 0.07, mats.metalDark, 3.85, 1.56, -5.48, root);
@@ -830,13 +830,13 @@ export function buildChurchWorld(scene, mats) {
   recTvScreen.position.set(3.85, 1.56, -5.44);
   root.add(recTvScreen);
 
-  // "最新消息" pin placed cleanly on the wood wall to the LEFT of the TV so it NEVER blocks the TV artwork!
+  // "最新消息" pin placed cleanly on upper-left wood wall beside TV (clear of both Offering Box & TV!)
   registerHotspot({
     id: "reception-news-tv",
     station: 1,
     title: "最新消息",
     subtitle: "活動報名",
-    anchor: [2.42, 1.78, -5.42],
+    anchor: [2.52, 1.92, -5.42],
     camFocus: { pos: [2.15, 1.56, -2.75], look: [3.8, 1.56, -5.45] },
     meshes: [recTvFrame, recTvScreen, cafeSignMesh],
     action: { type: "drawer", view: "news", location: "最新消息及活動報名" }
@@ -974,14 +974,13 @@ export function buildChurchWorld(scene, mats) {
   box(0.28, 0.05, 0.14, bagMat, -2.02, 0.77, -10.84, root);
   box(0.28, 0.05, 0.14, bagMat, -2.02, 0.77, -10.66, root);
 
-  // Sculpted 3D Backlit Wooden Cross on White Chancel Wall — lowered nicely away from ceiling & completely clear of pendant lamps!
-  const crossV = box(0.08, 1.18, 0.075, mats.lightOak, -4.01, 2.94, -9.45, root);
-  const crossH = box(0.08, 0.085, 0.74, mats.lightOak, -4.01, 3.22, -9.45, root);
-  // Subtle recessed LED strips strictly behind the cross bars (NO boxy halo rectangle, zero wall Z-fighting!)
-  const crossGlowV = box(0.024, 1.22, 0.11, mats.glowWarm, -4.07, 2.94, -9.45, root);
-  const crossGlowH = box(0.024, 0.12, 0.78, mats.glowWarm, -4.07, 3.22, -9.45, root);
+  // Balanced Chancel Wall Composition: 46cm left margin -> Cross (-10.02) -> 45cm gap -> 2027 Projection (-11.72) -> 40cm right margin!
+  const crossV = box(0.08, 1.16, 0.075, mats.lightOak, -4.01, 2.94, -10.02, root);
+  const crossH = box(0.08, 0.085, 0.72, mats.lightOak, -4.01, 3.22, -10.02, root);
+  const crossGlowV = box(0.024, 1.20, 0.11, mats.glowWarm, -4.07, 2.94, -10.02, root);
+  const crossGlowH = box(0.024, 0.12, 0.76, mats.glowWarm, -4.07, 3.22, -10.02, root);
   const crossLight = new THREE.PointLight(0xFFE4AD, 4.2, 4.5);
-  crossLight.position.set(-3.72, 3.02, -9.45);
+  crossLight.position.set(-3.72, 3.02, -10.02);
   root.add(crossLight);
 
   // Clean 2-line Sanctuary Hotspots — placed to the RIGHT of the centered pulpit so mic & Bible stay 100% visible!
@@ -996,10 +995,10 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "pastoral", location: "牧聲道 · 講道與靈修" }
   });
 
-  // Borderless White-Wall Projection (2027 Annual Theme) — cleanly separated from cross (z = -10.46 to -12.38, ZERO overlap!)
-  const wallProj = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.44), mats.wallProjection2027);
+  // Borderless White-Wall Projection (2027 Annual Theme) — cleanly spaced 45cm right of cross!
+  const wallProj = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 1.34), mats.wallProjection2027);
   wallProj.rotation.y = Math.PI / 2;
-  wallProj.position.set(-4.06, 2.74, -11.42);
+  wallProj.position.set(-4.06, 2.74, -11.72);
   root.add(wallProj);
 
   registerHotspot({
@@ -1007,8 +1006,8 @@ export function buildChurchWorld(scene, mats) {
     station: 2,
     title: "年度主題",
     subtitle: "主日午堂直播",
-    anchor: [-4.0, 2.74, -13.02],
-    camFocus: { pos: [0.85, 1.72, -11.42], look: [-4.0, 2.74, -11.42] },
+    anchor: [-4.0, 2.74, -13.24],
+    camFocus: { pos: [0.85, 1.72, -11.6], look: [-4.0, 2.74, -11.72] },
     meshes: [wallProj],
     action: { type: "drawer", view: "theme-live", location: "年度主題與主日午堂直播" }
   });

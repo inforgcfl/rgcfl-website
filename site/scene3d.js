@@ -175,6 +175,7 @@ export class ChurchScene3D {
     this.doors = built.doors;
     this.fridge = built.fridge;
     this.fridgeOpen = false;
+    this.confettiParticles = [];
     this.wavingArmPivot = built.wavingArmPivot;
     this.clickableMeshes = built.clickableMeshes;
     this.hotspots = built.hotspots;
@@ -221,7 +222,75 @@ export class ChurchScene3D {
 
   toggleFridge() {
     this.fridgeOpen = !this.fridgeOpen;
+    if (this.fridgeOpen) {
+      this._spawnFridgeConfetti();
+    }
     return this.fridgeOpen;
+  }
+
+  getFridgeScreenAnchor() {
+    const v = new THREE.Vector3(17.28, 1.42, -13.32).project(this.camera);
+    return {
+      x: (v.x * 0.5 + 0.5) * window.innerWidth,
+      y: (-v.y * 0.5 + 0.5) * window.innerHeight,
+      visible: this.currentStation === 3 && v.z <= 1
+    };
+  }
+
+  _spawnFridgeConfetti() {
+    const colors = [0xFF5C77, 0xFFD147, 0x43C6AC, 0x4D96FF, 0xFF9642, 0xC77DFF, 0x7AE582];
+    const origin = new THREE.Vector3(17.24, 1.32, -13.38);
+    for (let i = 0; i < 46; i++) {
+      const mat = new THREE.MeshBasicMaterial({
+        color: colors[i % colors.length],
+        side: THREE.DoubleSide
+      });
+      const geom = i % 3 === 0
+        ? new THREE.OctahedronGeometry(0.036, 0)
+        : new THREE.PlaneGeometry(0.068, 0.038);
+      const m = new THREE.Mesh(geom, mat);
+      m.position.copy(origin);
+      this.scene.add(m);
+      const angle = (Math.random() - 0.5) * 1.9;
+      const spd = 1.4 + Math.random() * 2.2;
+      this.confettiParticles.push({
+        mesh: m,
+        vel: new THREE.Vector3(
+          Math.sin(angle) * spd - 0.55,
+          1.4 + Math.random() * 2.1,
+          Math.cos(angle) * spd + 0.65
+        ),
+        rotVel: new THREE.Vector3(
+          (Math.random() - 0.5) * 12,
+          (Math.random() - 0.5) * 12,
+          (Math.random() - 0.5) * 12
+        ),
+        life: 0,
+        maxLife: 1.7 + Math.random() * 0.9
+      });
+    }
+  }
+
+  _updateConfetti(dt) {
+    for (let i = this.confettiParticles.length - 1; i >= 0; i--) {
+      const p = this.confettiParticles[i];
+      p.life += dt;
+      if (p.life >= p.maxLife) {
+        this.scene.remove(p.mesh);
+        p.mesh.geometry.dispose();
+        p.mesh.material.dispose();
+        this.confettiParticles.splice(i, 1);
+        continue;
+      }
+      p.vel.y -= 4.2 * dt; // Soft playful gravity
+      p.vel.multiplyScalar(0.985);
+      p.mesh.position.addScaledVector(p.vel, dt);
+      p.mesh.rotation.x += p.rotVel.x * dt;
+      p.mesh.rotation.y += p.rotVel.y * dt;
+      p.mesh.rotation.z += p.rotVel.z * dt;
+      const fade = 1 - Math.max(0, (p.life - p.maxLife * 0.65) / (p.maxLife * 0.35));
+      p.mesh.scale.setScalar(Math.max(0.01, fade));
+    }
   }
 
   triggerHotspot(hotspotId) {
@@ -422,10 +491,12 @@ export class ChurchScene3D {
     );
 
     this._updateDoors();
+    this._updateConfetti(0.016);
     if (this.wavingArmPivot) {
       this.wavingArmPivot.rotation.z = Math.sin(now * 0.0042) * 0.28 + 0.12;
     }
     this.renderer.render(this.scene, this.camera);
     this._updateProjectedPins();
+    if (this.onFrameTick) this.onFrameTick();
   }
 }

@@ -105,68 +105,85 @@ export function createMaterials() {
     }
   }, 8, 1);
 
-  // 7. Clean Digital Plaque: "街坊心晴閣" (transparent organic cloud shape — zero boxy photo frame)
-  const signCafeDigitalTex = makeCanvasTex(640, 300, (ctx, w, h) => {
-    ctx.clearRect(0, 0, w, h);
-    // Organic peanut/cloud silhouette matching the real wood plaque
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(110, 48);
-    ctx.bezierCurveTo(210, 22, 305, 62, 415, 36);
-    ctx.bezierCurveTo(545, 8, 622, 72, 608, 168);
-    ctx.bezierCurveTo(596, 252, 495, 272, 392, 252);
-    ctx.bezierCurveTo(295, 232, 222, 286, 118, 264);
-    ctx.bezierCurveTo(22, 244, 14, 152, 40, 94);
-    ctx.bezierCurveTo(55, 62, 76, 56, 110, 48);
-    ctx.closePath();
+  // 7. Clean Digital Plaque: "街坊心晴閣" (matches TV width, bold calligraphic brush font, organic cloud shape!)
+  const cafeCanvas = document.createElement("canvas");
+  cafeCanvas.width = 760;
+  cafeCanvas.height = 330;
+  const cCtx = cafeCanvas.getContext("2d");
+  const signCafeDigitalTex = new THREE.CanvasTexture(cafeCanvas);
+  signCafeDigitalTex.colorSpace = THREE.SRGBColorSpace;
 
-    const bgGrad = ctx.createLinearGradient(0, 25, 0, 270);
-    bgGrad.addColorStop(0, "#F6ECDA");
-    bgGrad.addColorStop(0.68, "#EFE0C2");
+  function drawCafePlaque() {
+    const w = cafeCanvas.width;
+    const h = cafeCanvas.height;
+    cCtx.clearRect(0, 0, w, h);
+    cCtx.save();
+    cCtx.beginPath();
+    cCtx.moveTo(130, 50);
+    cCtx.bezierCurveTo(250, 20, 365, 66, 495, 36);
+    cCtx.bezierCurveTo(648, 4, 740, 78, 722, 186);
+    cCtx.bezierCurveTo(708, 282, 588, 304, 466, 280);
+    cCtx.bezierCurveTo(352, 258, 264, 316, 138, 292);
+    cCtx.bezierCurveTo(24, 270, 14, 168, 46, 102);
+    cCtx.bezierCurveTo(64, 66, 90, 58, 130, 50);
+    cCtx.closePath();
+
+    const bgGrad = cCtx.createLinearGradient(0, 24, 0, 304);
+    bgGrad.addColorStop(0, "#F7EEDC");
+    bgGrad.addColorStop(0.66, "#EFE0C2");
     bgGrad.addColorStop(1, "#D8DFB4");
-    ctx.fillStyle = bgGrad;
-    ctx.fill();
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = "#C6AF88";
-    ctx.stroke();
+    cCtx.fillStyle = bgGrad;
+    cCtx.fill();
+    cCtx.lineWidth = 7;
+    cCtx.strokeStyle = "#C3AA80";
+    cCtx.stroke();
 
-    // Soft rolling sunlit hills clipped inside organic shape
-    ctx.clip();
-    ctx.fillStyle = "#B7C88B";
-    ctx.beginPath();
-    ctx.moveTo(0, 225);
-    ctx.quadraticCurveTo(180, 178, 355, 212);
-    ctx.quadraticCurveTo(500, 238, 640, 184);
-    ctx.lineTo(640, 300);
-    ctx.lineTo(0, 300);
-    ctx.closePath();
-    ctx.fill();
+    cCtx.clip();
+    cCtx.fillStyle = "#B7C88B";
+    cCtx.beginPath();
+    cCtx.moveTo(0, 248);
+    cCtx.quadraticCurveTo(215, 198, 422, 236);
+    cCtx.quadraticCurveTo(595, 266, 760, 204);
+    cCtx.lineTo(760, 330);
+    cCtx.lineTo(0, 330);
+    cCtx.closePath();
+    cCtx.fill();
 
-    ctx.fillStyle = "#88A569";
-    ctx.beginPath();
-    ctx.moveTo(0, 255);
-    ctx.quadraticCurveTo(230, 208, 435, 240);
-    ctx.quadraticCurveTo(555, 256, 640, 216);
-    ctx.lineTo(640, 300);
-    ctx.lineTo(0, 300);
-    ctx.closePath();
-    ctx.fill();
+    cCtx.fillStyle = "#88A569";
+    cCtx.beginPath();
+    cCtx.moveTo(0, 282);
+    cCtx.quadraticCurveTo(272, 232, 518, 266);
+    cCtx.quadraticCurveTo(660, 284, 760, 240);
+    cCtx.lineTo(760, 330);
+    cCtx.lineTo(0, 330);
+    cCtx.closePath();
+    cCtx.fill();
 
-    // Warm sun glow
-    const sun = ctx.createRadialGradient(485, 92, 6, 485, 92, 68);
-    sun.addColorStop(0, "rgba(255, 236, 175, 0.85)");
+    const sun = cCtx.createRadialGradient(576, 98, 8, 576, 98, 82);
+    sun.addColorStop(0, "rgba(255, 236, 175, 0.88)");
     sun.addColorStop(1, "rgba(255, 236, 175, 0)");
-    ctx.fillStyle = sun;
-    ctx.fillRect(390, 20, 190, 160);
+    cCtx.fillStyle = sun;
+    cCtx.fillRect(470, 14, 220, 180);
 
-    // Clean warm calligraphic title
-    ctx.fillStyle = "#2E3A2B";
-    ctx.font = "700 66px 'Noto Serif TC', 'Songti TC', serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("街 坊 心 晴 閣", w / 2, 134);
-    ctx.restore();
-  });
+    // Bold, expressive brush calligraphy "街 坊 心 晴 閣"
+    const kaiFont = "'LXGW WenKai TC', 'Kaiti TC', 'STKaiti', 'DFKai-SB', 'Noto Serif TC', serif";
+    cCtx.font = `700 88px ${kaiFont}`;
+    cCtx.textAlign = "center";
+    cCtx.textBaseline = "middle";
+    cCtx.lineJoin = "round";
+    cCtx.lineWidth = 4;
+    cCtx.strokeStyle = "#22301F";
+    cCtx.fillStyle = "#22301F";
+    cCtx.strokeText("街 坊 心 晴 閣", w / 2, 152);
+    cCtx.fillText("街 坊 心 晴 閣", w / 2, 152);
+    cCtx.restore();
+    signCafeDigitalTex.needsUpdate = true;
+  }
+
+  drawCafePlaque();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => drawCafePlaque());
+  }
 
   // 8. Artistic Calligraphic Banner: "聚坊 · 詩 95:6-7" with watercolor olive-vine border, brush Kaiti font & vermilion seal!
   const jufangCanvas = document.createElement("canvas");

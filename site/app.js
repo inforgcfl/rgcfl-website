@@ -60,12 +60,49 @@ function showToast(msg, durationMs = 2600) {
 }
 
 const FRIDGE_EASTER_VERSES = [
-  "🎉 哇！你打開咗活動室雪櫃彩蛋！入面有檸檬茶、生果同生日蛋糕——「你們要嘗嘗主恩的滋味，便知道祂是美善！」（詩篇 34:8）",
-  "🍰 叮咚！雪櫃亮燈啦！多謝天父賜俾我哋滿滿嘅恩典——「喜樂的心，乃是良藥！」（箴言 17:22）",
-  "🍊 搵到隱藏驚喜！耶穌最鍾意小朋友——「讓小孩子到我這裏來，不要禁止他們！」（馬可福音 10:14）",
-  "🧃 飲啖涼茶再繼續探索教會啦！——「我靠著那加給我力量的，凡事都能做！」（腓立比書 4:13）"
+  "🎉 哇！你打開咗雪櫃彩蛋！入面有檸檬茶、生果同蛋糕——「你們要嘗嘗主恩的滋味，便知道祂是美善！」（詩篇 34:8）",
+  "🍰 叮咚！雪櫃著燈啦！多謝天父滿滿嘅恩典——「喜樂的心，乃是良藥！」（箴言 17:22）",
+  "🍊 搵到隱藏驚喜！耶穌最愛小朋友——「讓小孩子到我這裏來，不要禁止他們！」（馬可福音 10:14）",
+  "🧃 飲杯涼茶再探索教會啦！——「我靠著那加給我力量的，凡事都能做！」（腓立比書 4:13）"
 ];
 let fridgeVerseIdx = 0;
+
+function launchDomConfetti(cx, cy) {
+  const layer = document.getElementById("confetti-layer");
+  if (!layer) return;
+  const colors = ["#FF5C77", "#FFD147", "#43C6AC", "#4D96FF", "#FF9642", "#C77DFF", "#7AE582"];
+  for (let i = 0; i < 36; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.3;
+    const dist = 65 + Math.random() * 145;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 40;
+    piece.style.left = `${cx}px`;
+    piece.style.top = `${cy}px`;
+    piece.style.background = colors[i % colors.length];
+    piece.style.borderRadius = i % 3 === 0 ? "50%" : "2px";
+    piece.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+    piece.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+    piece.style.setProperty("--rot", `${((Math.random() - 0.5) * 720).toFixed(0)}deg`);
+    layer.appendChild(piece);
+    setTimeout(() => piece.remove(), 1250);
+  }
+}
+
+function positionFridgeBubble() {
+  const bubble = document.getElementById("fridge-egg-bubble");
+  if (!bubble || bubble.hidden || !state.scene3d) return;
+  const pt = state.scene3d.getFridgeScreenAnchor();
+  if (!pt.visible) {
+    bubble.hidden = true;
+    return;
+  }
+  const cx = Math.max(175, Math.min(window.innerWidth - 175, pt.x));
+  const cy = Math.max(150, Math.min(window.innerHeight - 110, pt.y - 18));
+  bubble.style.left = `${cx.toFixed(1)}px`;
+  bubble.style.top = `${cy.toFixed(1)}px`;
+}
 
 window.copyTextValue = function (val, label) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -848,12 +885,26 @@ document.addEventListener("DOMContentLoaded", async () => {
         window.open(hs.action.url, "_blank", "noopener,noreferrer");
       } else if (hs.action.type === "toggle-fridge") {
         const isOpen = state.scene3d.toggleFridge();
+        const bubble = document.getElementById("fridge-egg-bubble");
+        const pt = state.scene3d.getFridgeScreenAnchor();
         if (isOpen) {
+          clearTimeout(positionFridgeBubble._hideT);
           const msg = FRIDGE_EASTER_VERSES[fridgeVerseIdx % FRIDGE_EASTER_VERSES.length];
           fridgeVerseIdx += 1;
-          showToast(msg, 6500);
+          launchDomConfetti(pt.x, pt.y);
+          if (bubble) {
+            bubble.textContent = msg;
+            bubble.hidden = false;
+            positionFridgeBubble();
+          }
         } else {
-          showToast("❄️ 雪櫃門關好啦，節約能源！", 2400);
+          if (bubble) {
+            bubble.textContent = "❄️ 雪櫃門關好啦，節約能源！";
+            bubble.hidden = false;
+            positionFridgeBubble();
+            clearTimeout(positionFridgeBubble._hideT);
+            positionFridgeBubble._hideT = setTimeout(() => { bubble.hidden = true; }, 2000);
+          }
         }
       } else if (hs.action.type === "drawer") {
         state.selectedNewsId = null;
@@ -862,6 +913,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
   });
+
+  state.scene3d.onFrameTick = () => positionFridgeBubble();
 
   setTimeout(() => {
     document.getElementById("preloader")?.classList.add("is-done");
