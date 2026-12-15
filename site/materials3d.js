@@ -505,64 +505,6 @@ export function createMaterials() {
   logoImage.onload = () => drawStorefrontBanner(logoImage);
   logoImage.src = "./assets/logo.png";
 
-  // 14. Razor-Sharp Backlit Digital Sign: "基督教銘恩堂粉嶺堂 · 銘恩園服務中心 社區資源網絡" (ZERO glass seam or blur!)
-  const signMingEnDigitalTex = makeCanvasTex(1280, 210, (ctx, w, h) => {
-    const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, "#FFF6DE");
-    bg.addColorStop(0.5, "#FCEAC2");
-    bg.addColorStop(1, "#F3D9A3");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle warm backlit inner border
-    ctx.strokeStyle = "rgba(182, 134, 68, 0.45)";
-    ctx.lineWidth = 5;
-    ctx.strokeRect(6, 6, w - 12, h - 12);
-
-    // Colorful 8-ray community star/cross emblem on the left (matching real 銘恩園服務中心 logo!)
-    const ex = 115;
-    const ey = h / 2;
-    const rays = [
-      [0, "#D64545"], [Math.PI / 4, "#E6A23C"], [Math.PI / 2, "#3BA676"], [3 * Math.PI / 4, "#2F7FA3"],
-      [Math.PI, "#2B4A8B"], [5 * Math.PI / 4, "#8A56A6"], [3 * Math.PI / 2, "#D97736"], [7 * Math.PI / 4, "#4C9A7A"]
-    ];
-    rays.forEach(([ang, col], idx) => {
-      ctx.save();
-      ctx.translate(ex, ey);
-      ctx.rotate(ang);
-      ctx.fillStyle = col;
-      const len = idx % 2 === 0 ? 58 : 42;
-      ctx.beginPath();
-      ctx.moveTo(0, -10);
-      ctx.lineTo(len, 0);
-      ctx.lineTo(0, 10);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    });
-    ctx.fillStyle = "#FFF7E4";
-    ctx.beginPath();
-    ctx.arc(ex, ey, 11, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Small crisp church header above center name
-    ctx.fillStyle = "#2A3E63";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.font = "700 32px 'Noto Sans TC', sans-serif";
-    ctx.fillText("基督教銘恩堂粉嶺堂", 206, 52);
-
-    // Bold primary sign title "銘恩園服務中心"
-    ctx.fillStyle = "#1D3254";
-    ctx.font = "900 84px 'Noto Sans TC', sans-serif";
-    ctx.fillText("銘恩園服務中心", 204, 134);
-
-    // Right subtitle "社區資源網絡"
-    ctx.fillStyle = "#3A5478";
-    ctx.font = "700 34px 'Noto Sans TC', sans-serif";
-    ctx.fillText("社區資源網絡", 918, 146);
-  });
-
   const proj2027Tex = loadImg("./assets/theme-2027.jpg");
   const scrollMingEnTex = loadImg("./assets/textures/scroll-mingen.jpg");
   const scrollJingXieTex = loadImg("./assets/textures/scroll-jingxie.jpg");
@@ -625,13 +567,13 @@ export function createMaterials() {
       emissive: 0x17C976,
       emissiveIntensity: 1.8
     }),
-    // Crisp seam-free backlit center signage + digital redrawn plaques
+    // Authentic real backlit center photo with vertical glass seam seamlessly retouched out!
     signMingEn: new THREE.MeshStandardMaterial({
-      map: signMingEnDigitalTex,
-      emissive: 0xFFE6B5,
-      emissiveMap: signMingEnDigitalTex,
-      emissiveIntensity: 0.42,
-      roughness: 0.38
+      map: loadImg("./assets/textures/sign-mingen.jpg?v=20261215r10"),
+      emissive: 0xFFDFA6,
+      emissiveMap: loadImg("./assets/textures/sign-mingen.jpg?v=20261215r10"),
+      emissiveIntensity: 0.55,
+      roughness: 0.4
     }),
     signStorefrontBanner: new THREE.MeshStandardMaterial({
       map: storefrontBannerTex,
