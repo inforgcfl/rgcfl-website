@@ -14,8 +14,8 @@ export const STATIONS = [
     index: 1,
     name: "接待處 · 銘恩園服務中心",
     hint: "左右輕移視角，點擊揮手社工、程序表、奉獻箱、最新消息或「進入禮堂」",
-    pos: new THREE.Vector3(0.15, 1.62, -0.18),
-    look: new THREE.Vector3(1.15, 1.48, -5.2)
+    pos: new THREE.Vector3(0.08, 1.62, -0.14),
+    look: new THREE.Vector3(1.18, 1.48, -5.2)
   },
   {
     index: 2,

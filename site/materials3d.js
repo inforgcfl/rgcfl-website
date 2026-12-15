@@ -218,32 +218,55 @@ export function createMaterials() {
     ctx.fillText("會議室 · 牧者間", w / 2, h / 2 + 2);
   });
 
-  // 10. Clean Digital Wooden Plaque above Activity Room Fridge: "CRYSTALLIZATION 凝點"
-  const signCrystallizationTex = makeCanvasTex(480, 200, (ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, "#D3B287");
-    g.addColorStop(1, "#BE9A6C");
+  // 10. Authentic Custom Plaque above Fridge: "CRYSTALLIZATION" bold cut-out letters perched ON TOP of wooden "凝點" plank (matching 20261215_142127.jpg!)
+  const signCrystallizationTex = makeCanvasTex(520, 210, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h); // Transparent upper sky so cut-out letters stand in silhouette!
+
+    // Lower warm rustic wood plank (y = 86 to 204, NO boxy outer frame around upper letters!)
+    const plankY = 86;
+    const plankH = 118;
+    const g = ctx.createLinearGradient(0, plankY, w, h);
+    g.addColorStop(0, "#C99F6E");
+    g.addColorStop(0.5, "#BC9160");
+    g.addColorStop(1, "#AE8252");
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#9C7B50";
-    ctx.lineWidth = 5;
-    ctx.strokeRect(4, 4, w - 8, h - 8);
-    // Subtle wood grain streaks
-    ctx.strokeStyle = "rgba(110, 80, 44, 0.16)";
+    ctx.fillRect(10, plankY, w - 20, plankH);
+
+    // Subtle natural horizontal wood grain on the lower plank
+    ctx.strokeStyle = "rgba(82, 54, 28, 0.16)";
     ctx.lineWidth = 2;
-    for (let y = 16; y < h; y += 14) {
+    for (let y = plankY + 12; y < h - 10; y += 13) {
       ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y + 2);
+      ctx.moveTo(10, y);
+      ctx.lineTo(w - 10, y + 1.5);
       ctx.stroke();
     }
-    ctx.fillStyle = "#2A1F16";
+    // Thin bevel highlight on top edge of plank & subtle shadow along bottom
+    ctx.fillStyle = "rgba(255, 235, 200, 0.35)";
+    ctx.fillRect(10, plankY, w - 20, 3);
+    ctx.fillStyle = "rgba(62, 40, 18, 0.28)";
+    ctx.fillRect(10, plankY + plankH - 4, w - 20, 4);
+
+    // Bold condensed dark-wood cut-out letters "CRYSTALLIZATION" perched right on top of the plank edge!
+    ctx.save();
+    ctx.translate(w / 2, 74);
+    ctx.scale(0.84, 1.25); // Tall condensed architectural lettering matching real sign
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = "800 44px 'Noto Sans TC', Impact, sans-serif";
-    ctx.fillText("CRYSTALLIZATION", w / 2, 74);
+    ctx.font = "900 54px 'Arial Narrow', 'Noto Sans TC', Impact, sans-serif";
+    // Subtle 3D thickness shadow
+    ctx.fillStyle = "#5A3F25";
+    ctx.fillText("CRYSTALLIZATION", 3, 3);
+    ctx.fillStyle = "#1E1610";
+    ctx.fillText("CRYSTALLIZATION", 0, 0);
+    ctx.restore();
+
+    // "凝點" cleanly engraved in the center of the lower wooden plank
+    ctx.fillStyle = "#261B12";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
     ctx.font = "700 54px 'Noto Serif TC', 'Songti TC', serif";
-    ctx.fillText("凝  點", w / 2, 144);
+    ctx.fillText("凝 點", w / 2, plankY + plankH / 2 + 4);
   });
 
   // 11. Crisp Black & White Piano Keybed Texture (for high-contrast visible keys from afar + 3D raised keys)
@@ -476,7 +499,12 @@ export function createMaterials() {
       roughness: 0.5
     }),
     doorPlate: new THREE.MeshStandardMaterial({ map: doorPlateTex, roughness: 0.45 }),
-    signCrystallization: new THREE.MeshStandardMaterial({ map: signCrystallizationTex, roughness: 0.55 }),
+    signCrystallization: new THREE.MeshStandardMaterial({
+      map: signCrystallizationTex,
+      transparent: true,
+      alphaTest: 0.15,
+      roughness: 0.55
+    }),
     // Pure tight book-spine strips (zero clutter)
     booksRowTop: new THREE.MeshStandardMaterial({ map: loadImg("./assets/textures/books-row-clean.jpg", 3, 1), roughness: 0.72 }),
     booksRowBot: new THREE.MeshStandardMaterial({ map: loadImg("./assets/textures/books-row-clean-2.jpg", 3, 1), roughness: 0.72 }),

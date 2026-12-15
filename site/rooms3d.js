@@ -117,25 +117,25 @@ function buildWavingSocialWorker(x, z, mats, parent) {
     g.add(eye);
   }
 
-  // Left resting arm
-  const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.28, 6, 10), mats.figureCardigan);
-  leftArm.position.set(-0.2, 1.09, 0.08);
-  leftArm.rotation.z = 0.22;
-  leftArm.rotation.x = -0.35;
+  // Left resting arm neatly attached to shoulder
+  const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.044, 0.26, 6, 10), mats.figureCardigan);
+  leftArm.position.set(-0.18, 1.12, 0.04);
+  leftArm.rotation.z = 0.18;
+  leftArm.rotation.x = -0.22;
   g.add(leftArm);
 
-  // Right animated waving arm pivot at shoulder
+  // Right animated waving arm pivot neatly seated at shoulder socket
   const wavingArmPivot = new THREE.Group();
-  wavingArmPivot.position.set(0.19, 1.27, 0.02);
+  wavingArmPivot.position.set(0.16, 1.24, 0.01);
   g.add(wavingArmPivot);
 
-  const upperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.044, 0.24, 6, 10), mats.figureCardigan);
-  upperArm.position.set(0.09, 0.14, 0.04);
-  upperArm.rotation.z = -0.58;
+  const upperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.24, 6, 10), mats.figureCardigan);
+  upperArm.position.set(0.08, 0.12, 0.02);
+  upperArm.rotation.z = -0.52;
   wavingArmPivot.add(upperArm);
 
-  const hand = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), mats.figureSkin);
-  hand.position.set(0.18, 0.29, 0.06);
+  const hand = new THREE.Mesh(new THREE.SphereGeometry(0.046, 12, 10), mats.figureSkin);
+  hand.position.set(0.17, 0.26, 0.04);
   wavingArmPivot.add(hand);
 
   parent.add(g);
@@ -491,9 +491,9 @@ export function buildChurchWorld(scene, mats) {
   mingenSignFace.position.set(1.45, 2.08, -0.15);
   root.add(mingenSignFace);
 
-  // Lower glass teal worship schedule banner — razor-sharp digital replica aligned flush across glass window (-1.27 to +5.27)!
-  const storefrontBanner = new THREE.Mesh(new THREE.PlaneGeometry(6.52, 1.04), mats.signStorefrontBanner);
-  storefrontBanner.position.set(2.0, 0.54, 0.024);
+  // Lower glass teal worship schedule banner — compact, tucked near bottom-left beside entrance door, IN FRONT of mullions so zero bars block text!
+  const storefrontBanner = new THREE.Mesh(new THREE.PlaneGeometry(4.15, 0.68), mats.signStorefrontBanner);
+  storefrontBanner.position.set(0.84, 0.39, 0.038);
   root.add(storefrontBanner);
 
   const mallLight = new THREE.PointLight(0xFFF2DC, 5.8, 11);
@@ -531,24 +531,33 @@ export function buildChurchWorld(scene, mats) {
   centerWallPlaqueFace.position.set(-2.18, 1.98, -5.445);
   root.add(centerWallPlaqueFace);
 
+  // Authentic Social Worker Counter matching 20261215_123131.jpg: sleek thin white+light-oak corridor counter + shorter white front display cabinet; social worker stands cleanly behind with ZERO clipping!
   const swCounterGrp = new THREE.Group();
   root.add(swCounterGrp);
-  // Non-coplanar oak front cladding panels on white counter body
-  const swFront = box(1.38, 1.0, 0.52, mats.whiteWall, -1.78, 0.5, -3.48, swCounterGrp);
-  box(1.36, 0.66, 0.03, mats.lightOak, -1.78, 0.34, -3.20, swCounterGrp);
-  const swSide = box(0.52, 1.0, 1.66, mats.whiteWall, -1.32, 0.5, -4.48, swCounterGrp);
-  box(0.03, 0.66, 1.64, mats.lightOak, -1.04, 0.34, -4.48, swCounterGrp);
+  // Corridor-facing side wall (x = -1.24, z = -3.72 to -5.45): crisp thin slab — lower light oak + upper matte white!
+  const swSideLower = box(0.14, 0.64, 1.72, mats.lightOak, -1.24, 0.32, -4.58, swCounterGrp);
+  const swSideUpper = box(0.14, 0.38, 1.72, mats.whiteWall, -1.24, 0.83, -4.58, swCounterGrp);
+  // Subtle recessed wood desk surface behind the white lip (x = -1.78, y = 0.74)
+  box(0.95, 0.04, 1.62, mats.whiteWall, -1.78, 0.74, -4.58, swCounterGrp);
+  // Front-facing tall white privacy return panel (z = -3.72) + shorter white display cabinet in front (z = -3.42, h = 0.74m) matching real photo!
+  const swFront = box(1.22, 1.02, 0.14, mats.whiteWall, -1.92, 0.51, -3.72, swCounterGrp);
+  box(1.16, 0.74, 0.44, mats.whiteWall, -1.94, 0.37, -3.43, swCounterGrp);
+  // Two small warm gold trophy / display accents on front white display cabinet
+  box(0.08, 0.22, 0.08, mats.goldFoil, -1.62, 0.85, -3.42, swCounterGrp);
+  box(0.07, 0.18, 0.07, mats.goldFoil, -1.78, 0.83, -3.42, swCounterGrp);
+  box(0.32, 0.22, 0.04, mats.lightOak, -2.06, 0.85, -3.42, swCounterGrp);
 
-  const socialWorker = buildWavingSocialWorker(-1.62, -4.32, mats, root);
+  // Social worker standing cleanly behind inner desk (x = -1.86, z = -4.52 -> completely clear of both counter panels!)
+  const socialWorker = buildWavingSocialWorker(-1.86, -4.52, mats, root);
 
   registerHotspot({
     id: "reception-mingen-counter",
     station: 1,
     title: "銘恩園服務中心",
     subtitle: "社工接待 · Facebook 專頁",
-    anchor: [-1.78, 0.85, -3.15],
+    anchor: [-1.88, 0.74, -3.14],
     camFocus: { pos: [-0.25, 1.56, -1.35], look: [-1.72, 1.44, -4.3] },
-    meshes: [swFront, swSide, centerWallPlaqueBox, centerWallPlaqueFace, ...socialWorker.group.children],
+    meshes: [swFront, swSideLower, swSideUpper, centerWallPlaqueBox, centerWallPlaqueFace, ...socialWorker.group.children],
     action: { type: "drawer", view: "mingen", location: "銘恩園服務中心" }
   });
 
@@ -566,7 +575,7 @@ export function buildChurchWorld(scene, mats) {
     station: 1,
     title: "奉獻方法",
     subtitle: "轉數快 · 銀行 · 支票",
-    anchor: [1.02, 1.56, -4.85],
+    anchor: [1.02, 1.64, -4.85],
     camFocus: { pos: [0.65, 1.48, -3.15], look: [1.02, 0.95, -4.92] },
     meshes: [offerStand, offerBox],
     action: { type: "drawer", view: "giving", location: "奉獻方法" }
@@ -608,8 +617,8 @@ export function buildChurchWorld(scene, mats) {
     box(0.16, 0.78, 0.66, mats.sofaCream, 5.18, 0.39, cz, root);
   }
 
-  // BOTH "銘恩" & "靜寫" real brushwork scrolls hung neatly side-by-side in the deeper Café wall so BOTH are clearly visible on entry!
-  for (const [sz, smat] of [[-5.18, mats.scrollMingEn], [-4.62, mats.scrollJingXie]]) {
+  // BOTH "銘恩" & "靜寫" real brushwork scrolls spaced generously (~0.94m center-to-center) like the real Café gallery wall!
+  for (const [sz, smat] of [[-5.16, mats.scrollMingEn], [-4.22, mats.scrollJingXie]]) {
     const scrollPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 1.04), smat);
     scrollPlane.rotation.y = -Math.PI / 2;
     scrollPlane.position.set(5.32, 1.78, sz);
@@ -619,10 +628,10 @@ export function buildChurchWorld(scene, mats) {
   }
 
   // 2026 -> 2027 Panoramic Annual Theme Framed Artwork further right on wall
-  box(0.05, 0.74, 1.62, mats.lightOak, 5.32, 1.76, -2.35, root);
-  const bannerArt = new THREE.Mesh(new THREE.PlaneGeometry(1.54, 0.66), mats.banner2027);
+  box(0.05, 0.72, 1.46, mats.lightOak, 5.32, 1.76, -2.2, root);
+  const bannerArt = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 0.64), mats.banner2027);
   bannerArt.rotation.y = -Math.PI / 2;
-  bannerArt.position.set(5.29, 1.76, -2.35);
+  bannerArt.position.set(5.29, 1.76, -2.2);
   root.add(bannerArt);
 
   // Clean Digital Organic Cloud Plaque "街坊心晴閣" + Unobstructed TV Screen
@@ -868,33 +877,33 @@ export function buildChurchWorld(scene, mats) {
   libLight2.position.set(17.8, 2.85, -11.2);
   root.add(libLight2);
 
-  // Left Wall (-Z = -13.7): Detailed Pantry with Recessed 3D Stainless Steel Sink & Curved Chrome Faucet!
-  box(2.9, 0.88, 0.65, mats.darkWalnut, 14.75, 0.44, -13.75, root);
-  box(2.94, 0.045, 0.68, mats.metalSilver, 14.75, 0.895, -13.74, root);
-  // Stainless steel sink basin rim + recessed dark interior + curved chrome gooseneck faucet!
-  box(0.68, 0.02, 0.46, mats.sinkSteel, 15.35, 0.925, -13.72, root);
-  box(0.56, 0.025, 0.36, mats.metalDark, 15.35, 0.927, -13.72, root);
-  const tapBase = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 0.24, 12), mats.sinkSteel);
-  tapBase.position.set(15.35, 1.04, -13.94);
+  // Left Wall (-Z = -13.7): Detailed Pantry extending cleanly to fridge, with inset 3D Sink & Chrome Faucet close to fridge so it's 100% visible!
+  box(3.54, 0.88, 0.65, mats.darkWalnut, 15.1, 0.44, -13.75, root);
+  box(3.58, 0.045, 0.68, mats.metalSilver, 15.1, 0.895, -13.74, root);
+  // Inset stainless steel sink basin (neatly inside countertop bounds, placed right beside fridge at x = 16.32!)
+  box(0.56, 0.018, 0.40, mats.sinkSteel, 16.32, 0.922, -13.76, root);
+  box(0.46, 0.022, 0.30, mats.metalDark, 16.32, 0.924, -13.76, root);
+  const tapBase = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.026, 0.25, 12), mats.sinkSteel);
+  tapBase.position.set(16.32, 1.04, -13.98);
   root.add(tapBase);
-  const tapCurve = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.015, 8, 16, Math.PI), mats.sinkSteel);
-  tapCurve.position.set(15.35, 1.15, -13.855);
+  const tapCurve = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.014, 8, 16, Math.PI), mats.sinkSteel);
+  tapCurve.position.set(16.32, 1.16, -13.90);
   tapCurve.rotation.y = Math.PI / 2;
   root.add(tapCurve);
 
   // Upper walnut pantry cabinets (ends cleanly at x = 16.15 so "CRYSTALLIZATION 凝點" is 100% unobstructed!)
   box(2.8, 0.72, 0.42, mats.darkWalnut, 14.7, 2.15, -13.86, root);
-  box(0.54, 0.34, 0.4, new THREE.MeshStandardMaterial({ color: 0x5CC2D6, roughness: 0.4 }), 13.75, 1.09, -13.74, root);
-  box(0.32, 0.42, 0.32, mats.whiteWall, 14.48, 1.13, -13.74, root);
+  box(0.54, 0.34, 0.4, new THREE.MeshStandardMaterial({ color: 0x5CC2D6, roughness: 0.4 }), 13.78, 1.09, -13.74, root);
+  box(0.32, 0.42, 0.32, mats.whiteWall, 14.52, 1.13, -13.74, root);
   // Light Brushed Silver-Grey Two-Door Refrigerator (bright, clean silver!)
   box(0.68, 1.72, 0.68, mats.fridgeGreySilver, 17.28, 0.86, -13.74, root);
   box(0.7, 0.018, 0.7, mats.metalSilver, 17.28, 0.74, -13.74, root); // Lower freezer door seam
   box(0.03, 0.42, 0.04, mats.metalSilver, 17.0, 1.25, -13.38, root);
   box(0.03, 0.28, 0.04, mats.metalSilver, 17.0, 0.52, -13.38, root);
-  // 3D Wooden Wall Plaque "CRYSTALLIZATION 凝點" cleanly positioned above/right of fridge, 100% visible from Station 3!
-  box(0.86, 0.34, 0.04, mats.lightOak, 17.65, 2.12, -14.04, root);
-  const crystallPlaque = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.31), mats.signCrystallization);
-  crystallPlaque.position.set(17.65, 2.12, -14.015);
+  // Authentic "CRYSTALLIZATION / 凝點" Plaque: 3D wood plank strictly behind lower half + bold cut-out letters standing proud above top edge!
+  box(0.84, 0.20, 0.03, mats.lightOak, 17.65, 2.04, -14.045, root);
+  const crystallPlaque = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.36), mats.signCrystallization);
+  crystallPlaque.position.set(17.65, 2.12, -14.02);
   root.add(crystallPlaque);
 
   // Center: Refined, Neat 2-Section Long Light-Oak Fellowship Table + 8 Symmetrically Aligned Detailed Chairs
