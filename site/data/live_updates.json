@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-16T08:55:06+00:00",
+  "lastSyncedAt": "2026-12-16T08:59:46+00:00",
   "urgentNotice": {
     "enabled": false,
     "badge": "特別通告",
@@ -17,21 +17,12 @@
   ],
   "extraNews": [
     {
-      "id": "gs-news-2",
-      "title": "相片",
-      "date": "2026-12-13",
-      "cover": "./uploads/google-sync/1HWin8ULSE3AbFnpBhE8k4TAE0Y7ghiEZ.png",
-      "summary": "相片",
-      "html": "<p><img src=\"./uploads/google-sync/1HWin8ULSE3AbFnpBhE8k4TAE0Y7ghiEZ.png\" alt=\"相片\" /></p><p>相片</p>",
-      "formUrl": ""
-    },
-    {
-      "id": "gs-news-3",
+      "id": "gs-news-1",
       "title": "傳道書",
       "date": "2026-12-14",
       "cover": "./uploads/google-sync/1yPfYzHjy94O-4plGXZhoUiVwHCqmI1FZ.jpg",
-      "summary": "",
-      "html": "<p><img src=\"./uploads/google-sync/1yPfYzHjy94O-4plGXZhoUiVwHCqmI1FZ.jpg\" alt=\"傳道書\" /></p>",
+      "summary": "傳道書",
+      "html": "<p><img src=\"./uploads/google-sync/1yPfYzHjy94O-4plGXZhoUiVwHCqmI1FZ.jpg\" alt=\"傳道書\" /></p><p>傳道書</p>",
       "formUrl": ""
     }
   ],
