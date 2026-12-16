@@ -639,8 +639,8 @@ export function createMaterials() {
   });
 
   const centerBoardCanvas = document.createElement("canvas");
-  centerBoardCanvas.width = 768;
-  centerBoardCanvas.height = 512;
+  centerBoardCanvas.width = 828;
+  centerBoardCanvas.height = 648;
   const centerBoardCtx = centerBoardCanvas.getContext("2d");
   const centerBoardScreenTex = new THREE.CanvasTexture(centerBoardCanvas);
   centerBoardScreenTex.colorSpace = THREE.SRGBColorSpace;

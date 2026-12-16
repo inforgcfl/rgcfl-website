@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261216r19";
-import { buildChurchWorld } from "./rooms3d.js?v=20261216r19";
+import { createMaterials } from "./materials3d.js?v=20261216r20";
+import { buildChurchWorld } from "./rooms3d.js?v=20261216r20";
 
 function isPortraitView() {
   return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
@@ -314,56 +314,35 @@ export class ChurchScene3D {
 
     const loadedImg = ev.cover ? this.centerEventImages.get(ev.cover) : null;
     if (loadedImg && loadedImg.naturalWidth > 0) {
-      // Fit full real poster uncropped inside top 84%, subtle title bar at bottom
-      const pad = 16;
-      const areaW = w - pad * 2;
-      const areaH = h - 76;
-      const scale = Math.min(areaW / loadedImg.naturalWidth, areaH / loadedImg.naturalHeight);
+      // Fill the entire wooden frame with the poster image cleanly (no top/bottom green bars)
+      const scale = Math.min(w / loadedImg.naturalWidth, h / loadedImg.naturalHeight);
       const dw = loadedImg.naturalWidth * scale;
       const dh = loadedImg.naturalHeight * scale;
-      ctx.drawImage(loadedImg, (w - dw) / 2, pad + (areaH - dh) / 2, dw, dh);
+      ctx.drawImage(loadedImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
     } else {
-      // Clean crisp typographic poster card (for starter items or text-only entries)
+      // Clean crisp typographic poster card (for text-only entries)
       ctx.fillStyle = ev.accentBg || "#E5F0EC";
-      ctx.fillRect(28, 26, w - 56, h - 102);
+      ctx.fillRect(24, 24, w - 48, h - 48);
       ctx.strokeStyle = "#3F7D71";
       ctx.lineWidth = 4;
-      ctx.strokeRect(28, 26, w - 56, h - 102);
+      ctx.strokeRect(24, 24, w - 48, h - 48);
 
       ctx.fillStyle = "#2E665B";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = "700 28px 'Noto Sans TC', sans-serif";
-      ctx.fillText(ev.date || "銘恩園服務中心社區活動", w / 2, 92);
+      ctx.font = "700 30px 'Noto Sans TC', sans-serif";
+      ctx.fillText(ev.date || "銘恩園服務中心社區活動", w / 2, 130);
 
       ctx.fillStyle = "#1E2A26";
-      ctx.font = "900 54px 'Noto Serif TC', serif";
-      ctx.fillText(ev.title, w / 2, 186, w - 100);
+      ctx.font = "900 58px 'Noto Serif TC', serif";
+      ctx.fillText(ev.title, w / 2, 260, w - 100);
 
       ctx.fillStyle = "#4A433B";
-      ctx.font = "500 28px 'Noto Sans TC', sans-serif";
+      ctx.font = "500 30px 'Noto Sans TC', sans-serif";
       const lines = (ev.summary || "歡迎街坊及弟兄姊妹免費參加 · WhatsApp 5404 3245").match(/.{1,22}/g) || [];
-      lines.slice(0, 3).forEach((ln, i) => ctx.fillText(ln, w / 2, 268 + i * 42));
+      lines.slice(0, 3).forEach((ln, i) => ctx.fillText(ln, w / 2, 370 + i * 48));
     }
 
-    // Bottom status bar with slide indicator dots
-    ctx.fillStyle = "rgba(38, 58, 52, 0.9)";
-    ctx.fillRect(0, h - 56, w, 56);
-    ctx.fillStyle = "#FFFFFF";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.font = "700 24px 'Noto Sans TC', sans-serif";
-    ctx.fillText(`${ev.title}${ev.date ? "  ·  " + ev.date : ""}`, 24, h - 28, w - 160);
-
-    const total = this.centerEvents.length;
-    if (total > 1) {
-      for (let i = 0; i < total; i++) {
-        ctx.fillStyle = i === this.currentCenterIdx ? "#FFD166" : "rgba(255,255,255,0.4)";
-        ctx.beginPath();
-        ctx.arc(w - 28 - (total - 1 - i) * 20, h - 28, i === this.currentCenterIdx ? 6 : 4.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
     tex.needsUpdate = true;
   }
 
