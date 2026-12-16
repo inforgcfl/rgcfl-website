@@ -831,40 +831,41 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "giving", location: "奉獻方法" }
   });
 
-  // 3) Right: Refined Light-Oak Worship Reception Desk (Warm Oak T-Legs, Clipboards, Laptop & Wooden Chairs!)
+  // 3) Right: Refined Light-Oak Worship Reception Desk (Admin staff & laptop shifted to LEFT side so TV is 100% unobstructed!)
   const recDesk = addOakTTable(1.68, 0.78, 0.71, mats.lightOak, 2.08, -3.45, root);
-  const bulletinSheet1 = box(0.28, 0.018, 0.38, mats.whiteWall, 1.72, 0.74, -3.38, root);
-  const bulletinSheet2 = box(0.28, 0.018, 0.38, mats.sofaCream, 2.12, 0.74, -3.38, root);
-  // Small silver reception laptop on right corner of reception table
-  box(0.32, 0.016, 0.22, mats.metalSilver, 2.58, 0.74, -3.45, root);
-  const laptopLid = box(0.32, 0.21, 0.014, mats.metalSilver, 2.58, 0.84, -3.55, root);
+  // Small silver reception laptop on LEFT side of reception table in front of admin staff
+  box(0.32, 0.016, 0.22, mats.metalSilver, 1.56, 0.74, -3.45, root);
+  const laptopLid = box(0.32, 0.21, 0.014, mats.metalSilver, 1.56, 0.84, -3.55, root);
   laptopLid.rotation.x = -0.18;
-  // Neat light-oak wooden chairs + friendly STATIC church admin staff figurine seated at the computer!
-  addDetailedChair(1.78, -4.05, 0, mats.sofaCream, mats.lightOak, root);
-  addDetailedChair(2.42, -4.05, 0, mats.sofaCream, mats.lightOak, root);
-  const adminStaff = buildStaticStaffFigurine(2.46, -3.92, mats, root);
+  // Worship bulletins neatly on the right half of the reception table
+  const bulletinSheet1 = box(0.28, 0.018, 0.38, mats.whiteWall, 2.16, 0.74, -3.38, root);
+  const bulletinSheet2 = box(0.28, 0.018, 0.38, mats.sofaCream, 2.56, 0.74, -3.38, root);
+  // Neat light-oak wooden chairs + friendly STATIC church admin staff figurine seated at the LEFT computer!
+  addDetailedChair(1.60, -4.05, 0, mats.sofaCream, mats.lightOak, root);
+  addDetailedChair(2.40, -4.05, 0, mats.sofaCream, mats.lightOak, root);
+  const adminStaff = buildStaticStaffFigurine(1.60, -3.92, mats, root);
 
   registerHotspot({
     id: "reception-worship-desk",
     station: 1,
     title: "崇拜程序表",
     subtitle: "聚會時間 · 表格",
-    anchor: [2.08, 0.64, -3.02],
-    mobileAnchor: [1.55, 0.62, -3.55],
+    anchor: [2.32, 0.64, -3.02],
+    mobileAnchor: [1.72, 0.62, -3.55],
     camFocus: { pos: [0.7, 1.55, -1.85], look: [2.08, 0.8, -3.45] },
     meshes: [...recDesk.children, bulletinSheet1, bulletinSheet2],
     action: { type: "drawer", view: "bulletins", location: "崇拜程序表及聚會時間" }
   });
 
-  // Dedicated WhatsApp shortcut pin lowered cleanly beside admin staff torso so it NEVER covers the TV!
+  // Dedicated WhatsApp shortcut pin shifted LEFT alongside admin staff & laptop so TV is 100% clear!
   registerHotspot({
     id: "whatsapp-church-staff",
     station: 1,
     title: "教會幹事",
     subtitle: "",
     isWhatsApp: true,
-    anchor: [3.02, 1.06, -3.65],
-    mobileAnchor: [1.92, 1.22, -4.25],
+    anchor: [1.98, 1.05, -3.52],
+    mobileAnchor: [1.46, 1.18, -4.10],
     meshes: [...adminStaff.children],
     action: { type: "external-url", url: "https://wa.me/85296596227" }
   });
@@ -899,24 +900,25 @@ export function buildChurchWorld(scene, mats) {
   bannerArt.position.set(5.29, 1.76, -2.2);
   root.add(bannerArt);
 
-  // Larger Organic Cloud Plaque "街坊心晴閣" matching the 1.42m TV width + Unobstructed TV Screen
-  const cafeSignMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 0.64), mats.signCafe);
-  cafeSignMesh.position.set(3.85, 2.36, -5.48);
+  // Larger Organic Cloud Plaque "街坊心晴閣" neatly above the ENLARGED Unobstructed 16:9 Big TV!
+  const cafeSignMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.58, 0.58), mats.signCafe);
+  cafeSignMesh.position.set(4.06, 2.48, -5.48);
   root.add(cafeSignMesh);
 
-  const recTvFrame = box(1.42, 0.84, 0.07, mats.metalDark, 3.85, 1.56, -5.48, root);
-  const recTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.34, 0.76), mats.receptionTvScreen);
-  recTvScreen.position.set(3.85, 1.56, -5.44);
+  const recTvFrame = box(2.02, 1.18, 0.07, mats.metalDark, 4.06, 1.54, -5.48, root);
+  const recTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.08), mats.receptionTvScreen);
+  recTvScreen.position.set(4.06, 1.54, -5.44);
   root.add(recTvScreen);
 
-  // "最新消息" pin placed cleanly on upper-left wood wall beside TV (clear of both Offering Box & TV!)
+  // "最新消息" pin placed cleanly on upper-left wood wall beside the enlarged TV (zero overlap!)
   registerHotspot({
     id: "reception-news-tv",
     station: 1,
     title: "最新消息",
     subtitle: "活動報名",
-    anchor: [2.52, 1.92, -5.42],
-    camFocus: { pos: [2.15, 1.56, -2.75], look: [3.8, 1.56, -5.45] },
+    anchor: [2.36, 1.98, -5.42],
+    mobileAnchor: [2.62, 2.04, -5.42],
+    camFocus: { pos: [2.35, 1.56, -2.65], look: [4.06, 1.54, -5.45] },
     meshes: [recTvFrame, recTvScreen, cafeSignMesh],
     action: { type: "drawer", view: "news", location: "最新消息及活動報名" }
   });

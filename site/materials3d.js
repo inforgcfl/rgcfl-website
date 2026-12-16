@@ -645,10 +645,10 @@ export function createMaterials() {
   const centerBoardScreenTex = new THREE.CanvasTexture(centerBoardCanvas);
   centerBoardScreenTex.colorSpace = THREE.SRGBColorSpace;
 
-  // 16. Reception Right-Hand Big TV Dynamic Slideshow Canvas (16:9, Slide 0 ALWAYS 2027 Annual Theme!)
+  // 16. Reception Right-Hand Big TV Dynamic Slideshow Canvas (16:9 HD, Slide 0 ALWAYS 2027 Annual Theme!)
   const receptionTvCanvas = document.createElement("canvas");
-  receptionTvCanvas.width = 804;
-  receptionTvCanvas.height = 456;
+  receptionTvCanvas.width = 960;
+  receptionTvCanvas.height = 540;
   const receptionTvCtx = receptionTvCanvas.getContext("2d");
   const receptionTvTex = new THREE.CanvasTexture(receptionTvCanvas);
   receptionTvTex.colorSpace = THREE.SRGBColorSpace;
