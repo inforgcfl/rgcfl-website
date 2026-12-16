@@ -453,38 +453,38 @@ function buildDetailedDigitalPiano(x, z, rotY, mats, parent) {
     addBox(0.026, 0.022, 0.08, mats.goldFoil, px, 0.07, -0.01);
   }
 
-  // Main upper console body + sleek low-profile cheek blocks so black/white keys are unmistakably visible!
-  addBox(1.38, 0.07, 0.44, mats.pianoWhiteGloss, 0, 0.74, 0.0); // Keybed base
-  addBox(1.38, 0.10, 0.19, mats.pianoWhiteGloss, 0, 0.82, -0.125); // Sleek rear control deck
-  addBox(0.055, 0.055, 0.23, mats.pianoWhiteGloss, -0.662, 0.79, 0.105); // Slim left cheek block
-  addBox(0.055, 0.055, 0.23, mats.pianoWhiteGloss, 0.662, 0.79, 0.105); // Slim right cheek block
+  // Main upper console body — ultra-sleek modern slim top deck (flush with keybed) so black & white keys peek clearly over the back even when parallel to the right wall!
+  addBox(1.38, 0.06, 0.44, mats.pianoWhiteGloss, 0, 0.75, 0.0); // Keybed base
+  addBox(1.38, 0.048, 0.16, mats.pianoWhiteGloss, 0, 0.794, -0.14); // Sleek low rear deck (y_top = 0.818)
+  addBox(0.05, 0.048, 0.25, mats.pianoWhiteGloss, -0.665, 0.794, 0.095); // Slim left cheek
+  addBox(0.05, 0.048, 0.25, mats.pianoWhiteGloss, 0.665, 0.794, 0.095); // Slim right cheek
   // Subtle red felt strip behind keys
-  addBox(1.24, 0.014, 0.016, mats.poinsettiaRed, 0, 0.80, -0.004);
+  addBox(1.26, 0.012, 0.014, mats.poinsettiaRed, 0, 0.812, -0.048);
 
-  // Textured white keybed base + genuine 3D raised black sharp/flat keys in authentic 2+3 octave pattern!
-  const keybedTop = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.032, 0.21), mats.pianoKeysTop);
-  keybedTop.position.set(0, 0.794, 0.105);
+  // Bright white keybed + crisp 3D raised black keys peeking cleanly above the slim rear deck!
+  const keybedTop = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.032, 0.24), mats.pianoKeysTop);
+  keybedTop.position.set(0, 0.796, 0.09);
   keybedTop.castShadow = true;
   g.add(keybedTop);
   meshes.push(keybedTop);
 
-  // Individual 3D black keys (2+3 pattern across 5 octaves = 25 crisp raised black keys!)
+  // Individual 3D black keys (2+3 pattern across 5 octaves = 25 raised black keys!)
   const whiteCount = 36;
-  const kw = 1.24 / whiteCount;
+  const kw = 1.26 / whiteCount;
   const sharpOffsets = [0, 1, 3, 4, 5];
   for (let i = 0; i < whiteCount - 1; i++) {
     if (sharpOffsets.includes(i % 7)) {
-      const kx = -0.62 + (i + 1) * kw;
-      addBox(kw * 0.66, 0.030, 0.132, mats.metalDark, kx, 0.820, 0.064);
+      const kx = -0.63 + (i + 1) * kw;
+      addBox(kw * 0.68, 0.032, 0.138, mats.metalDark, kx, 0.826, 0.042);
     }
   }
 
-  // Angled white music rest + open sheet music hymnal
-  const musicRest = addBox(0.54, 0.24, 0.018, mats.pianoWhiteGloss, 0, 1.01, -0.14);
-  musicRest.rotation.x = -0.24;
-  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.24), mats.sheetMusic);
-  sheet.position.set(0, 1.02, -0.125);
-  sheet.rotation.x = -0.24;
+  // Neat compact white music rest + open sheet music hymnal (centered so keys on both left & right stay visible!)
+  const musicRest = addBox(0.42, 0.20, 0.016, mats.pianoWhiteGloss, 0, 0.94, -0.15);
+  musicRest.rotation.x = -0.22;
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.20), mats.sheetMusic);
+  sheet.position.set(0, 0.95, -0.136);
+  sheet.rotation.x = -0.22;
   g.add(sheet);
   meshes.push(sheet);
 
@@ -1094,40 +1094,39 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "theme-live", location: "年度主題與主日午堂直播" }
   });
 
-  // Detailed Corner White Yamaha Digital Piano — bench close to right wall (-Z), angled cleanly into 3/4 view so black & white keys are clearly recognizable while pianist faces toward the pulpit!
-  const pianoMeshes = buildDetailedDigitalPiano(-1.35, -13.08, Math.PI - 0.88, mats, root);
+  // Detailed Corner White Yamaha Digital Piano — PARALLEL to right wall (-Z) with sleek low top so black & white keys peek out naturally!
+  const pianoMeshes = buildDetailedDigitalPiano(-1.42, -13.06, Math.PI, mats, root);
 
   registerHotspot({
     id: "sanctuary-white-piano",
     station: 2,
     title: "原創詩歌",
     subtitle: "試聽 · 歌詞 · 琴譜",
-    anchor: [-1.45, 1.42, -13.15],
-    mobileAnchor: [-1.45, 1.02, -12.95],
-    camFocus: { pos: [0.55, 1.48, -11.55], look: [-1.45, 0.85, -13.15] },
+    anchor: [-1.42, 1.42, -13.08],
+    mobileAnchor: [-1.42, 1.02, -12.95],
+    camFocus: { pos: [0.55, 1.52, -11.55], look: [-1.42, 0.84, -13.06] },
     meshes: [...pianoMeshes, ...drumMeshes],
     action: { type: "drawer", view: "hymns", location: "粉嶺堂原創詩歌" }
   });
 
-  // Two neat front rows of light grey-white sanctuary chairs directly below the stage (3-4 per side across center aisle!)
+  // Compact, unobtrusive light grey-white sanctuary chairs set further back so the sanctuary feels airy & open!
   const addSanctuaryChair = (cx, cz) => {
     const cg = new THREE.Group();
     cg.position.set(cx, 0, cz);
-    // Four slender metal legs + light grey-white padded seat & backrest facing stage (-X)
-    for (const lx of [-0.19, 0.19]) {
-      for (const lz of [-0.19, 0.19]) {
-        box(0.026, 0.43, 0.026, mats.metalSilver, lx, 0.215, lz, cg);
+    for (const lx of [-0.155, 0.155]) {
+      for (const lz of [-0.155, 0.155]) {
+        box(0.022, 0.36, 0.022, mats.metalSilver, lx, 0.18, lz, cg);
       }
     }
-    box(0.44, 0.065, 0.44, mats.chairSage, 0, 0.44, 0, cg);
-    box(0.055, 0.42, 0.43, mats.chairSage, 0.19, 0.66, 0, cg);
+    box(0.36, 0.052, 0.36, mats.chairSage, 0, 0.37, 0, cg);
+    box(0.045, 0.32, 0.35, mats.chairSage, 0.155, 0.55, 0, cg);
     root.add(cg);
   };
 
-  // Front 2 visible rows right below the stage (x = -0.35 and x = +0.62), left side (3-4) & right side (3-4)
+  // Two neat rows set further back (x = +0.28 and x = +1.05), subtle lower-edge framing with wide center aisle!
   for (const [rx, leftZs, rightZs] of [
-    [-0.35, [-9.05, -9.56, -10.07], [-12.08, -12.59, -13.10]],
-    [0.62, [-8.92, -9.43, -9.94, -10.45], [-11.82, -12.33, -12.84, -13.35]]
+    [0.28, [-9.02, -9.48, -9.94], [-12.26, -12.72, -13.18]],
+    [1.05, [-8.92, -9.38, -9.84, -10.30], [-11.90, -12.36, -12.82, -13.28]]
   ]) {
     for (const cz of leftZs) addSanctuaryChair(rx, cz);
     for (const cz of rightZs) addSanctuaryChair(rx, cz);
