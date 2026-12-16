@@ -905,7 +905,7 @@ export function buildChurchWorld(scene, mats) {
   root.add(cafeSignMesh);
 
   const recTvFrame = box(1.42, 0.84, 0.07, mats.metalDark, 3.85, 1.56, -5.48, root);
-  const recTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.34, 0.76), mats.tvScreen2027);
+  const recTvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.34, 0.76), mats.receptionTvScreen);
   recTvScreen.position.set(3.85, 1.56, -5.44);
   root.add(recTvScreen);
 
@@ -1350,6 +1350,11 @@ export function buildChurchWorld(scene, mats) {
       canvas: mats.centerBoardCanvas,
       ctx: mats.centerBoardCtx,
       tex: mats.centerBoardScreenTex
+    },
+    receptionTv: {
+      canvas: mats.receptionTvCanvas,
+      ctx: mats.receptionTvCtx,
+      tex: mats.receptionTvTex
     },
     wavingArmPivot: socialWorker.wavingArmPivot,
     clickableMeshes,

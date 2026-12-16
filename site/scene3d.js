@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261216r20";
-import { buildChurchWorld } from "./rooms3d.js?v=20261216r20";
+import { createMaterials } from "./materials3d.js?v=20261216r21";
+import { buildChurchWorld } from "./rooms3d.js?v=20261216r21";
 
 function isPortraitView() {
   return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
@@ -212,6 +212,11 @@ export class ChurchScene3D {
     this.centerEventImages = new Map();
     this.currentCenterIdx = 0;
     this.lastCenterSlideAt = 0;
+    this.receptionTv = built.receptionTv;
+    this.newsTvSlides = [];
+    this.newsTvImages = new Map();
+    this.currentNewsTvIdx = 0;
+    this.lastNewsTvSlideAt = 0;
     this.fridgeOpen = false;
     this.confettiParticles = [];
     this.wavingArmPivot = built.wavingArmPivot;
@@ -283,6 +288,54 @@ export class ChurchScene3D {
       }
     });
     this._renderCenterBoardSlide();
+  }
+
+  setNewsTvSlides(newsItems) {
+    // Slide 0 is ALWAYS the 2027 Annual Theme artwork, followed by church news posters
+    const slides = [{ id: "__theme_2027__", title: "2027 年度主題", cover: "./assets/theme-2027.jpg", isTheme: true }];
+    const seen = new Set(["./assets/theme-2027.jpg"]);
+    (Array.isArray(newsItems) ? newsItems : []).forEach((item) => {
+      if (item && item.cover && !seen.has(item.cover) && slides.length < 9) {
+        seen.add(item.cover);
+        slides.push({ id: item.id, title: item.title || "", cover: item.cover, isTheme: false });
+      }
+    });
+    this.newsTvSlides = slides;
+    this.currentNewsTvIdx = 0;
+    this.lastNewsTvSlideAt = performance.now();
+    this.newsTvSlides.forEach((sl) => {
+      if (sl.cover && !this.newsTvImages.has(sl.cover)) {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          this.newsTvImages.set(sl.cover, img);
+          this._renderNewsTvSlide();
+        };
+        img.src = sl.cover;
+      }
+    });
+    this._renderNewsTvSlide();
+  }
+
+  _renderNewsTvSlide() {
+    if (!this.receptionTv) return;
+    const { canvas, ctx, tex } = this.receptionTv;
+    const w = canvas.width;
+    const h = canvas.height;
+    const sl = this.newsTvSlides[this.currentNewsTvIdx] || this.newsTvSlides[0];
+    const loadedImg = sl && sl.cover ? this.newsTvImages.get(sl.cover) : null;
+
+    // Seamless paper-white mat for 4:3 Annual Theme artwork; sleek dark TV mat for news posters
+    ctx.fillStyle = sl && sl.isTheme ? "#FAF8F4" : "#161A1F";
+    ctx.fillRect(0, 0, w, h);
+
+    if (loadedImg && loadedImg.naturalWidth > 0) {
+      const scale = Math.min(w / loadedImg.naturalWidth, h / loadedImg.naturalHeight);
+      const dw = loadedImg.naturalWidth * scale;
+      const dh = loadedImg.naturalHeight * scale;
+      ctx.drawImage(loadedImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+    tex.needsUpdate = true;
   }
 
   _renderCenterBoardSlide() {
@@ -450,6 +503,13 @@ export class ChurchScene3D {
     this.doorState.entrance = clamped >= 1 || fromIdx >= 1 ? 1 : 0;
     this.doorState.frosted = clamped >= 2 || fromIdx >= 2 ? 1 : 0;
     this.doorState.partition = clamped >= 3 || fromIdx >= 3 ? 1 : 0;
+
+    // Entering Reception always starts the right-hand TV on Slide 0 (2027 Annual Theme) first
+    if (clamped === 1 && this.newsTvSlides.length > 0) {
+      this.currentNewsTvIdx = 0;
+      this.lastNewsTvSlideAt = performance.now();
+      this._renderNewsTvSlide();
+    }
 
     if (this.onStationChange) {
       this.onStationChange(STATIONS[clamped]);
@@ -705,6 +765,12 @@ export class ChurchScene3D {
       this.lastCenterSlideAt = now;
       this.currentCenterIdx = (this.currentCenterIdx + 1) % this.centerEvents.length;
       this._renderCenterBoardSlide();
+    }
+    const newsTvDelay = this.currentNewsTvIdx === 0 ? 5000 : 4200;
+    if (this.newsTvSlides.length > 1 && now - this.lastNewsTvSlideAt > newsTvDelay) {
+      this.lastNewsTvSlideAt = now;
+      this.currentNewsTvIdx = (this.currentNewsTvIdx + 1) % this.newsTvSlides.length;
+      this._renderNewsTvSlide();
     }
     if (this.wavingArmPivot) {
       this.wavingArmPivot.rotation.z = Math.sin(now * 0.0042) * 0.28 + 0.12;

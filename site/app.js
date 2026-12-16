@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r20";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r21";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1176,6 +1176,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   state.scene3d.setCenterEvents(state.centerEvents);
+  state.scene3d.setNewsTvSlides(state.core.news);
   state.scene3d.onFrameTick = () => positionFridgeBubble();
 
   setTimeout(() => {

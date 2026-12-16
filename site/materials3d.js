@@ -645,6 +645,14 @@ export function createMaterials() {
   const centerBoardScreenTex = new THREE.CanvasTexture(centerBoardCanvas);
   centerBoardScreenTex.colorSpace = THREE.SRGBColorSpace;
 
+  // 16. Reception Right-Hand Big TV Dynamic Slideshow Canvas (16:9, Slide 0 ALWAYS 2027 Annual Theme!)
+  const receptionTvCanvas = document.createElement("canvas");
+  receptionTvCanvas.width = 804;
+  receptionTvCanvas.height = 456;
+  const receptionTvCtx = receptionTvCanvas.getContext("2d");
+  const receptionTvTex = new THREE.CanvasTexture(receptionTvCanvas);
+  receptionTvTex.colorSpace = THREE.SRGBColorSpace;
+
   const proj2027Tex = loadImg("./assets/theme-2027.jpg");
   const scrollMingEnTex = loadImg("./assets/textures/scroll-mingen.jpg");
   const scrollJingXieTex = loadImg("./assets/textures/scroll-jingxie.jpg");
@@ -744,6 +752,16 @@ export function createMaterials() {
     centerBoardCanvas,
     centerBoardCtx,
     centerBoardScreenTex,
+    receptionTvScreen: new THREE.MeshStandardMaterial({
+      map: receptionTvTex,
+      emissive: 0xFFFFFF,
+      emissiveMap: receptionTvTex,
+      emissiveIntensity: 0.28,
+      roughness: 0.25
+    }),
+    receptionTvCanvas,
+    receptionTvCtx,
+    receptionTvTex,
     signJufang: new THREE.MeshStandardMaterial({ map: signJufangDigitalTex, roughness: 0.55 }),
     signCafe: new THREE.MeshStandardMaterial({
       map: signCafeDigitalTex,
