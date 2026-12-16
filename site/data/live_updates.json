@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-16T13:48:31+00:00",
+  "lastSyncedAt": "2026-12-16T13:51:04+00:00",
   "urgentNotice": {
     "enabled": false,
     "badge": "特別通告",
@@ -17,7 +17,35 @@
       "formUrl": ""
     }
   ],
-  "extraCenterEvents": [],
+  "extraCenterEvents": [
+    {
+      "id": "gs-ce-1",
+      "title": "社區週六茶室",
+      "date": "2026-11-10",
+      "cover": "./uploads/google-sync/1AYTlkGo8WsODFZ3bw-oJbN6O4XU4hIYy.jpg",
+      "summary": "社區週六茶室",
+      "html": "<p><img src=\"./uploads/google-sync/1AYTlkGo8WsODFZ3bw-oJbN6O4XU4hIYy.jpg\" alt=\"社區週六茶室\" /></p><p>社區週六茶室</p>",
+      "formUrl": ""
+    },
+    {
+      "id": "gs-ce-2",
+      "title": "成人毛筆班",
+      "date": "2026-11-10",
+      "cover": "./uploads/google-sync/1AvR6oK6TIMCKUN2Oock9OEu1_F0865fo.jpg",
+      "summary": "成人毛筆班",
+      "html": "<p><img src=\"./uploads/google-sync/1AvR6oK6TIMCKUN2Oock9OEu1_F0865fo.jpg\" alt=\"成人毛筆班\" /></p><p>成人毛筆班</p>",
+      "formUrl": ""
+    },
+    {
+      "id": "gs-ce-3",
+      "title": "照顧者咖啡室",
+      "date": "2026-11-10",
+      "cover": "./uploads/google-sync/1kRTtDM8IjyHHy6nDYH6ewHwBzifP9RXZ.jpg",
+      "summary": "照顧者咖啡室",
+      "html": "<p><img src=\"./uploads/google-sync/1kRTtDM8IjyHHy6nDYH6ewHwBzifP9RXZ.jpg\" alt=\"照顧者咖啡室\" /></p><p>照顧者咖啡室</p>",
+      "formUrl": ""
+    }
+  ],
   "extraSermons": [],
   "extraDevotionals": []
 }
