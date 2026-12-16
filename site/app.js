@@ -463,8 +463,12 @@ async function renderDrawerContent() {
           <span>最新崇拜講題預告</span><span class="tabular">${esc(latestDate)}</span>
         </div>
         ${upcoming.map((s) => `<p style="margin-bottom:0.45rem;"><strong>【${esc(s.service)}】〈${esc(s.title)}〉</strong> — ${esc(s.speaker)}（${esc(s.scripture)}）</p>`).join("")}
+        <div style="background:var(--bg-linen);border-radius:10px;padding:0.85rem 1rem;margin-top:0.85rem;font-size:0.9rem;line-height:1.7;color:var(--ink-primary);">
+          <strong style="color:var(--brand-navy);">📺 主日午堂實時直播溫馨提示：</strong><br />
+          本堂僅於<strong>主日午堂（上午 10:30 – 11:45）</strong>提供實時網上直播，<strong>直播完結後影片將會收起，不設公開重播崇拜講道</strong>。如欲收看實時直播，歡迎先進入本堂 YouTube 頻道按<strong>「訂閱」</strong>並開啟通知！
+        </div>
         <div class="btn-row" style="margin-top:1rem;">
-          <a href="${esc(c.church.youtubeChannelUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">進入粉嶺堂 YouTube 主日午堂直播</a>
+          <a href="${esc(c.church.youtubeChannelUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">進入粉嶺堂 YouTube 頻道（訂閱收看直播）</a>
           <button type="button" class="btn btn--oak" data-open-view="bulletins" data-open-loc="崇拜接待桌">打開本週程序表 PDF</button>
         </div>
       </div>`;
