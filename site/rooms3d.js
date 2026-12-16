@@ -453,29 +453,29 @@ function buildDetailedDigitalPiano(x, z, rotY, mats, parent) {
     addBox(0.026, 0.022, 0.08, mats.goldFoil, px, 0.07, -0.01);
   }
 
-  // Main upper console body + raised cheek blocks + control strip
+  // Main upper console body + sleek low-profile cheek blocks so black/white keys are unmistakably visible!
   addBox(1.38, 0.07, 0.44, mats.pianoWhiteGloss, 0, 0.74, 0.0); // Keybed base
-  addBox(1.38, 0.14, 0.21, mats.pianoWhiteGloss, 0, 0.84, -0.115); // Rear control deck
-  addBox(0.06, 0.11, 0.23, mats.pianoWhiteGloss, -0.66, 0.82, 0.105); // Left cheek block
-  addBox(0.06, 0.11, 0.23, mats.pianoWhiteGloss, 0.66, 0.82, 0.105); // Right cheek block
+  addBox(1.38, 0.10, 0.19, mats.pianoWhiteGloss, 0, 0.82, -0.125); // Sleek rear control deck
+  addBox(0.055, 0.055, 0.23, mats.pianoWhiteGloss, -0.662, 0.79, 0.105); // Slim left cheek block
+  addBox(0.055, 0.055, 0.23, mats.pianoWhiteGloss, 0.662, 0.79, 0.105); // Slim right cheek block
   // Subtle red felt strip behind keys
-  addBox(1.24, 0.014, 0.016, mats.poinsettiaRed, 0, 0.79, 0.002);
+  addBox(1.24, 0.014, 0.016, mats.poinsettiaRed, 0, 0.80, -0.004);
 
   // Textured white keybed base + genuine 3D raised black sharp/flat keys in authentic 2+3 octave pattern!
-  const keybedTop = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.028, 0.20), mats.pianoKeysTop);
-  keybedTop.position.set(0, 0.785, 0.105);
+  const keybedTop = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.032, 0.21), mats.pianoKeysTop);
+  keybedTop.position.set(0, 0.794, 0.105);
   keybedTop.castShadow = true;
   g.add(keybedTop);
   meshes.push(keybedTop);
 
-  // Individual 3D black keys (2+3 pattern across 5 octaves = 25 raised black keys!)
+  // Individual 3D black keys (2+3 pattern across 5 octaves = 25 crisp raised black keys!)
   const whiteCount = 36;
   const kw = 1.24 / whiteCount;
   const sharpOffsets = [0, 1, 3, 4, 5];
   for (let i = 0; i < whiteCount - 1; i++) {
     if (sharpOffsets.includes(i % 7)) {
       const kx = -0.62 + (i + 1) * kw;
-      addBox(kw * 0.62, 0.024, 0.125, mats.metalDark, kx, 0.808, 0.068);
+      addBox(kw * 0.66, 0.030, 0.132, mats.metalDark, kx, 0.820, 0.064);
     }
   }
 
@@ -1094,8 +1094,8 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "theme-live", location: "年度主題與主日午堂直播" }
   });
 
-  // Detailed Corner White Yamaha Digital Piano — FLIPPED so bench sits close to the right wall (-Z) and pianist looks right-angle straight across to the centered pulpit!
-  const pianoMeshes = buildDetailedDigitalPiano(-1.45, -13.12, Math.PI - 0.14, mats, root);
+  // Detailed Corner White Yamaha Digital Piano — bench close to right wall (-Z), angled cleanly into 3/4 view so black & white keys are clearly recognizable while pianist faces toward the pulpit!
+  const pianoMeshes = buildDetailedDigitalPiano(-1.35, -13.08, Math.PI - 0.88, mats, root);
 
   registerHotspot({
     id: "sanctuary-white-piano",
