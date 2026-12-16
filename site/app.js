@@ -1,4 +1,37 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r17";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r19";
+
+const DEFAULT_CENTER_EVENTS = [
+  {
+    id: "ce-default-tea",
+    title: "週六社區茶室",
+    date: "逢每月第 4 個星期六 · 下午 2:00 – 3:30",
+    cover: "",
+    accentBg: "#F4EFE2",
+    summary: "由國家職業技能中級茶藝師即場沖泡與茶藝演示，認識傳統茶文化、「一字觀心」書寫察看當下自己。地點：粉嶺祥華商場三樓 L304 室（免費參加）。",
+    html: "<p><strong>週六社區茶室</strong></p><p>活動由國家職業技能中級茶藝師即場沖泡、茶藝演示，認識傳統茶文化，並透過「一字觀心」書寫察看當下自己。</p><p><strong>時間：</strong>逢每月第 4 個星期六 下午 2:00 – 3:30<br /><strong>地點：</strong>粉嶺祥華商場三樓 L304 室<br /><strong>費用：</strong>免費參加（歡迎經下方按鈕 WhatsApp 社工余 Sir 報名）</p>",
+    formUrl: "https://wa.me/85254043245"
+  },
+  {
+    id: "ce-default-cafe",
+    title: "照顧者咖啡室（祥華邨店）",
+    date: "逢每月第 2 個星期四 · 上午 10:00 – 11:30",
+    cover: "",
+    accentBg: "#F3EAE0",
+    summary: "嘆吓咖啡及花茶，與同路人輕鬆交流、分享照顧者規劃與互相打氣。名額 12 人，免費參加。",
+    html: "<p><strong>照顧者咖啡室（祥華邨店）</strong></p><p>誠邀社區照顧者一起嘆吓咖啡及花茶，輕鬆傾偈、分享照顧者規劃及彼此支持！</p><p><strong>時間：</strong>逢每月第 2 個星期四 上午 10:00 – 11:30<br /><strong>地點：</strong>銘恩園服務中心（祥華商場 L304 室）<br /><strong>名額：</strong>12 人（免費參加）</p>",
+    formUrl: "https://wa.me/85254043245"
+  },
+  {
+    id: "ce-default-reading",
+    title: "《樂開心間》讀書會",
+    date: "雙月週六 · 下午 2:00 – 3:30",
+    cover: "",
+    accentBg: "#EBF2EC",
+    summary: "忙碌裡休閒，帶備一本最喜愛的圖書到現場互相交流分享，結識社區同好，免費參加。",
+    html: "<p><strong>《樂開心間》讀書會 — 忙碌裡休閒</strong></p><p>帶備一本最喜愛的圖書到現場互相交流分享，在忙碌生活中享受一段寧靜閱讀與分享時光。</p><p><strong>對象：</strong>社區人士（免費參加）<br /><strong>地點：</strong>粉嶺祥華商場三樓 L304 室</p>",
+    formUrl: "https://wa.me/85254043245"
+  }
+];
 
 const state = {
   core: null,
@@ -13,6 +46,8 @@ const state = {
   selectedBulletinYear: "all",
   selectedBulletinId: null,
   selectedNewsId: null,
+  selectedCenterEventId: null,
+  centerEvents: [],
   pastoralSubtab: "sermons", // sermons | devotionals | article
   selectedArticleId: null,
   devotionalQuery: "",
@@ -29,6 +64,7 @@ const state = {
 };
 
 const WA_ICON_SVG = `<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 13.99c-.25.7-1.44 1.34-1.99 1.42-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/></svg>`;
+const FB_ICON_SVG = `<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>`;
 
 function enhanceWhatsAppLinks(container) {
   if (!container) return;
@@ -208,6 +244,11 @@ async function loadData() {
     if (Array.isArray(live.extraNews) && live.extraNews.length) {
       state.core.news = live.extraNews.concat(state.core.news);
     }
+    if (Array.isArray(live.extraCenterEvents) && live.extraCenterEvents.length) {
+      state.centerEvents = live.extraCenterEvents;
+    } else {
+      state.centerEvents = DEFAULT_CENTER_EVENTS;
+    }
     if (Array.isArray(live.extraSermons) && live.extraSermons.length) {
       state.core.sermons = live.extraSermons.concat(state.core.sermons).sort((a, b) => b.date.localeCompare(a.date));
     }
@@ -219,6 +260,7 @@ async function loadData() {
       }
     }
   }
+  if (!state.centerEvents.length) state.centerEvents = DEFAULT_CENTER_EVENTS;
   if (state.bulletins.length > 0) state.selectedBulletinId = state.bulletins[0].id;
 }
 
@@ -281,16 +323,58 @@ async function renderDrawerContent() {
     body.innerHTML = `
       <h2 id="drawer-title">銘恩園服務中心 · 社區資源網絡</h2>
       <p style="color:var(--ink-secondary);">基督教銘恩堂粉嶺堂於祥華商場 L304 室開辦之社區服務中心，透過多元社區活動、長者及照顧者支援、興趣班及鄰舍關懷，服侍粉嶺區街坊。</p>
-      <img src="./assets/spaces/space-entrance.jpg" alt="銘恩園服務中心門面及接待處" style="width:100%;border-radius:12px;border:1px solid var(--border-subtle);margin:0.8rem 0 1.25rem;" />
+      <img src="./assets/spaces/space-entrance.jpg?v=20261216r19" alt="銘恩園服務中心門面及接待處" style="width:100%;border-radius:12px;border:1px solid var(--border-subtle);margin:0.8rem 0 1.25rem;" />
       <div class="giving-card" style="margin-bottom:1.2rem;">
         <h3 style="margin-bottom:0.45rem;">中心服務及聯絡資料</h3>
-        <p style="margin-bottom:0.4rem;"><strong>地址：</strong>${esc(c.church.address)}（推開正門左邊即為中心社工接待櫃位）</p>
+        <p style="margin-bottom:0.4rem;"><strong>地址：</strong>${esc(c.church.address)}</p>
         <p class="tabular" style="margin-bottom:1rem;"><strong>中心社工 WhatsApp：</strong><a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer">5404 3245</a>（教會查詢：<a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.church.phone)}</a>）</p>
         <div class="btn-row">
-          <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">前往「銘恩園服務中心」Facebook 專頁</a>
+          <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}前往「銘恩園服務中心」Facebook 專頁</a>
           <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 中心社工（5404 3245）</a>
-          <button type="button" class="btn btn--oak" data-open-view="news" data-open-loc="最新消息及活動報名">查看近期教會及中心活動</button>
+          <button type="button" class="btn btn--oak" data-open-view="center-events" data-open-loc="銘恩園服務中心 · 中心活動">查看「銘恩園服務中心」活動海報</button>
         </div>
+      </div>`;
+    return;
+  }
+
+  if (v === "center-events") {
+    const events = state.centerEvents;
+    if (state.selectedCenterEventId) {
+      const item = events.find((n) => String(n.id) === String(state.selectedCenterEventId));
+      if (item) {
+        const signupHref = item.formUrl || "https://wa.me/85254043245";
+        const isWa = /wa\.me|whatsapp\.com/i.test(signupHref);
+        body.innerHTML = `
+          <div style="margin-bottom:1rem;"><button type="button" class="btn btn--subtle" data-clear-ce="1">← 返回中心活動海報列表</button></div>
+          ${item.date ? `<div class="card__date tabular">${esc(item.date)}</div>` : ""}
+          <h2 id="drawer-title" style="margin-top:0.2rem;">${esc(item.title)}</h2>
+          <div class="btn-row" style="margin-bottom:1rem;">
+            <a href="${esc(signupHref)}" target="_blank" rel="noopener noreferrer" class="btn ${isWa ? "btn--whatsapp" : "btn--primary"}">${isWa ? WA_ICON_SVG + "WhatsApp 中心社工報名（5404 3245）" : "填寫中心活動網上報名表格"}</a>
+            <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}中心 Facebook 專頁</a>
+          </div>
+          <div class="giving-card reader-content">${item.html}</div>`;
+        enhanceWhatsAppLinks(body);
+        return;
+      }
+    }
+    body.innerHTML = `
+      <h2 id="drawer-title">銘恩園服務中心 · 中心活動</h2>
+      <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">點擊下方中心活動海報可放大查閱完整內容及報名詳情（此頁海報與接待處左牆 3D 報告板同步輪播）：</p>
+      <div class="cards-grid" style="margin-bottom:1.25rem;">
+        ${events.map((n) => `
+          <article class="card">
+            ${n.cover ? `<div class="card__media" style="cursor:pointer;" data-ceid="${esc(n.id)}"><img src="${esc(n.cover)}" alt="${esc(n.title)}" loading="lazy" /></div>` : ""}
+            <div class="card__body">
+              ${n.date ? `<div class="card__date tabular">${esc(n.date)}</div>` : ""}
+              <h3 style="font-size:1.12rem;margin:0;">${esc(n.title)}</h3>
+              <p style="font-size:0.9rem;color:var(--ink-secondary);flex:1;">${esc(n.summary || "")}</p>
+              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.35rem 0.85rem;font-size:0.88rem;" data-ceid="${esc(n.id)}">查看海報及報名詳情</button>
+            </div>
+          </article>`).join("")}
+      </div>
+      <div class="btn-row">
+        <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}前往「銘恩園服務中心」Facebook 專頁</a>
+        <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 社工余 Sir（5404 3245）</a>
       </div>`;
     return;
   }
@@ -936,6 +1020,9 @@ function bindUiEvents() {
     const nid = e.target.closest("[data-nid]");
     if (nid) { state.selectedNewsId = nid.dataset.nid; renderDrawerContent(); return; }
     if (e.target.closest("[data-clear-news]")) { state.selectedNewsId = null; renderDrawerContent(); return; }
+    const ceid = e.target.closest("[data-ceid]");
+    if (ceid) { state.selectedCenterEventId = ceid.dataset.ceid; renderDrawerContent(); body.scrollTop = 0; return; }
+    if (e.target.closest("[data-clear-ce]")) { state.selectedCenterEventId = null; renderDrawerContent(); return; }
     const ptab = e.target.closest("[data-ptab]");
     if (ptab) { state.pastoralSubtab = ptab.dataset.ptab; renderDrawerContent(); return; }
     const aid = e.target.closest("[data-aid]");
@@ -1071,6 +1158,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
       } else if (hs.action.type === "drawer") {
         state.selectedNewsId = null;
+        state.selectedCenterEventId = null;
+        if (hs.action.view === "center-events" && state.centerEvents.length > 0 && hs.id === "reception-center-events-board") {
+          const curEv = state.centerEvents[state.scene3d.currentCenterIdx];
+          if (curEv) state.selectedCenterEventId = curEv.id;
+        }
         if (hs.action.view === "pastoral") {
           state.pastoralSubtab = "sermons";
           state.devotionalSeries = "all";
@@ -1083,6 +1175,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
+  state.scene3d.setCenterEvents(state.centerEvents);
   state.scene3d.onFrameTick = () => positionFridgeBubble();
 
   setTimeout(() => {

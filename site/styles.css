@@ -838,6 +838,19 @@ p {
   color: #FFFFFF !important;
 }
 
+.btn--facebook {
+  background: #1877F2;
+  border-color: #1877F2;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.24);
+}
+
+.btn--facebook:hover {
+  background: #1261C9;
+  border-color: #1261C9;
+  color: #FFFFFF !important;
+}
+
 .wa-icon {
   width: 1.15em;
   height: 1.15em;

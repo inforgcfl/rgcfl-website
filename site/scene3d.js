@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261216r17";
-import { buildChurchWorld } from "./rooms3d.js?v=20261216r17";
+import { createMaterials } from "./materials3d.js?v=20261216r19";
+import { buildChurchWorld } from "./rooms3d.js?v=20261216r19";
 
 function isPortraitView() {
   return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
@@ -19,11 +19,11 @@ export const STATIONS = [
   {
     index: 1,
     name: "接待處 · 銘恩園服務中心",
-    hint: "左右輕移視角，點擊揮手社工、程序表、奉獻箱、最新消息或「進入禮堂」",
+    hint: "左右輕移視角，點擊中心活動報告板、社工、程序表、奉獻箱、最新消息或「進入禮堂」",
     pos: new THREE.Vector3(0.08, 1.62, -0.14),
-    look: new THREE.Vector3(1.18, 1.48, -5.2),
+    look: new THREE.Vector3(0.95, 1.48, -5.2),
     mobilePos: new THREE.Vector3(0.38, 1.64, -0.22),
-    mobileLook: new THREE.Vector3(0.45, 1.46, -5.2)
+    mobileLook: new THREE.Vector3(0.35, 1.46, -5.2)
   },
   {
     index: 2,
@@ -207,6 +207,11 @@ export class ChurchScene3D {
     const built = buildChurchWorld(this.scene, this.mats);
     this.doors = built.doors;
     this.fridge = built.fridge;
+    this.centerBoard = built.centerBoard;
+    this.centerEvents = [];
+    this.centerEventImages = new Map();
+    this.currentCenterIdx = 0;
+    this.lastCenterSlideAt = 0;
     this.fridgeOpen = false;
     this.confettiParticles = [];
     this.wavingArmPivot = built.wavingArmPivot;
@@ -260,6 +265,106 @@ export class ChurchScene3D {
       this._spawnFridgeConfetti();
     }
     return this.fridgeOpen;
+  }
+
+  setCenterEvents(events) {
+    this.centerEvents = Array.isArray(events) ? events : [];
+    this.currentCenterIdx = 0;
+    this.lastCenterSlideAt = performance.now();
+    this.centerEvents.forEach((ev) => {
+      if (ev.cover && !this.centerEventImages.has(ev.cover)) {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          this.centerEventImages.set(ev.cover, img);
+          this._renderCenterBoardSlide();
+        };
+        img.src = ev.cover;
+      }
+    });
+    this._renderCenterBoardSlide();
+  }
+
+  _renderCenterBoardSlide() {
+    if (!this.centerBoard) return;
+    const { canvas, ctx, tex } = this.centerBoard;
+    const w = canvas.width;
+    const h = canvas.height;
+    const ev = this.centerEvents[this.currentCenterIdx];
+
+    // Warm cork/linen poster mat background
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#FBF7EE");
+    bg.addColorStop(1, "#EFE5D1");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    if (!ev) {
+      ctx.fillStyle = "#3E5B53";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "700 42px 'Noto Sans TC', sans-serif";
+      ctx.fillText("銘恩園服務中心 · 近期社區活動", w / 2, h / 2 - 20);
+      ctx.fillStyle = "#6C6052";
+      ctx.font = "500 28px 'Noto Sans TC', sans-serif";
+      ctx.fillText("點擊查看最新海報及報名詳情", w / 2, h / 2 + 34);
+      tex.needsUpdate = true;
+      return;
+    }
+
+    const loadedImg = ev.cover ? this.centerEventImages.get(ev.cover) : null;
+    if (loadedImg && loadedImg.naturalWidth > 0) {
+      // Fit full real poster uncropped inside top 84%, subtle title bar at bottom
+      const pad = 16;
+      const areaW = w - pad * 2;
+      const areaH = h - 76;
+      const scale = Math.min(areaW / loadedImg.naturalWidth, areaH / loadedImg.naturalHeight);
+      const dw = loadedImg.naturalWidth * scale;
+      const dh = loadedImg.naturalHeight * scale;
+      ctx.drawImage(loadedImg, (w - dw) / 2, pad + (areaH - dh) / 2, dw, dh);
+    } else {
+      // Clean crisp typographic poster card (for starter items or text-only entries)
+      ctx.fillStyle = ev.accentBg || "#E5F0EC";
+      ctx.fillRect(28, 26, w - 56, h - 102);
+      ctx.strokeStyle = "#3F7D71";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(28, 26, w - 56, h - 102);
+
+      ctx.fillStyle = "#2E665B";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "700 28px 'Noto Sans TC', sans-serif";
+      ctx.fillText(ev.date || "銘恩園服務中心社區活動", w / 2, 92);
+
+      ctx.fillStyle = "#1E2A26";
+      ctx.font = "900 54px 'Noto Serif TC', serif";
+      ctx.fillText(ev.title, w / 2, 186, w - 100);
+
+      ctx.fillStyle = "#4A433B";
+      ctx.font = "500 28px 'Noto Sans TC', sans-serif";
+      const lines = (ev.summary || "歡迎街坊及弟兄姊妹免費參加 · WhatsApp 5404 3245").match(/.{1,22}/g) || [];
+      lines.slice(0, 3).forEach((ln, i) => ctx.fillText(ln, w / 2, 268 + i * 42));
+    }
+
+    // Bottom status bar with slide indicator dots
+    ctx.fillStyle = "rgba(38, 58, 52, 0.9)";
+    ctx.fillRect(0, h - 56, w, 56);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.font = "700 24px 'Noto Sans TC', sans-serif";
+    ctx.fillText(`${ev.title}${ev.date ? "  ·  " + ev.date : ""}`, 24, h - 28, w - 160);
+
+    const total = this.centerEvents.length;
+    if (total > 1) {
+      for (let i = 0; i < total; i++) {
+        ctx.fillStyle = i === this.currentCenterIdx ? "#FFD166" : "rgba(255,255,255,0.4)";
+        ctx.beginPath();
+        ctx.arc(w - 28 - (total - 1 - i) * 20, h - 28, i === this.currentCenterIdx ? 6 : 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    tex.needsUpdate = true;
   }
 
   getFridgeScreenAnchor() {
@@ -617,6 +722,11 @@ export class ChurchScene3D {
 
     this._updateDoors();
     this._updateConfetti(0.016);
+    if (this.centerEvents.length > 1 && now - this.lastCenterSlideAt > 4000) {
+      this.lastCenterSlideAt = now;
+      this.currentCenterIdx = (this.currentCenterIdx + 1) % this.centerEvents.length;
+      this._renderCenterBoardSlide();
+    }
     if (this.wavingArmPivot) {
       this.wavingArmPivot.rotation.z = Math.sin(now * 0.0042) * 0.28 + 0.12;
     }

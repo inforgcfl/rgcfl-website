@@ -137,6 +137,7 @@ def main() -> int:
     print(f"Syncing from Google Sheet ID: {sheet_id}...")
     extra_bulletins = []
     extra_news = []
+    extra_center_events = []
     extra_sermons = []
     extra_devotionals = []
     urgent_notice = {"enabled": False, "badge": "特別通告", "text": ""}
@@ -189,6 +190,40 @@ def main() -> int:
             )
     except Exception as exc:
         print(f"[warn] Tab 最新消息 skipped: {exc}")
+
+    # 2b. 中心活動（銘恩園服務中心專屬海報，獨立於教會最新消息並自動於接待處左牆 3D 報告板輪播）
+    try:
+        ce_rows = fetch_sheet_tab_csv(sheet_id, "中心活動")
+        ce_keys = set(ce_rows[0].keys()) if ce_rows else set()
+        if ce_keys & {"活動標題", "海報連結", "Google Drive 海報圖片連結", "活動簡介"}:
+            # Verify this isn't falling back to Tab 1 (每週程序表)
+            if "Google Drive PDF 連結" not in ce_keys:
+                for idx, row in enumerate(ce_rows):
+                    title = row.get("活動標題") or row.get("標題") or ""
+                    date_str = normalize_date_str(row.get("日期") or "")
+                    summary = row.get("活動簡介") or row.get("內容") or ""
+                    poster_link = row.get("Google Drive 海報圖片連結") or row.get("海報連結") or ""
+                    form_url = row.get("報名表格連結") or row.get("報名連結") or ""
+                    if not title or "（範例" in title or "（範例" in date_str:
+                        continue
+                    local_cover = download_drive_asset(poster_link, default_ext=".jpg") if poster_link else ""
+                    paragraphs = "".join(f"<p>{html.escape(line)}</p>" for line in summary.splitlines() if line.strip())
+                    img_html = f'<p><img src="{html.escape(local_cover)}" alt="{html.escape(title)}" /></p>' if local_cover else ""
+                    extra_center_events.append(
+                        {
+                            "id": f"gs-ce-{idx + 1}",
+                            "title": title,
+                            "date": date_str,
+                            "cover": local_cover,
+                            "summary": summary[:160],
+                            "html": img_html + paragraphs,
+                            "formUrl": form_url,
+                        }
+                    )
+        else:
+            print("[info] Tab 中心活動 not created in Google Sheet yet; skipped safely.")
+    except Exception as exc:
+        print(f"[warn] Tab 中心活動 skipped: {exc}")
 
     # 3. 崇拜講題
     try:
@@ -280,13 +315,15 @@ def main() -> int:
         "urgentNotice": urgent_notice,
         "extraBulletins": extra_bulletins,
         "extraNews": extra_news,
+        "extraCenterEvents": extra_center_events,
         "extraSermons": extra_sermons,
         "extraDevotionals": extra_devotionals,
     }
     LIVE_JSON_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"Sync complete: bulletins={len(extra_bulletins)}, news={len(extra_news)}, "
-        f"sermons={len(extra_sermons)}, devotionals={len(extra_devotionals)}, urgent={urgent_notice['enabled']}"
+        f"centerEvents={len(extra_center_events)}, sermons={len(extra_sermons)}, "
+        f"devotionals={len(extra_devotionals)}, urgent={urgent_notice['enabled']}"
     )
     return 0
 

@@ -624,6 +624,27 @@ export function createMaterials() {
     ctx.fillText("彩蛋", w / 2, h / 2 + 12);
   });
 
+  // 15. Center Activities Bulletin Board Header & Dynamic Looping Poster Canvas (Social Worker's Right White Wall!)
+  const centerBoardHeaderTex = makeCanvasTex(640, 100, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, 0);
+    g.addColorStop(0, "#2F665C");
+    g.addColorStop(1, "#3F7D71");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#FFF8EC";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "700 40px 'Noto Sans TC', sans-serif";
+    ctx.fillText("銘恩園服務中心 · 中心活動", w / 2, h / 2 + 2);
+  });
+
+  const centerBoardCanvas = document.createElement("canvas");
+  centerBoardCanvas.width = 768;
+  centerBoardCanvas.height = 512;
+  const centerBoardCtx = centerBoardCanvas.getContext("2d");
+  const centerBoardScreenTex = new THREE.CanvasTexture(centerBoardCanvas);
+  centerBoardScreenTex.colorSpace = THREE.SRGBColorSpace;
+
   const proj2027Tex = loadImg("./assets/theme-2027.jpg");
   const scrollMingEnTex = loadImg("./assets/textures/scroll-mingen.jpg");
   const scrollJingXieTex = loadImg("./assets/textures/scroll-jingxie.jpg");
@@ -709,6 +730,20 @@ export function createMaterials() {
       map: fridgeNoteTex,
       roughness: 0.62
     }),
+    centerBoardHeader: new THREE.MeshStandardMaterial({
+      map: centerBoardHeaderTex,
+      roughness: 0.48
+    }),
+    centerBoardScreen: new THREE.MeshStandardMaterial({
+      map: centerBoardScreenTex,
+      emissive: 0xFFFFFF,
+      emissiveMap: centerBoardScreenTex,
+      emissiveIntensity: 0.22,
+      roughness: 0.42
+    }),
+    centerBoardCanvas,
+    centerBoardCtx,
+    centerBoardScreenTex,
     signJufang: new THREE.MeshStandardMaterial({ map: signJufangDigitalTex, roughness: 0.55 }),
     signCafe: new THREE.MeshStandardMaterial({
       map: signCafeDigitalTex,

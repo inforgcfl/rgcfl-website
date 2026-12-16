@@ -791,6 +791,30 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "external-url", url: "https://wa.me/85254043245" }
   });
 
+  // Social Worker's RIGHT-Hand White Wall (x = -3.36): Framed 3D Center Activities Rotating Poster Bulletin Board!
+  const boardFrame = box(0.06, 1.18, 1.48, mats.lightOak, -3.36, 1.70, -4.35, root);
+  const boardBack = box(0.04, 1.08, 1.38, mats.sofaCream, -3.34, 1.70, -4.35, root);
+  const boardHeader = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 0.19), mats.centerBoardHeader);
+  boardHeader.rotation.y = Math.PI / 2;
+  boardHeader.position.set(-3.315, 2.13, -4.35);
+  root.add(boardHeader);
+  const boardScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.32, 0.86), mats.centerBoardScreen);
+  boardScreen.rotation.y = Math.PI / 2;
+  boardScreen.position.set(-3.315, 1.59, -4.35);
+  root.add(boardScreen);
+
+  registerHotspot({
+    id: "reception-center-events-board",
+    station: 1,
+    title: "中心活動",
+    subtitle: "海報輪播 · 社區活動",
+    anchor: [-3.28, 0.96, -4.35],
+    mobileAnchor: [-2.45, 1.98, -4.45],
+    camFocus: { pos: [-1.15, 1.62, -3.55], look: [-3.34, 1.66, -4.35] },
+    meshes: [boardFrame, boardBack, boardHeader, boardScreen],
+    action: { type: "drawer", view: "center-events", location: "銘恩園服務中心 · 中心活動" }
+  });
+
   // 2) Center-Right: Carved Wooden Cross Offering Box on White Stand
   const offerStand = box(0.76, 0.04, 0.54, mats.whiteWall, 1.02, 0.74, -4.92, root);
   box(0.06, 0.73, 0.06, mats.metalSilver, 1.02, 0.365, -4.92, root);
@@ -1326,6 +1350,11 @@ export function buildChurchWorld(scene, mats) {
       partitionSlider
     },
     fridge: fridgeObj,
+    centerBoard: {
+      canvas: mats.centerBoardCanvas,
+      ctx: mats.centerBoardCtx,
+      tex: mats.centerBoardScreenTex
+    },
     wavingArmPivot: socialWorker.wavingArmPivot,
     clickableMeshes,
     hotspots
