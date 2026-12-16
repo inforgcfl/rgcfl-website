@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r15";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r17";
 
 const state = {
   core: null,
@@ -452,6 +452,12 @@ async function renderDrawerContent() {
     body.innerHTML = `
       <h2 id="drawer-title">${esc(c.church.annualThemeYear)} 年度主題：${esc(c.church.annualTheme)}</h2>
       <img src="./assets/theme-2027-banner.jpg" alt="2026尋根溯源至2027信仰突破義人發旺連貫長卷" style="width:100%;border-radius:12px;border:1px solid var(--oak-soft);margin-bottom:1.15rem;" />
+      <div class="giving-card welcome-prose" style="margin-bottom:1.15rem;background:linear-gradient(180deg,#FFFFFF 0%,#FCF9F2 100%);">
+        <h3 class="welcome-section-title" style="margin-top:0;">年題圖設計意念</h3>
+        <p>延伸上一年在教會扎根的概念，在向右前進的路上，泥土中的根滋養了不少果實及花，象徵肢體的靈命成長。</p>
+        <p><strong>「尋求突破」：</strong>由上年大樹扎根的土地大家向前邁進，而本來黑色的泥土過渡成為了波浪形、如雲層、樹冠的圖像，最後向上發展「發旺」變枝葉。</p>
+        <p style="margin-bottom:0;"><strong>「義人發旺」：</strong>畫中路上一行的小人，均收穫了果子，象徵滿有生命力、不斷結果子，代表「義人發旺」；背後的三個大發光星星，則代表我們在神的院裏，顯明祂的榮耀。</p>
+      </div>
       <div class="giving-card" style="margin-bottom:1.15rem;border-left:4px solid var(--oak-mid);">
         <div style="display:flex;justify-content:space-between;margin-bottom:0.55rem;font-weight:700;color:var(--oak-deep);">
           <span>最新崇拜講題預告</span><span class="tabular">${esc(latestDate)}</span>

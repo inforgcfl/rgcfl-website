@@ -782,7 +782,7 @@ export function buildChurchWorld(scene, mats) {
   registerHotspot({
     id: "whatsapp-social-worker",
     station: 1,
-    title: "中心",
+    title: "中心社工",
     subtitle: "",
     isWhatsApp: true,
     anchor: [-1.18, 1.48, -4.35],
@@ -840,7 +840,7 @@ export function buildChurchWorld(scene, mats) {
   registerHotspot({
     id: "whatsapp-church-staff",
     station: 1,
-    title: "幹事",
+    title: "教會幹事",
     subtitle: "",
     isWhatsApp: true,
     anchor: [3.02, 1.06, -3.65],
