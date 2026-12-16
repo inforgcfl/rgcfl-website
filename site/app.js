@@ -405,8 +405,8 @@ async function renderDrawerContent() {
       <div class="giving-card" style="background:var(--bg-linen);">
         <p style="margin-bottom:0.8rem;">${esc(g.recordReminder)}</p>
         <div class="btn-row">
-          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 入數紀錄（9659 6227）</a>
-          <a href="mailto:${esc(c.church.email)}" class="btn btn--oak">電郵通知教會</a>
+          <a href="${esc(g.whatsappUrl || "https://wa.me/85255853794")}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 入數紀錄（${esc(g.whatsappPhone || "5585 3794")}）</a>
+          <a href="mailto:${esc(g.email || "gracechacc2021@gmail.com")}" class="btn btn--oak">電郵通知教會（${esc(g.email || "gracechacc2021@gmail.com")}）</a>
         </div>
       </div>`;
     return;

@@ -351,8 +351,9 @@ def main() -> None:
     devotionals = []
     series_counts: dict[str, dict] = {}
 
+    SKIP_DUPLICATE_POST_IDS = {5877, 5860, 5648, 504}
     for post in posts:
-        if 756468389 not in post.get("categories", []):
+        if 756468389 not in post.get("categories", []) or post["id"] in SKIP_DUPLICATE_POST_IDS:
             continue
         raw_c = post["content"]["rendered"]
         clean_c = rewrite_html_media_and_clean(raw_c)
@@ -513,7 +514,10 @@ def main() -> None:
             "bankAccountNumber": "015-150-68029761",
             "chequeTitle": "基督教銘恩堂粉嶺堂有限公司",
             "chequeNote": "支票抬頭請寫「基督教銘恩堂粉嶺堂有限公司」，並郵寄或交回粉嶺祥華商場 3 樓 L304 室教會辦公室。",
-            "recordReminder": "奉獻時請於「受款人提示訊息」填寫您的中文姓名，或將銀行入數記錄透過 WhatsApp（9659 6227）或電郵（rgcflc@gmail.com）通知教會，以便發回收據。",
+            "whatsappPhone": "5585 3794",
+            "whatsappUrl": "https://wa.me/85255853794",
+            "email": "gracechacc2021@gmail.com",
+            "recordReminder": "奉獻時請於「受款人提示訊息」填寫您的中文姓名，或將銀行入數記錄透過 WhatsApp（5585 3794）或電郵（gracechacc2021@gmail.com）通知教會，以便發回收據。",
         },
         "resources": {
             "attendanceCardFormUrl": "https://forms.gle/1t7HNBUhmavEchzU9",

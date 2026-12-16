@@ -21,11 +21,6 @@
       "kind": "course"
     },
     {
-      "name": "啟示怎麼樣？",
-      "count": 5,
-      "kind": "course"
-    },
-    {
       "name": "祈禱多面睇",
       "count": 5,
       "kind": "course"
@@ -56,7 +51,7 @@
       "kind": "course"
     },
     {
-      "name": "救贖怎麼樣？",
+      "name": "啟示怎麼樣？",
       "count": 4,
       "kind": "course"
     },
@@ -91,13 +86,18 @@
       "kind": "course"
     },
     {
+      "name": "救贖怎麼樣？",
+      "count": 3,
+      "kind": "course"
+    },
+    {
       "name": "雅各書",
       "count": 3,
       "kind": "course"
     },
     {
       "name": "末世怎麼樣？",
-      "count": 2,
+      "count": 1,
       "kind": "course"
     },
     {
@@ -121,12 +121,12 @@
       "kind": "devotional"
     },
     {
-      "name": "捆鎖裏的叮嚀",
-      "count": 40,
+      "name": "2023大齋期影片",
+      "count": 39,
       "kind": "devotional"
     },
     {
-      "name": "2023大齋期影片",
+      "name": "捆鎖裏的叮嚀",
       "count": 39,
       "kind": "devotional"
     },
@@ -153,21 +153,6 @@
   ],
   "items": [
     {
-      "id": 5877,
-      "title": "未世怎麼樣?01 猶太教與新約時期末世觀",
-      "date": "2026-08-15",
-      "tags": [
-        "末世怎麼樣？"
-      ],
-      "kind": "course",
-      "hasVideo": true,
-      "youtubeIds": [
-        "WlFr63bmSPo"
-      ],
-      "excerpt": "",
-      "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/WlFr63bmSPo?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=zh-TW&#038;autohide=2&#038;start=1271&#038;wmode=transparent\" allowfullscreen=\"true\" style=\"border:0;\" sandbox=\"allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox\"></iframe></span>\n</div></figure>"
-    },
-    {
       "id": 5864,
       "title": "《末世怎麼樣？》01 猶太教與新約時期末世觀",
       "date": "2026-08-15",
@@ -181,36 +166,6 @@
       ],
       "excerpt": "",
       "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/WlFr63bmSPo?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=zh-TW&#038;autohide=2&#038;start=1271&#038;wmode=transparent\" allowfullscreen=\"true\" style=\"border:0;\" sandbox=\"allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox\"></iframe></span>\n</div></figure>"
-    },
-    {
-      "id": 5860,
-      "title": "《末世怎麼樣？》01 猶太教與新約時期末世觀",
-      "date": "2026-08-15",
-      "tags": [
-        "啟示怎麼樣？"
-      ],
-      "kind": "course",
-      "hasVideo": true,
-      "youtubeIds": [
-        "WlFr63bmSPo"
-      ],
-      "excerpt": "",
-      "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/WlFr63bmSPo?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=zh-TW&#038;autohide=2&#038;start=1271&#038;wmode=transparent\" allowfullscreen=\"true\" style=\"border:0;\" sandbox=\"allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox\"></iframe></span>\n</div></figure>"
-    },
-    {
-      "id": 5648,
-      "title": "未世怎麼樣?01 猶太教與新約時期末世觀",
-      "date": "2026-05-20",
-      "tags": [
-        "救贖怎麼樣？"
-      ],
-      "kind": "course",
-      "hasVideo": true,
-      "youtubeIds": [
-        "WlFr63bmSPo"
-      ],
-      "excerpt": "",
-      "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/WlFr63bmSPo?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=zh-TW&#038;autohide=2&#038;wmode=transparent\" allowfullscreen=\"true\" style=\"border:0;\" sandbox=\"allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox\"></iframe></span>\n</div></figure>"
     },
     {
       "id": 4700,
@@ -6086,21 +6041,6 @@
     },
     {
       "id": 506,
-      "title": "2022大齋期釋經靈修 – 基督榜樣、奴僕召命",
-      "date": "2022-11-18",
-      "tags": [
-        "捆鎖裏的叮嚀"
-      ],
-      "kind": "devotional",
-      "hasVideo": true,
-      "youtubeIds": [
-        "VMV2C8tl__Q"
-      ],
-      "excerpt": "",
-      "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/VMV2C8tl__Q?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=zh-TW&#038;autohide=2&#038;wmode=transparent\" allowfullscreen=\"true\" style=\"border:0;\" sandbox=\"allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox\"></iframe></span>\n</div></figure>"
-    },
-    {
-      "id": 504,
       "title": "2022大齋期釋經靈修 – 基督榜樣、奴僕召命",
       "date": "2022-11-18",
       "tags": [
