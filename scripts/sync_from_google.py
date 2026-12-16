@@ -168,10 +168,12 @@ def main() -> int:
     try:
         for idx, row in enumerate(fetch_sheet_tab_csv(sheet_id, "最新消息")):
             title = row.get("活動標題") or row.get("標題") or ""
-            date_str = row.get("日期") or ""
+            date_str = normalize_date_str(row.get("日期") or "")
             summary = row.get("活動簡介") or row.get("內容") or ""
             poster_link = row.get("Google Drive 海報圖片連結") or row.get("海報連結") or ""
             form_url = row.get("報名表格連結") or ""
+            if not title and (summary or poster_link):
+                title = summary.splitlines()[0].strip()[:40] if summary else "教會最新消息"
             if not title or "（範例" in title or "（範例" in date_str:
                 continue
             local_cover = download_drive_asset(poster_link, default_ext=".jpg") if poster_link else ""
@@ -204,6 +206,8 @@ def main() -> int:
                     summary = row.get("活動簡介") or row.get("內容") or ""
                     poster_link = row.get("Google Drive 海報圖片連結") or row.get("海報連結") or ""
                     form_url = row.get("報名表格連結") or row.get("報名連結") or ""
+                    if not title and (summary or poster_link):
+                        title = summary.splitlines()[0].strip()[:40] if summary else "中心活動"
                     if not title or "（範例" in title or "（範例" in date_str:
                         continue
                     local_cover = download_drive_asset(poster_link, default_ext=".jpg") if poster_link else ""
