@@ -158,10 +158,29 @@ function buildStaticStaffFigurine(x, z, mats, parent) {
   head.castShadow = true;
   g.add(head);
 
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.146, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.65), mats.figureHair);
-  hair.position.set(0, 1.37, -0.02);
-  hair.rotation.x = -0.22;
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.142, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), mats.figureHair);
+  hair.position.set(0, 1.355, -0.028);
+  hair.rotation.x = -0.35;
   g.add(hair);
+
+  // Signature deep-navy baseball cap (深藍色 Cap 帽: crown + top button + forward curved visor!)
+  const capNavy = new THREE.MeshStandardMaterial({ color: 0x182A56, roughness: 0.62 });
+  const capCrown = new THREE.Mesh(new THREE.SphereGeometry(0.152, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.56), capNavy);
+  capCrown.position.set(0, 1.378, -0.004);
+  capCrown.rotation.x = -0.08;
+  capCrown.castShadow = true;
+  g.add(capCrown);
+
+  const capButton = new THREE.Mesh(new THREE.SphereGeometry(0.015, 10, 8), capNavy);
+  capButton.position.set(0, 1.528, -0.015);
+  g.add(capButton);
+
+  const capVisor = new THREE.Mesh(new THREE.CylinderGeometry(0.132, 0.14, 0.014, 20, 1, false, -Math.PI * 0.44, Math.PI * 0.88), capNavy);
+  capVisor.scale.set(1.0, 1.0, 1.48);
+  capVisor.position.set(0, 1.404, 0.092);
+  capVisor.rotation.x = 0.08;
+  capVisor.castShadow = true;
+  g.add(capVisor);
 
   for (const ex of [-0.044, 0.044]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 8), mats.metalDark);
