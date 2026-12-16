@@ -947,16 +947,19 @@ p {
 }
 
 .card__media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   background: var(--bg-linen);
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .card__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .card__body {
@@ -1113,8 +1116,13 @@ p {
 }
 
 .reader-content img {
+  width: 100%;
+  height: auto;
+  max-height: 76vh;
+  object-fit: contain;
+  background: var(--bg-linen);
   border-radius: var(--radius-sm);
-  margin: 1rem auto;
+  margin: 0.75rem auto 1rem;
   border: 1px solid var(--border-subtle);
   display: block;
 }
