@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261216r13";
-import { buildChurchWorld } from "./rooms3d.js?v=20261216r13";
+import { createMaterials } from "./materials3d.js?v=20261216r14";
+import { buildChurchWorld } from "./rooms3d.js?v=20261216r14";
 
 function isPortraitView() {
   return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;

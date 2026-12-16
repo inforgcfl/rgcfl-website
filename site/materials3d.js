@@ -505,6 +505,125 @@ export function createMaterials() {
   logoImage.onload = () => drawStorefrontBanner(logoImage);
   logoImage.src = "./assets/logo.png";
 
+  // 13. Translucent Green "Tree of Life" Storefront Glass Decal (far-right window, matching 20261215_122938.jpg!)
+  const treeOfLifeTex = makeCanvasTex(640, 760, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle frosted translucent sage backdrop along outer edges
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, "rgba(182, 206, 186, 0.24)");
+    grad.addColorStop(0.55, "rgba(128, 168, 134, 0.36)");
+    grad.addColorStop(1, "rgba(74, 118, 92, 0.42)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Graceful spreading dark olive-brown tree trunk & roots
+    ctx.save();
+    ctx.fillStyle = "rgba(62, 52, 42, 0.78)";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.46, h);
+    ctx.quadraticCurveTo(w * 0.48, h * 0.68, w * 0.44, h * 0.46);
+    ctx.lineTo(w * 0.57, h * 0.46);
+    ctx.quadraticCurveTo(w * 0.55, h * 0.68, w * 0.60, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // Spreading organic branches
+    ctx.strokeStyle = "rgba(58, 48, 38, 0.82)";
+    ctx.lineCap = "round";
+    const branches = [
+      [0.50, 0.50, 0.24, 0.32, 16],
+      [0.52, 0.48, 0.78, 0.30, 16],
+      [0.50, 0.47, 0.46, 0.18, 15],
+      [0.53, 0.47, 0.66, 0.16, 13],
+      [0.36, 0.40, 0.14, 0.24, 10],
+      [0.66, 0.38, 0.88, 0.22, 10],
+      [0.48, 0.32, 0.30, 0.12, 10],
+      [0.56, 0.30, 0.74, 0.10, 9]
+    ];
+    for (const [x1, y1, x2, y2, lw] of branches) {
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(w * x1, h * y1);
+      ctx.quadraticCurveTo(w * ((x1 + x2) * 0.5), h * (Math.min(y1, y2) + 0.08), w * x2, h * y2);
+      ctx.stroke();
+    }
+
+    // Translucent stained-glass style green/sage/emerald leaf canopy clusters
+    const leafCols = [
+      "rgba(104, 156, 102, 0.66)",
+      "rgba(136, 182, 118, 0.62)",
+      "rgba(78, 132, 94, 0.68)",
+      "rgba(168, 202, 146, 0.58)",
+      "rgba(118, 168, 122, 0.64)"
+    ];
+    const leaves = [
+      [0.16, 0.30, 56, 26, -0.5], [0.28, 0.24, 62, 28, -0.3], [0.40, 0.18, 64, 30, -0.15],
+      [0.54, 0.14, 66, 30, 0.1], [0.68, 0.17, 62, 28, 0.35], [0.82, 0.22, 58, 26, 0.55],
+      [0.22, 0.38, 52, 24, -0.6], [0.36, 0.34, 58, 26, -0.25], [0.50, 0.28, 60, 28, 0.0],
+      [0.64, 0.30, 58, 26, 0.25], [0.78, 0.34, 54, 24, 0.45], [0.86, 0.42, 46, 22, 0.7],
+      [0.14, 0.44, 48, 22, -0.75], [0.44, 0.38, 50, 24, -0.1], [0.58, 0.38, 52, 24, 0.15],
+      [0.32, 0.12, 52, 24, -0.35], [0.62, 0.09, 52, 24, 0.25], [0.76, 0.11, 48, 22, 0.45]
+    ];
+    leaves.forEach(([lx, ly, rx, ry, rot], idx) => {
+      ctx.save();
+      ctx.translate(w * lx, h * ly);
+      ctx.rotate(rot);
+      ctx.fillStyle = leafCols[idx % leafCols.length];
+      ctx.strokeStyle = "rgba(44, 56, 42, 0.55)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Handwritten John 10:10 verse on lower-left frosted panel (matching real window!)
+    ctx.fillStyle = "rgba(32, 46, 38, 0.85)";
+    ctx.font = "italic 600 32px Georgia, serif";
+    ctx.textAlign = "left";
+    ctx.fillText("I came so that", 26, h * 0.69);
+    ctx.fillText("they would", 26, h * 0.745);
+    ctx.fillText("have life,", 26, h * 0.80);
+    ctx.fillText("and have it", 26, h * 0.855);
+    ctx.fillText("abundantly.", 26, h * 0.91);
+    ctx.restore();
+  });
+
+  // 14. Cute Playful Yellow Sticky Note on Fridge Door: "彩蛋"
+  const fridgeNoteTex = makeCanvasTex(256, 256, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#FFF08A");
+    g.addColorStop(1, "#FCD94B");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    // Subtle adhesive top strip & soft border
+    ctx.fillStyle = "rgba(235, 185, 40, 0.35)";
+    ctx.fillRect(0, 0, w, 24);
+    ctx.strokeStyle = "#E0B328";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(3, 3, w - 6, h - 6);
+    // Cute colorful confetti sparkles around corners
+    const dots = [[36, 48, "#E85D75"], [220, 52, "#43A88C"], [42, 214, "#4D88E8"], [214, 212, "#E88B38"]];
+    for (const [dx, dy, col] of dots) {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(dx, dy, 9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Bold cute "彩蛋" text
+    ctx.fillStyle = "#2E210D";
+    ctx.strokeStyle = "#2E210D";
+    ctx.lineWidth = 3;
+    ctx.lineJoin = "round";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "900 84px 'LXGW WenKai TC', 'Noto Sans TC', sans-serif";
+    ctx.strokeText("彩蛋", w / 2, h / 2 + 12);
+    ctx.fillText("彩蛋", w / 2, h / 2 + 12);
+  });
+
   const proj2027Tex = loadImg("./assets/theme-2027.jpg");
   const scrollMingEnTex = loadImg("./assets/textures/scroll-mingen.jpg");
   const scrollJingXieTex = loadImg("./assets/textures/scroll-jingxie.jpg");
@@ -545,7 +664,7 @@ export function createMaterials() {
     cymbalBronze: new THREE.MeshStandardMaterial({ color: 0xB6924E, roughness: 0.32, metalness: 0.76 }),
     drumMeshHead: new THREE.MeshStandardMaterial({ color: 0xEAE4D7, roughness: 0.72 }),
     velvetPurple: new THREE.MeshStandardMaterial({ color: 0x3D1538, roughness: 0.9 }),
-    chairSage: new THREE.MeshStandardMaterial({ color: 0xBAC4BE, roughness: 0.6 }),
+    chairSage: new THREE.MeshStandardMaterial({ color: 0xD8D7D2, roughness: 0.62 }),
     chairLeather: new THREE.MeshStandardMaterial({ color: 0x8C5E42, roughness: 0.65 }),
     sofaCream: new THREE.MeshStandardMaterial({ color: 0xF1ECE2, roughness: 0.75 }),
     poinsettiaRed: new THREE.MeshStandardMaterial({ color: 0xB81D24, roughness: 0.7 }),
@@ -578,6 +697,17 @@ export function createMaterials() {
     signStorefrontBanner: new THREE.MeshStandardMaterial({
       map: storefrontBannerTex,
       roughness: 0.35
+    }),
+    treeOfLifeGlass: new THREE.MeshStandardMaterial({
+      map: treeOfLifeTex,
+      transparent: true,
+      opacity: 0.88,
+      roughness: 0.22,
+      depthWrite: false
+    }),
+    fridgeEasterNote: new THREE.MeshStandardMaterial({
+      map: fridgeNoteTex,
+      roughness: 0.62
     }),
     signJufang: new THREE.MeshStandardMaterial({ map: signJufangDigitalTex, roughness: 0.55 }),
     signCafe: new THREE.MeshStandardMaterial({

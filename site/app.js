@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r13";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r14";
 
 const state = {
   core: null,
@@ -20,7 +20,9 @@ const state = {
   devotionalPage: 1,
   sermonQuery: "",
   sermonPage: 1,
-  librarySubtab: "series", // series | guide
+  librarySubtab: "series", // series | guide | series-list | lesson
+  selectedCourseSeries: null,
+  selectedCourseLessonId: null,
   aboutSubtab: "welcome", // welcome | map
   musicStartedOnce: false,
   musicUserMuted: false
@@ -500,6 +502,7 @@ async function renderDrawerContent() {
         <div id="sermon-results-box">${sRes.html}</div>`;
     } else {
       const dRes = buildDevotionalListHtml();
+      const devOnlySeries = state.devotionals.series.filter((sr) => sr.kind !== "course");
       body.innerHTML = `
         <h2 id="drawer-title">牧聲道 — 講道與靈修</h2>
         <div class="subtabs">
@@ -508,8 +511,8 @@ async function renderDrawerContent() {
         </div>
         <div class="toolbar">
           <select id="series-select" class="select-input">
-            <option value="all">全部系列</option>
-            ${state.devotionals.series.map((sr) => `<option value="${esc(sr.name)}" ${sr.name === state.devotionalSeries ? "selected" : ""}>${esc(sr.name)}</option>`).join("")}
+            <option value="all">全部靈修系列</option>
+            ${devOnlySeries.map((sr) => `<option value="${esc(sr.name)}" ${sr.name === state.devotionalSeries ? "selected" : ""}>${esc(sr.name)}</option>`).join("")}
           </select>
           <input id="dev-search" type="search" class="search-input" placeholder="搜尋靈修標題或經文關鍵字…" value="${esc(state.devotionalQuery)}" />
           <span id="dev-count-lbl" class="tabular" style="font-size:0.86rem;color:var(--ink-secondary);">顯示 ${dRes.count} 項</span>
@@ -544,6 +547,52 @@ async function renderDrawerContent() {
   if (v === "courses") {
     await ensureDevotionals();
     const sub = state.librarySubtab;
+    const courseSeries = state.devotionals.series.filter((sr) => sr.kind === "course");
+
+    if (sub === "lesson" && state.selectedCourseLessonId) {
+      const lesson = state.devotionals.items.find((i) => String(i.id) === String(state.selectedCourseLessonId));
+      if (lesson) {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+            <button type="button" class="btn btn--subtle" data-ltab="series-list">← 返回課程集數列表</button>
+            <div>${lesson.tags.map((t) => `<span class="tag-pill">${esc(t)}</span>`).join("")}</div>
+          </div>
+          <div class="giving-card">
+            <div class="card__date tabular">${esc(lesson.date)}</div>
+            <h2 id="drawer-title" style="margin-top:0.2rem;">${esc(lesson.title)}</h2>
+            <div class="reader-content">${lesson.html}</div>
+          </div>`;
+        enhanceWhatsAppLinks(body);
+        return;
+      }
+    }
+
+    if (sub === "series-list" && state.selectedCourseSeries) {
+      const srName = state.selectedCourseSeries;
+      const lessons = state.devotionals.items.filter(
+        (it) => it.kind === "course" && (it.tags || []).includes(srName)
+      );
+      body.innerHTML = `
+        <div style="margin-bottom:1rem;">
+          <button type="button" class="btn btn--subtle" data-ltab="series">← 返回所有神學及聖經課程</button>
+        </div>
+        <h2 id="drawer-title">${esc(srName)}</h2>
+        <div class="article-list">
+          ${lessons.map((it) => `
+            <article class="article-row">
+              <div style="min-width:0;flex:1;">
+                <div style="margin-bottom:0.25rem;">
+                  ${it.hasVideo ? `<span class="tag-pill tag-pill--video">影片課程</span>` : ""}
+                  <span class="card__date tabular">${esc(it.date)}</span>
+                </div>
+                <h3 style="font-size:1.1rem;margin:0;"><button type="button" data-cid="${esc(it.id)}" style="background:none;border:0;padding:0;text-align:left;font-family:var(--font-serif);font-weight:700;cursor:pointer;color:var(--ink-primary);">${esc(it.title)}</button></h3>
+              </div>
+              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.3rem 0.85rem;white-space:nowrap;" data-cid="${esc(it.id)}">觀看</button>
+            </article>`).join("")}
+        </div>`;
+      return;
+    }
+
     body.innerHTML = `
       <h2 id="drawer-title">神學及聖經課程 · 教會圖書館</h2>
       <div class="subtabs">
@@ -558,9 +607,9 @@ async function renderDrawerContent() {
         </div>
       ` : `
         <div class="worship-grid">
-          ${state.devotionals.series.map((sr) => `
-            <article class="worship-card ${sr.kind === "course" ? "worship-card--featured" : ""}">
-              <div class="worship-card__day">${sr.kind === "course" ? "神學／聖經課程" : "釋經靈修專題"}</div>
+          ${courseSeries.map((sr) => `
+            <article class="worship-card worship-card--featured">
+              <div class="worship-card__day">神學／聖經課程</div>
               <h3 class="worship-card__name">${esc(sr.name)}</h3>
               <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:0.6rem;">
                 <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.25rem 0.8rem;font-size:0.85rem;" data-pick-series="${esc(sr.name)}">進入觀看</button>
@@ -753,7 +802,12 @@ function buildSermonTableHtml() {
 function buildDevotionalListHtml() {
   const q = state.devotionalQuery.trim().toLowerCase();
   const sr = state.devotionalSeries;
-  const list = state.devotionals.items.filter((it) => (sr === "all" || it.tags.includes(sr)) && (!q || `${it.title} ${it.tags.join(" ")} ${it.excerpt}`.toLowerCase().includes(q)));
+  const list = state.devotionals.items.filter(
+    (it) =>
+      it.kind !== "course" &&
+      (sr === "all" || it.tags.includes(sr)) &&
+      (!q || `${it.title} ${it.tags.join(" ")} ${it.excerpt}`.toLowerCase().includes(q))
+  );
   const per = 14;
   const pages = Math.max(1, Math.ceil(list.length / per));
   if (state.devotionalPage > pages) state.devotionalPage = 1;
@@ -877,13 +931,21 @@ function bindUiEvents() {
     const aid = e.target.closest("[data-aid]");
     if (aid) { state.selectedArticleId = aid.dataset.aid; state.pastoralSubtab = "article"; renderDrawerContent(); body.scrollTop = 0; return; }
     const ltab = e.target.closest("[data-ltab]");
-    if (ltab) { state.librarySubtab = ltab.dataset.ltab; renderDrawerContent(); return; }
+    if (ltab) { state.librarySubtab = ltab.dataset.ltab; renderDrawerContent(); body.scrollTop = 0; return; }
     const pickSr = e.target.closest("[data-pick-series]");
     if (pickSr) {
-      state.devotionalSeries = pickSr.dataset.pickSeries;
-      state.devotionalPage = 1;
-      state.pastoralSubtab = "devotionals";
-      openDrawer("pastoral", "教會圖書館 · " + state.devotionalSeries);
+      state.selectedCourseSeries = pickSr.dataset.pickSeries;
+      state.librarySubtab = "series-list";
+      renderDrawerContent();
+      body.scrollTop = 0;
+      return;
+    }
+    const cid = e.target.closest("[data-cid]");
+    if (cid) {
+      state.selectedCourseLessonId = cid.dataset.cid;
+      state.librarySubtab = "lesson";
+      renderDrawerContent();
+      body.scrollTop = 0;
       return;
     }
     const atab = e.target.closest("[data-atab]");
@@ -999,7 +1061,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
       } else if (hs.action.type === "drawer") {
         state.selectedNewsId = null;
-        if (hs.action.view === "pastoral") state.pastoralSubtab = "sermons";
+        if (hs.action.view === "pastoral") {
+          state.pastoralSubtab = "sermons";
+          state.devotionalSeries = "all";
+        }
+        if (hs.action.view === "courses") {
+          state.librarySubtab = "series";
+        }
         openDrawer(hs.action.view, hs.action.location);
       }
     }

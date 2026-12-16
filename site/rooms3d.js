@@ -200,6 +200,28 @@ function buildStaticStaffFigurine(x, z, mats, parent) {
     g.add(hand);
   }
 
+  // Seated legs & shoes resting cleanly on the wooden chair and floor (visible from the glass storefront!)
+  const trouserMat = new THREE.MeshStandardMaterial({ color: 0x2B3442, roughness: 0.72 });
+  const shoeMat = new THREE.MeshStandardMaterial({ color: 0x1D1E22, roughness: 0.65 });
+  // Hips / seat base
+  const hips = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.15, 0.14, 14), trouserMat);
+  hips.position.set(0, 0.56, 0.01);
+  g.add(hips);
+  for (const sx of [-0.072, 0.072]) {
+    // Thigh extending forward on chair seat
+    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.22, 6, 10), trouserMat);
+    thigh.position.set(sx, 0.52, 0.13);
+    thigh.rotation.x = Math.PI / 2;
+    g.add(thigh);
+    // Lower leg / calf going straight down to floor
+    const calf = new THREE.Mesh(new THREE.CapsuleGeometry(0.046, 0.36, 6, 10), trouserMat);
+    calf.position.set(sx, 0.28, 0.24);
+    g.add(calf);
+    // Casual dark shoe resting on floor
+    const shoe = box(0.095, 0.055, 0.17, shoeMat, sx, 0.032, 0.28, g);
+    shoe.castShadow = true;
+  }
+
   parent.add(g);
   return g;
 }
@@ -312,9 +334,12 @@ function buildInteractiveFridge(x, z, mats, parent) {
   g.add(doorPivot);
   const doorSlab = box(0.68, 0.96, 0.05, mats.fridgeGreySilver, -0.34, 0, 0.01, doorPivot);
   const doorHandle = box(0.032, 0.42, 0.045, mats.metalSilver, -0.62, 0.02, 0.055, doorPivot);
-  // Subtle playful magnet note on door front
-  box(0.11, 0.12, 0.008, yellowBox, -0.26, 0.14, 0.04, doorPivot);
-  clickable.push(doorSlab, doorHandle);
+  // Playful larger yellow sticky note "彩蛋" on the silver fridge door!
+  const noteCard = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.24), mats.fridgeEasterNote);
+  noteCard.position.set(-0.30, 0.12, 0.042);
+  noteCard.rotation.z = 0.06;
+  doorPivot.add(noteCard);
+  clickable.push(doorSlab, doorHandle, noteCard);
 
   parent.add(g);
   return { group: g, doorPivot, fridgeLight, clickable };
@@ -636,13 +661,20 @@ export function buildChurchWorld(scene, mats) {
   addPoinsettiaPot(4.68, 0.44, mats, root);
   addPoinsettiaPot(5.06, 0.46, mats, root);
 
-  // Left fixed glass cleanly inset between column and door (-3.29 to -2.53) — zero coplanar overlap!
-  box(0.76, 2.44, 0.024, mats.clearGlass, -2.91, 1.22, 0.0, root);
-  box(0.24, 0.1, 0.04, mats.darkWalnut, -2.91, 2.15, 0.045, root);
+  // Recessed Entrance Vestibule (~2 ft / 0.65m deep alcove matching 20261215_122938.jpg!)
+  // Left fixed glass + animated glass entrance door set back cleanly at z = -0.65
+  box(0.76, 2.44, 0.024, mats.clearGlass, -2.91, 1.22, -0.65, root);
+  box(0.24, 0.1, 0.04, mats.darkWalnut, -2.91, 2.15, -0.605, root);
+  // Perpendicular glass return panel connecting front right showcase (z = 0.0) to recessed doorway (z = -0.65)
+  box(0.024, 2.42, 0.65, mats.clearGlass, -1.29, 1.21, -0.325, root);
+  box(0.042, 0.045, 0.68, mats.metalSilver, -1.29, 2.43, -0.325, root);
+  box(0.042, 0.045, 0.68, mats.metalSilver, -1.29, 0.022, -0.325, root);
+  // Subtle charcoal welcome floor mat inside the 2ft recessed entrance alcove
+  box(1.18, 0.012, 0.56, mats.metalDark, -1.92, 0.008, -0.34, root);
 
-  // Animated Glass Entrance Door (-2.50 to -1.34)
+  // Animated Glass Entrance Door (-2.50 to -1.34, recessed at z = -0.65)
   const entrancePivot = new THREE.Group();
-  entrancePivot.position.set(-2.5, 0, 0.0);
+  entrancePivot.position.set(-2.5, 0, -0.65);
   root.add(entrancePivot);
   const doorGlass = box(1.16, 2.4, 0.024, mats.clearGlass, 0.58, 1.2, 0, entrancePivot);
   const doorFrameTop = box(1.16, 0.055, 0.058, mats.metalSilver, 0.58, 2.41, 0, entrancePivot);
@@ -655,7 +687,7 @@ export function buildChurchWorld(scene, mats) {
     title: "推門進入",
     subtitle: "基督教銘恩堂粉嶺堂",
     isCta: true,
-    anchor: [-1.88, 1.28, 0.14],
+    anchor: [-1.88, 1.28, -0.45],
     meshes: [doorGlass, doorFrameTop, doorFrameBot, doorHandle],
     action: { type: "enter-church" }
   });
@@ -663,8 +695,13 @@ export function buildChurchWorld(scene, mats) {
   // Right Storefront Large Glass Window (-1.28 to +5.28, mullions centered at z=0 with depth 0.062 so ZERO coplanar faces!)
   box(6.54, 2.42, 0.024, mats.clearGlass, 2.0, 1.21, 0.0, root);
   for (const mx of [-3.30, -1.29, 0.92, 3.12, 5.29]) {
-    box(0.042, 2.46, 0.064, mats.metalSilver, mx, 1.23, 0.0, root);
+    box(0.042, 2.46, 0.064, mats.metalSilver, mx, 1.23, mx === -3.30 ? -0.65 : 0.0, root);
   }
+
+  // Translucent Green "Tree of Life" (John 10:10) Glass Decal on far-right storefront window bay (x = 3.14 to 5.26)!
+  const treeDecal = new THREE.Mesh(new THREE.PlaneGeometry(2.12, 2.38), mats.treeOfLifeGlass);
+  treeDecal.position.set(4.2, 1.21, 0.024);
+  root.add(treeDecal);
 
   // Hanging backlit wooden sign: "基督教銘恩堂粉嶺堂 · 銘恩園服務中心" (faces +Z corridor only)
   box(3.4, 0.48, 0.09, mats.lightOak, 1.45, 2.08, -0.2, root);
@@ -1037,28 +1074,48 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "theme-live", location: "年度主題與主日午堂直播" }
   });
 
-  // Detailed Right-Angle Corner White Yamaha Digital Piano (real interleaved 3D black & white keys + music stand + bench!)
-  const pianoMeshes = buildDetailedDigitalPiano(-1.72, -13.42, 0.24, mats, root);
+  // Detailed Corner White Yamaha Digital Piano — FLIPPED so bench sits close to the right wall (-Z) and pianist looks right-angle straight across to the centered pulpit!
+  const pianoMeshes = buildDetailedDigitalPiano(-1.45, -13.12, Math.PI - 0.14, mats, root);
 
   registerHotspot({
     id: "sanctuary-white-piano",
     station: 2,
     title: "原創詩歌",
     subtitle: "試聽 · 歌詞 · 琴譜",
-    anchor: [-1.72, 1.42, -13.25],
-    mobileAnchor: [-1.72, 1.02, -12.95],
-    camFocus: { pos: [0.55, 1.48, -11.55], look: [-1.72, 0.85, -13.38] },
+    anchor: [-1.45, 1.42, -13.15],
+    mobileAnchor: [-1.45, 1.02, -12.95],
+    camFocus: { pos: [0.55, 1.48, -11.55], look: [-1.45, 0.85, -13.15] },
     meshes: [...pianoMeshes, ...drumMeshes],
     action: { type: "drawer", view: "hymns", location: "粉嶺堂原創詩歌" }
   });
 
-  // Sanctuary seating + AV Sound Desk + Far Partition Sliding Door
-  for (let row = 0; row < 5; row++) {
+  // Two neat front rows of light grey-white sanctuary chairs directly below the stage (3-4 per side across center aisle!)
+  const addSanctuaryChair = (cx, cz) => {
+    const cg = new THREE.Group();
+    cg.position.set(cx, 0, cz);
+    // Four slender metal legs + light grey-white padded seat & backrest facing stage (-X)
+    for (const lx of [-0.19, 0.19]) {
+      for (const lz of [-0.19, 0.19]) {
+        box(0.026, 0.43, 0.026, mats.metalSilver, lx, 0.215, lz, cg);
+      }
+    }
+    box(0.44, 0.065, 0.44, mats.chairSage, 0, 0.44, 0, cg);
+    box(0.055, 0.42, 0.43, mats.chairSage, 0.19, 0.66, 0, cg);
+    root.add(cg);
+  };
+
+  // Front 2 visible rows right below the stage (x = -0.35 and x = +0.62), left side (3-4) & right side (3-4)
+  for (const [rx, leftZs, rightZs] of [
+    [-0.35, [-9.05, -9.56, -10.07], [-12.08, -12.59, -13.10]],
+    [0.62, [-8.92, -9.43, -9.94, -10.45], [-11.82, -12.33, -12.84, -13.35]]
+  ]) {
+    for (const cz of leftZs) addSanctuaryChair(rx, cz);
+    for (const cz of rightZs) addSanctuaryChair(rx, cz);
+  }
+  // Rear sanctuary rows behind camera
+  for (let row = 0; row < 4; row++) {
     for (let col = 0; col < 3; col++) {
-      const cx = 2.4 + row * 1.45;
-      const cz = -12.3 - col * 0.62;
-      box(0.46, 0.44, 0.46, mats.chairSage, cx, 0.22, cz, root);
-      box(0.06, 0.82, 0.46, mats.chairSage, cx + 0.2, 0.41, cz, root);
+      addSanctuaryChair(3.4 + row * 1.45, -12.1 - col * 0.56);
     }
   }
   box(0.95, 1.05, 1.45, mats.lightOak, 11.2, 0.525, -9.55, root);
@@ -1186,7 +1243,7 @@ export function buildChurchWorld(scene, mats) {
     box(0.03, 0.03, 0.04, mats.metalSilver, 13.55 + i * 1.42, 1.94, -9.06, root);
   }
 
-  // Single clean "各團契及小組" hotspot — cleanly BELOW the giant TV & bar tabletop, zero overlap on desktop or mobile!
+  // Single clean "各團契及小組" hotspot — ONLY clicking the floating icon triggers it (no accidental table/chair/cabinet clicks!)
   registerHotspot({
     id: "library-fellowship-table",
     station: 3,
@@ -1195,7 +1252,7 @@ export function buildChurchWorld(scene, mats) {
     anchor: [16.65, 1.08, -11.35],
     mobileAnchor: [16.35, 1.06, -11.35],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.8, 1.25, -10.2] },
-    meshes: [ltTop1, ltTop2, fellowshipOverhead, ...chairMeshes],
+    meshes: [],
     action: { type: "drawer", view: "fellowships", location: "各團契及小組" }
   });
 
