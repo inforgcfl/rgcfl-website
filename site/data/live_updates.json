@@ -1,11 +1,20 @@
 {
-  "lastSyncedAt": "2026-12-16T00:20:30+08:00",
+  "lastSyncedAt": "2026-12-16T08:37:27+00:00",
   "urgentNotice": {
     "enabled": false,
     "badge": "特別通告",
     "text": ""
   },
-  "extraBulletins": [],
+  "extraBulletins": [
+    {
+      "id": "gs-bul-1-2026-12-15",
+      "title": "12月第四週程序表",
+      "date": "2026-12-15",
+      "year": "2026",
+      "pdf": "./uploads/google-sync/1ekiKZQW0v20Ew1BoUDPcnLYDHGAkUN_P.pdf",
+      "images": []
+    }
+  ],
   "extraNews": [],
   "extraSermons": [],
   "extraDevotionals": []
