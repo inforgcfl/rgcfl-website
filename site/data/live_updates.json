@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-16T11:38:06+00:00",
+  "lastSyncedAt": "2026-12-16T12:35:06+00:00",
   "urgentNotice": {
     "enabled": false,
     "badge": "特別通告",
@@ -17,6 +17,7 @@
       "formUrl": ""
     }
   ],
+  "extraCenterEvents": [],
   "extraSermons": [],
   "extraDevotionals": []
 }
