@@ -501,7 +501,7 @@ def main() -> None:
         ],
         "sisterChurches": [
             {"name": "大埔堂", "url": "https://www.rgchurch.hk/"},
-            {"name": "九龍灣堂（子堂）", "url": "https://rgckb.rgchurch.hk/rgckb/"},
+            {"name": "九龍灣堂（子堂）", "url": "https://www.rgckb.org/"},
             {"name": "上水堂", "url": "http://ss.rgchurch.hk/"},
             {"name": "葵涌堂", "url": "https://www.facebook.com/profile.php?id=100066559525720"},
             {"name": "基督教使命教會", "url": "https://www.facebook.com/ChristianMissionChurchTaipo2014"},
