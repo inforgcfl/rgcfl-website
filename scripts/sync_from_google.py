@@ -62,7 +62,8 @@ def normalize_date_str(raw: str) -> str:
 
 def fetch_sheet_tab_csv(sheet_id: str, tab_name: str) -> list[dict[str, str]]:
     encoded_tab = urllib.parse.quote(tab_name)
-    url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet={encoded_tab}"
+    # headers=1 forces Google Sheets to treat ONLY Row 1 as header (never merging Row 2 sample rows into column names!)
+    url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&headers=1&sheet={encoded_tab}"
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=25) as resp:
         text = resp.read().decode("utf-8-sig", errors="replace")
@@ -101,14 +102,20 @@ def download_drive_asset(drive_url: str, default_ext: str = ".pdf") -> str:
         print(f"[warn] Could not download Drive file {file_id}: {exc}")
         return drive_url
 
+    # Reject Google Drive HTML sign-in / permission error pages instead of saving corrupted files
+    head = data[:32]
+    if "text/html" in ctype or head.lstrip().startswith((b"<!DOCTYPE", b"<html", b"<HTML")):
+        print(f"[warn] Drive file {file_id} returned HTML (check sharing is set to Anyone with link -> Viewer)")
+        return drive_url
+
     ext = default_ext
-    if "pdf" in ctype or ".pdf" in cdisp.lower():
+    if head.startswith(b"%PDF") or "pdf" in ctype or ".pdf" in cdisp.lower():
         ext = ".pdf"
-    elif "png" in ctype or ".png" in cdisp.lower():
+    elif head.startswith(b"\x89PNG") or "png" in ctype or ".png" in cdisp.lower():
         ext = ".png"
-    elif "jpeg" in ctype or "jpg" in ctype or ".jpg" in cdisp.lower():
+    elif head.startswith(b"\xff\xd8\xff") or "jpeg" in ctype or "jpg" in ctype or ".jpg" in cdisp.lower():
         ext = ".jpg"
-    elif "webp" in ctype:
+    elif (head[:4] == b"RIFF" and head[8:12] == b"WEBP") or "webp" in ctype:
         ext = ".webp"
 
     dest = SYNC_MEDIA_DIR / f"{file_id}{ext}"
