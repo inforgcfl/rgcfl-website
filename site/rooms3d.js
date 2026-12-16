@@ -661,24 +661,22 @@ export function buildChurchWorld(scene, mats) {
   addPoinsettiaPot(4.68, 0.44, mats, root);
   addPoinsettiaPot(5.06, 0.46, mats, root);
 
-  // Recessed Entrance Vestibule (~2 ft / 0.65m deep alcove matching 20261215_122938.jpg!)
-  // Left fixed glass + animated glass entrance door set back cleanly at z = -0.65
+  // Recessed Entrance Vestibule (~2 ft / 0.65m deep alcove matching 20261215_122938.jpg — sleek frameless glass, NO top bars!)
   box(0.76, 2.44, 0.024, mats.clearGlass, -2.91, 1.22, -0.65, root);
   box(0.24, 0.1, 0.04, mats.darkWalnut, -2.91, 2.15, -0.605, root);
-  // Perpendicular glass return panel connecting front right showcase (z = 0.0) to recessed doorway (z = -0.65)
+  // Perpendicular frameless glass return panel connecting front showcase (z = 0.0) to recessed doorway (z = -0.65)
   box(0.024, 2.42, 0.65, mats.clearGlass, -1.29, 1.21, -0.325, root);
-  box(0.042, 0.045, 0.68, mats.metalSilver, -1.29, 2.43, -0.325, root);
-  box(0.042, 0.045, 0.68, mats.metalSilver, -1.29, 0.022, -0.325, root);
-  // Subtle charcoal welcome floor mat inside the 2ft recessed entrance alcove
-  box(1.18, 0.012, 0.56, mats.metalDark, -1.92, 0.008, -0.34, root);
+  box(0.042, 0.04, 0.68, mats.metalSilver, -1.29, 0.02, -0.325, root);
+  // Warm light-brown entrance floor mat inside the 2ft recessed entrance alcove
+  const matLightBrown = new THREE.MeshStandardMaterial({ color: 0xB89B74, roughness: 0.92 });
+  box(1.18, 0.012, 0.56, matLightBrown, -1.92, 0.008, -0.34, root);
 
-  // Animated Glass Entrance Door (-2.50 to -1.34, recessed at z = -0.65)
+  // Animated Frameless Glass Entrance Door (-2.50 to -1.34, recessed at z = -0.65, NO top horizontal bar!)
   const entrancePivot = new THREE.Group();
   entrancePivot.position.set(-2.5, 0, -0.65);
   root.add(entrancePivot);
   const doorGlass = box(1.16, 2.4, 0.024, mats.clearGlass, 0.58, 1.2, 0, entrancePivot);
-  const doorFrameTop = box(1.16, 0.055, 0.058, mats.metalSilver, 0.58, 2.41, 0, entrancePivot);
-  const doorFrameBot = box(1.16, 0.075, 0.058, mats.metalSilver, 0.58, 0.04, 0, entrancePivot);
+  const doorFrameBot = box(1.16, 0.065, 0.055, mats.metalSilver, 0.58, 0.035, 0, entrancePivot);
   const doorHandle = box(0.035, 0.94, 0.075, mats.metalSilver, 1.03, 1.18, 0.055, entrancePivot);
 
   registerHotspot({
@@ -688,7 +686,7 @@ export function buildChurchWorld(scene, mats) {
     subtitle: "基督教銘恩堂粉嶺堂",
     isCta: true,
     anchor: [-1.88, 1.28, -0.45],
-    meshes: [doorGlass, doorFrameTop, doorFrameBot, doorHandle],
+    meshes: [doorGlass, doorFrameBot, doorHandle],
     action: { type: "enter-church" }
   });
 

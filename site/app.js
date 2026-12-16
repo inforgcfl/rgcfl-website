@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r14";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r15";
 
 const state = {
   core: null,
