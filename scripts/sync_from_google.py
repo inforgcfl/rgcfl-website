@@ -142,27 +142,52 @@ def main() -> int:
     extra_devotionals = []
     urgent_notice = {"enabled": False, "badge": "特別通告", "text": ""}
 
-    # 1. 每週程序表
+    # 1. 每週程序表（由 2027-01-01 起生效，只保留最近一個月／31 日，到期自動下架並刪除 PDF）
+    hk_today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+    bulletin_min_date = datetime.date(2027, 1, 1)
+    bulletin_cutoff = hk_today - datetime.timedelta(days=31)
+    active_bulletin_pdfs: set[str] = set()
     try:
         for idx, row in enumerate(fetch_sheet_tab_csv(sheet_id, "每週程序表")):
             title = row.get("標題") or row.get("程序表名稱") or ""
-            date_str = row.get("發佈日期") or row.get("日期") or ""
+            date_str = normalize_date_str(row.get("發佈日期") or row.get("日期") or "")
             drive_link = row.get("Google Drive PDF 連結") or row.get("PDF連結") or ""
             if not title or "（範例" in title or "（範例" in date_str:
                 continue
+            try:
+                b_date = datetime.date.fromisoformat(date_str)
+            except ValueError:
+                print(f"[info] Bulletin skipped (invalid/missing date '{date_str}'): {title}")
+                continue
+            if b_date < bulletin_min_date:
+                print(f"[info] Bulletin skipped (before 2027-01-01): {date_str} {title}")
+                continue
+            if b_date < bulletin_cutoff:
+                print(f"[info] Bulletin auto-expired (>31 days old): {date_str} {title}")
+                continue
             local_pdf = download_drive_asset(drive_link, default_ext=".pdf")
+            if local_pdf.startswith("./uploads/google-sync/"):
+                active_bulletin_pdfs.add(Path(local_pdf).name)
             extra_bulletins.append(
                 {
                     "id": f"gs-bul-{idx + 1}-{date_str}",
                     "title": title,
                     "date": date_str,
-                    "year": date_str[:4] if len(date_str) >= 4 else str(datetime.date.today().year),
+                    "year": date_str[:4],
                     "pdf": local_pdf,
                     "images": [],
                 }
             )
+        extra_bulletins.sort(key=lambda b: b["date"], reverse=True)
     except Exception as exc:
         print(f"[warn] Tab 每週程序表 skipped: {exc}")
+
+    # Auto-delete expired or unreferenced bulletin PDFs from site/uploads/google-sync/
+    if SYNC_MEDIA_DIR.exists():
+        for pdf_file in SYNC_MEDIA_DIR.glob("*.pdf"):
+            if pdf_file.name not in active_bulletin_pdfs:
+                pdf_file.unlink()
+                print(f"[cleanup] Removed expired bulletin PDF: {pdf_file.name}")
 
     # 2. 最新消息
     try:

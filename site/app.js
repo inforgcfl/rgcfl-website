@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r24";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r25";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -241,6 +241,13 @@ async function loadData() {
       const seen = new Set(state.bulletins.map((b) => b.title + "|" + b.date));
       state.bulletins = live.extraBulletins.filter((b) => !seen.has(b.title + "|" + b.date)).concat(state.bulletins);
     }
+    // Enforce 2027+ & 1-month (31 days) retention client-side as well
+    const cutoffMs = Date.now() - 31 * 86400000;
+    state.bulletins = state.bulletins.filter((b) => {
+      if (!b || !b.date || b.date < "2027-01-01") return false;
+      const t = Date.parse(b.date + "T23:59:59+08:00");
+      return !Number.isNaN(t) && t >= cutoffMs;
+    });
     if (Array.isArray(live.extraNews) && live.extraNews.length) {
       state.core.news = live.extraNews.concat(state.core.news);
     }
@@ -383,41 +390,54 @@ async function renderDrawerContent() {
     const sub = state.bulletinSubtab;
     let content = "";
     if (sub === "pdf") {
-      const years = Array.from(new Set(state.bulletins.map((b) => b.year).filter(Boolean))).sort().reverse();
-      const filtered = state.bulletins.filter((b) => state.selectedBulletinYear === "all" || b.year === state.selectedBulletinYear);
-      const activeB = filtered.find((b) => String(b.id) === String(state.selectedBulletinId)) || filtered[0];
-      content = `
-        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem;">
-          <button type="button" class="chip chip--oak ${state.selectedBulletinYear === "all" ? "is-active" : ""}" data-byear="all">全部（${state.bulletins.length}）</button>
-          ${years.map((y) => `<button type="button" class="chip chip--oak tabular ${state.selectedBulletinYear === y ? "is-active" : ""}" data-byear="${esc(y)}">${esc(y)} 年</button>`).join("")}
-        </div>
-        <div class="bulletin-layout">
-          <div class="bulletin-list">
-            ${filtered.map((b) => `
-              <button type="button" class="bulletin-item ${activeB && String(activeB.id) === String(b.id) ? "is-active" : ""}" data-bid="${esc(b.id)}">
-                <span style="font-weight:600;">${esc(b.title)}</span>
-                <span class="card__date tabular">${esc(b.date)}</span>
-              </button>`).join("")}
-          </div>
-          <div class="bulletin-viewer">
-            ${activeB ? `
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;">
-                <div>
-                  <h3 style="margin-bottom:0.1rem;">${esc(activeB.title)}</h3>
-                  <span class="card__date tabular">發佈日期：${esc(activeB.date)}</span>
-                </div>
-                ${activeB.pdf ? `<a href="${esc(activeB.pdf)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">全螢幕打開 / 下載 PDF</a>` : ""}
-              </div>
-              ${activeB.pdf ? `
-                <object class="pdf-frame" data="${esc(activeB.pdf)}" type="application/pdf" aria-label="${esc(activeB.title)}">
-                  <div style="padding:2rem;text-align:center;">
-                    <p>請點擊下方按鈕直接全螢幕閱讀程序表 PDF：</p>
-                    <a href="${esc(activeB.pdf)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">打開 ${esc(activeB.title)}</a>
+      if (!state.bulletins.length) {
+        content = `
+          <div class="giving-card" style="text-align:center;padding:2rem 1.5rem;">
+            <h3 style="margin-bottom:0.5rem;">每週崇拜程序表（保留最近一個月）</h3>
+            <p style="color:var(--ink-secondary);max-width:460px;margin:0 auto 1.2rem;line-height:1.75;">
+              本堂將於 <strong>2027 年 1 月第一個主日</strong>起陸續上載最新主日崇拜程序表。為保障會眾私隱，網站只保留最近一個月之程序表並會到期自動下架。
+            </p>
+            <button type="button" class="btn btn--oak" data-btab="schedule">查看各堂崇拜時間</button>
+          </div>`;
+      } else {
+        const years = Array.from(new Set(state.bulletins.map((b) => b.year).filter(Boolean))).sort().reverse();
+        const filtered = state.bulletins.filter((b) => state.selectedBulletinYear === "all" || b.year === state.selectedBulletinYear);
+        const activeB = filtered.find((b) => String(b.id) === String(state.selectedBulletinId)) || filtered[0];
+        content = `
+          <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 0.85rem;">為保障會眾私隱，網頁只保留最近一個月之崇拜程序表並會到期自動下架。</p>
+          ${years.length > 1 ? `
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem;">
+              <button type="button" class="chip chip--oak ${state.selectedBulletinYear === "all" ? "is-active" : ""}" data-byear="all">全部（${state.bulletins.length}）</button>
+              ${years.map((y) => `<button type="button" class="chip chip--oak tabular ${state.selectedBulletinYear === y ? "is-active" : ""}" data-byear="${esc(y)}">${esc(y)} 年</button>`).join("")}
+            </div>` : ""}
+          <div class="bulletin-layout">
+            <div class="bulletin-list">
+              ${filtered.map((b) => `
+                <button type="button" class="bulletin-item ${activeB && String(activeB.id) === String(b.id) ? "is-active" : ""}" data-bid="${esc(b.id)}">
+                  <span style="font-weight:600;">${esc(b.title)}</span>
+                  <span class="card__date tabular">${esc(b.date)}</span>
+                </button>`).join("")}
+            </div>
+            <div class="bulletin-viewer">
+              ${activeB ? `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;">
+                  <div>
+                    <h3 style="margin-bottom:0.1rem;">${esc(activeB.title)}</h3>
+                    <span class="card__date tabular">發佈日期：${esc(activeB.date)}</span>
                   </div>
-                </object>` : `<p>此期無 PDF 附檔。</p>`}
-            ` : "<p>沒有程序表。</p>"}
-          </div>
-        </div>`;
+                  ${activeB.pdf ? `<a href="${esc(activeB.pdf)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">全螢幕打開 / 下載 PDF</a>` : ""}
+                </div>
+                ${activeB.pdf ? `
+                  <object class="pdf-frame" data="${esc(activeB.pdf)}" type="application/pdf" aria-label="${esc(activeB.title)}">
+                    <div style="padding:2rem;text-align:center;">
+                      <p>請點擊下方按鈕直接全螢幕閱讀程序表 PDF：</p>
+                      <a href="${esc(activeB.pdf)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">打開 ${esc(activeB.title)}</a>
+                    </div>
+                  </object>` : `<p>此期無 PDF 附檔。</p>`}
+              ` : "<p>沒有程序表。</p>"}
+            </div>
+          </div>`;
+      }
     } else if (sub === "schedule") {
       content = `
         <div class="worship-grid" style="margin-bottom:1.25rem;">
