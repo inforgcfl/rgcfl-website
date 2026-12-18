@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r44";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r44";
+import { createMaterials } from "./materials3d.js?v=20261219r45";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r45";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -27,9 +27,9 @@ export const STATIONS = [
     index: 1,
     name: "接待處 · 銘恩園服務中心",
     hint: "左右輕移視角，點擊發光呼吸點查看並進入各項資訊，或點擊「進入禮堂」",
-    pos: new THREE.Vector3(0.12, 1.62, 0.25),
+    pos: new THREE.Vector3(0.22, 1.62, -0.32),
     look: new THREE.Vector3(0.35, 1.48, -5.2),
-    mobilePos: new THREE.Vector3(0.38, 1.64, -0.22),
+    mobilePos: new THREE.Vector3(0.38, 1.64, -0.32),
     mobileLook: new THREE.Vector3(0.35, 1.46, -5.2)
   },
   {
@@ -191,7 +191,7 @@ export class ChurchScene3D {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0xEDE4D5);
-    this.scene.fog = new THREE.FogExp2(0xEDE4D5, 0.0085);
+    this.scene.fog = null;
 
     this.camera = new THREE.PerspectiveCamera(54, w / h, 0.1, 60);
     this._syncFovForAspect(w / h);

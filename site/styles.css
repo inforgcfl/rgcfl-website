@@ -144,50 +144,94 @@ p {
   cursor: pointer;
 }
 
-/* Warm Golden Heavenly Glory Shine Overlay when pushing open the front door */
+/* Dramatic Golden Heavenly "榮光" Glory Shine Overlay when pushing open the front door */
 .glory-shine {
   position: fixed;
   inset: 0;
   z-index: 35;
   pointer-events: none;
   opacity: 0;
+  overflow: hidden;
+}
+
+.glory-shine::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
   background:
-    radial-gradient(circle at 50% 34%, rgba(255, 240, 186, 0.78) 0%, rgba(255, 214, 118, 0.44) 24%, rgba(242, 184, 78, 0.14) 50%, rgba(255, 248, 232, 0) 74%),
-    conic-gradient(from 0deg at 50% 34%,
-      rgba(255, 232, 160, 0) 0deg,
-      rgba(255, 224, 134, 0.24) 18deg,
-      rgba(255, 232, 160, 0) 40deg,
-      rgba(255, 224, 134, 0.2) 75deg,
-      rgba(255, 232, 160, 0) 110deg,
-      rgba(255, 224, 134, 0.22) 150deg,
-      rgba(255, 232, 160, 0) 195deg,
-      rgba(255, 224, 134, 0.2) 245deg,
-      rgba(255, 232, 160, 0) 290deg,
-      rgba(255, 224, 134, 0.24) 330deg,
-      rgba(255, 232, 160, 0) 360deg);
+    conic-gradient(from 0deg at 50% 38%,
+      rgba(255, 228, 128, 0) 0deg,
+      rgba(255, 238, 165, 0.52) 10deg,
+      rgba(255, 212, 92, 0) 24deg,
+      rgba(255, 245, 196, 0.44) 48deg,
+      rgba(255, 212, 92, 0) 64deg,
+      rgba(255, 236, 152, 0.56) 92deg,
+      rgba(255, 212, 92, 0) 110deg,
+      rgba(255, 244, 188, 0.46) 142deg,
+      rgba(255, 212, 92, 0) 162deg,
+      rgba(255, 234, 148, 0.54) 196deg,
+      rgba(255, 212, 92, 0) 216deg,
+      rgba(255, 244, 192, 0.46) 248deg,
+      rgba(255, 212, 92, 0) 268deg,
+      rgba(255, 234, 144, 0.54) 304deg,
+      rgba(255, 212, 92, 0) 324deg,
+      rgba(255, 242, 180, 0.48) 346deg,
+      rgba(255, 228, 128, 0) 360deg);
+  mix-blend-mode: screen;
+  filter: blur(4px);
+}
+
+.glory-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 38%,
+      rgba(255, 254, 242, 0.98) 0%,
+      rgba(255, 236, 158, 0.88) 18%,
+      rgba(248, 198, 72, 0.52) 40%,
+      rgba(218, 152, 36, 0.16) 64%,
+      rgba(255, 244, 210, 0) 84%);
   mix-blend-mode: screen;
 }
 
 .glory-shine.is-shining {
-  animation: gloryBloom 1.25s cubic-bezier(0.22, 0.9, 0.32, 1) forwards;
+  animation: gloryBloom 2.75s cubic-bezier(0.22, 0.85, 0.3, 1) forwards;
+}
+
+.glory-shine.is-shining::before {
+  animation: gloryRaysSpin 2.75s ease-out forwards;
 }
 
 @keyframes gloryBloom {
   0% {
     opacity: 0;
-    transform: scale(0.88);
+    transform: scale(0.84);
   }
-  24% {
-    opacity: 0.72;
+  18% {
+    opacity: 1;
     transform: scale(1.02);
   }
-  55% {
-    opacity: 0.36;
+  58% {
+    opacity: 0.92;
     transform: scale(1.06);
+  }
+  78% {
+    opacity: 0.48;
+    transform: scale(1.1);
   }
   100% {
     opacity: 0;
-    transform: scale(1.12);
+    transform: scale(1.16);
+  }
+}
+
+@keyframes gloryRaysSpin {
+  0% {
+    transform: rotate(-8deg) scale(0.92);
+  }
+  100% {
+    transform: rotate(16deg) scale(1.12);
   }
 }
 
