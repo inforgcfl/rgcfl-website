@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r50";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r50";
+import { createMaterials } from "./materials3d.js?v=20261219r51";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r51";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -27,10 +27,10 @@ export const STATIONS = [
     index: 1,
     name: "接待處 · 銘恩園服務中心",
     hint: "左右輕移視角，點擊發光呼吸點查看並進入各項資訊，或點擊「進入禮堂」",
-    pos: new THREE.Vector3(0.22, 1.62, -0.32),
-    look: new THREE.Vector3(0.35, 1.48, -5.2),
-    mobilePos: new THREE.Vector3(0.38, 1.64, -0.32),
-    mobileLook: new THREE.Vector3(0.35, 1.46, -5.2)
+    pos: new THREE.Vector3(-0.28, 1.60, -0.36),
+    look: new THREE.Vector3(-0.28, 1.48, -6.5),
+    mobilePos: new THREE.Vector3(-0.22, 1.62, -0.34),
+    mobileLook: new THREE.Vector3(-0.28, 1.48, -6.5)
   },
   {
     index: 2,
@@ -70,14 +70,14 @@ function buildTransitionCurves(fromIdx, toIdx) {
     return {
       posCurve: new THREE.CatmullRomCurve3([
         fromPos,
-        new THREE.Vector3(-1.82, 1.58, 1.35),
-        new THREE.Vector3(-1.82, 1.58, -0.55),
+        new THREE.Vector3(-1.82, 1.58, 1.45),
+        new THREE.Vector3(-1.62, 1.59, -0.22),
         toPos
       ]),
       lookCurve: new THREE.CatmullRomCurve3([
         fromLook,
-        new THREE.Vector3(-1.82, 1.48, -2.2),
-        new THREE.Vector3(0.2, 1.45, -4.6),
+        new THREE.Vector3(-1.35, 1.48, -2.5),
+        new THREE.Vector3(-0.45, 1.48, -5.8),
         toLook
       ])
     };
@@ -600,6 +600,8 @@ export class ChurchScene3D {
     this.transitionStart = performance.now();
     this.entranceDoorDelayUntil = (fromIdx === 0 && clamped === 1) ? this.transitionStart + 460 : 0;
     this.isTransitioning = true;
+    this.pointerYaw = 0;
+    this.pointerPitch = 0;
     this.targetYaw = 0;
     this.targetPitch = 0;
     this.velYaw = 0;
@@ -707,7 +709,7 @@ export class ChurchScene3D {
         }
         this.dragStartX = e.clientX;
         this.dragStartY = e.clientY;
-      } else if (e.pointerType === "mouse") {
+      } else if (e.pointerType === "mouse" && !this.isTransitioning) {
         // Smooth desktop mouse look — wider pan in Reception so both left Center Board & right TV are effortlessly clickable without dragging!
         const hoverSpan = this.currentStation === 1 ? 0.44 : 0.24;
         this.targetYaw = -nx * hoverSpan;
@@ -852,6 +854,10 @@ export class ChurchScene3D {
       this.activeCurves.lookCurve.getPointAt(t, this.camLook);
       if (rawT >= 1) {
         this.isTransitioning = false;
+        this.pointerYaw = 0;
+        this.pointerPitch = 0;
+        this.targetYaw = 0;
+        this.targetPitch = 0;
         const guideId = STATION_GUIDE_HOTSPOTS[this.currentStation];
         if (guideId) {
           this.openPinOrb(guideId);
