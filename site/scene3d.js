@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261218r29";
-import { buildChurchWorld } from "./rooms3d.js?v=20261218r29";
+import { createMaterials } from "./materials3d.js?v=20261218r37";
+import { buildChurchWorld } from "./rooms3d.js?v=20261218r37";
 
 function isPortraitView() {
   return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
@@ -19,7 +19,7 @@ export const STATIONS = [
   {
     index: 1,
     name: "接待處 · 銘恩園服務中心",
-    hint: "左右輕移視角，點擊中心活動報告板、社工、程序表、奉獻箱、最新消息或「進入禮堂」",
+    hint: "左右輕移視角，點擊發光呼吸點查看並進入各項資訊，或點擊「進入禮堂」",
     pos: new THREE.Vector3(0.12, 1.62, 0.25),
     look: new THREE.Vector3(0.35, 1.48, -5.2),
     mobilePos: new THREE.Vector3(0.38, 1.64, -0.22),
@@ -28,7 +28,7 @@ export const STATIONS = [
   {
     index: 2,
     name: "L304 禮堂",
-    hint: "左右輕移視角，點擊查閱講道與靈修、年度主題直播或原創詩歌",
+    hint: "點擊發光呼吸點查看講道與靈修、年度主題直播或原創詩歌",
     pos: new THREE.Vector3(2.45, 1.68, -11.08),
     look: new THREE.Vector3(-3.85, 2.05, -11.08),
     mobilePos: new THREE.Vector3(4.55, 1.72, -11.12),
@@ -37,7 +37,7 @@ export const STATIONS = [
   {
     index: 3,
     name: "多功能活動室 · 教會圖書館",
-    hint: "點擊查閱學習資源、各團契及小組、主內連結或認識粉嶺堂",
+    hint: "點擊發光呼吸點查看學習資源、團契小組、預約場地、主內連結或認識教會",
     pos: new THREE.Vector3(13.25, 1.64, -11.45),
     look: new THREE.Vector3(18.5, 1.44, -10.65),
     mobilePos: new THREE.Vector3(12.22, 1.72, -11.35),
@@ -238,29 +238,107 @@ export class ChurchScene3D {
   _buildDomPins() {
     this.hotspotsLayer.innerHTML = "";
     this.pinElements = new Map();
-    const waSvg = `<svg class="wa-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 13.99c-.25.7-1.44 1.34-1.99 1.42-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/></svg>`;
+    const waSvg = `<svg class="wa-orb-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 13.99c-.25.7-1.44 1.34-1.99 1.42-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/></svg>`;
+    const eyeOpenSvg = `<svg class="orb-eye orb-eye--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>`;
+    const eyeClosedSvg = `<svg class="orb-eye orb-eye--closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 12c2.2 3.4 5.2 5 9 5s6.8-1.6 9-5"/><path d="M7.5 16l-1.2 2.4M12 17v2.8M16.5 16l1.2 2.4"/></svg>`;
+
     for (const hs of this.hotspots) {
       if (hs.hiddenPin) continue;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      let cls = "hotspot-pin";
-      if (hs.isCta) cls += " hotspot-pin--cta";
-      if (hs.isWhatsApp) cls += " hotspot-pin--wa";
-      btn.className = cls;
-      btn.dataset.hotspotId = hs.id;
-      if (hs.isWhatsApp) {
-        btn.innerHTML = `${waSvg}<span class="hotspot-main">${hs.title}</span>`;
-        btn.title = `WhatsApp 聯絡${hs.title}`;
-      } else {
+
+      // Keep main doorway CTAs ("推門進入" / "進入禮堂") as clear navy pills
+      if (hs.isCta) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hotspot-pin hotspot-pin--cta";
+        btn.dataset.hotspotId = hs.id;
         const subHtml = hs.subtitle ? `<span class="hotspot-sub">${hs.subtitle}</span>` : "";
         btn.innerHTML = `<span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-text"><span class="hotspot-main">${hs.title}</span>${subHtml}</span>`;
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.closeAllPinOrbs();
+          this.triggerHotspot(hs.id);
+        });
+        this.hotspotsLayer.appendChild(btn);
+        this.pinElements.set(hs.id, btn);
+        continue;
       }
-      btn.addEventListener("click", (e) => {
+
+      // All info & WhatsApp hotspots: glowing breathing dot -> click to open eye & bubble -> click bubble to enter, or click eye to blink shut!
+      const wrap = document.createElement("div");
+      wrap.className = "hotspot-orb-wrap";
+      wrap.dataset.hotspotId = hs.id;
+
+      const orb = document.createElement("button");
+      orb.type = "button";
+      orb.className = hs.isWhatsApp ? "hotspot-orb is-wa" : "hotspot-orb";
+      orb.setAttribute("aria-label", `查看：${hs.title}`);
+      orb.setAttribute("aria-expanded", "false");
+      orb.title = hs.isWhatsApp ? `點擊查看 WhatsApp 聯絡${hs.title}` : `點擊查看：${hs.title}`;
+      orb.innerHTML = `${hs.isWhatsApp ? waSvg : ""}${eyeOpenSvg}${eyeClosedSvg}`;
+
+      const bubble = document.createElement("button");
+      bubble.type = "button";
+      bubble.className = hs.isWhatsApp ? "hotspot-orb-bubble is-wa" : "hotspot-orb-bubble";
+      if (hs.isWhatsApp) {
+        bubble.innerHTML = `<span class="hotspot-text"><span class="hotspot-main">${hs.title} WhatsApp</span></span><span class="orb-bubble-arrow" aria-hidden="true">➔</span>`;
+      } else {
+        const subHtml = hs.subtitle ? `<span class="hotspot-sub">${hs.subtitle}</span>` : "";
+        bubble.innerHTML = `<span class="hotspot-text"><span class="hotspot-main">${hs.title}</span>${subHtml}</span><span class="orb-bubble-arrow" aria-hidden="true">➔</span>`;
+      }
+
+      orb.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (wrap.classList.contains("is-open")) {
+          this._blinkCloseOrb(wrap);
+        } else {
+          this.openPinOrb(hs.id);
+        }
+      });
+
+      bubble.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this._blinkCloseOrb(wrap);
         this.triggerHotspot(hs.id);
       });
-      this.hotspotsLayer.appendChild(btn);
-      this.pinElements.set(hs.id, btn);
+
+      wrap.appendChild(orb);
+      wrap.appendChild(bubble);
+      this.hotspotsLayer.appendChild(wrap);
+      this.pinElements.set(hs.id, wrap);
+    }
+  }
+
+  _blinkCloseOrb(wrap) {
+    if (!wrap || !wrap.classList.contains("is-open")) return;
+    wrap.classList.remove("is-open");
+    wrap.classList.add("is-blinking");
+    wrap.querySelector(".hotspot-orb")?.setAttribute("aria-expanded", "false");
+    clearTimeout(wrap._blinkT);
+    wrap._blinkT = setTimeout(() => {
+      wrap.classList.remove("is-blinking");
+    }, 320);
+  }
+
+  openPinOrb(hotspotId) {
+    for (const [id, el] of this.pinElements.entries()) {
+      if (id !== hotspotId && el.classList.contains("is-open")) {
+        this._blinkCloseOrb(el);
+      }
+    }
+    const target = this.pinElements.get(hotspotId);
+    if (target && target.classList.contains("hotspot-orb-wrap")) {
+      clearTimeout(target._blinkT);
+      target.classList.remove("is-blinking");
+      target.classList.add("is-open");
+      target.querySelector(".hotspot-orb")?.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  closeAllPinOrbs() {
+    for (const el of this.pinElements.values()) {
+      if (el.classList.contains("is-open")) {
+        this._blinkCloseOrb(el);
+      }
     }
   }
 
@@ -485,6 +563,7 @@ export class ChurchScene3D {
   goToStation(targetIdx) {
     const clamped = Math.max(0, Math.min(STATIONS.length - 1, targetIdx));
     this.focusOverride = null;
+    this.closeAllPinOrbs();
     if (clamped === this.currentStation && !this.isTransitioning) return;
 
     const fromIdx = this.currentStation;
@@ -629,10 +708,19 @@ export class ChurchScene3D {
         const hid = hit.object.userData.hotspotId;
         const hs = this.hotspots.find((h) => h.id === hid);
         if (hs && hs.station === this.currentStation) {
-          this.triggerHotspot(hid);
+          const el = this.pinElements.get(hid);
+          if (el && el.classList.contains("hotspot-orb-wrap") && !el.classList.contains("is-open")) {
+            this.openPinOrb(hid);
+          } else {
+            this.closeAllPinOrbs();
+            this.triggerHotspot(hid);
+          }
           triggered = true;
           break;
         }
+      }
+      if (!triggered) {
+        this.closeAllPinOrbs();
       }
       // Double-tap empty space on mobile smoothly resets photo pan & zoom
       if (!triggered && e.pointerType === "touch") {
@@ -702,8 +790,11 @@ export class ChurchScene3D {
       const sy = (-tempV.y * 0.5 + 0.5) * h;
       // Only gently keep pins inside edges at resting center view; while panning, pins track 100% true 3D position!
       if (portrait && Math.abs(this.pointerYaw) < 0.06 && Math.abs(this.zoomOffset) < 2) {
-        const halfW = (el.offsetWidth || 92) / 2 + 6;
-        sx = Math.max(halfW, Math.min(w - halfW, sx));
+        const pad = el.classList.contains("hotspot-orb-wrap") ? 24 : (el.offsetWidth || 92) / 2 + 6;
+        sx = Math.max(pad, Math.min(w - pad, sx));
+      }
+      if (el.classList.contains("hotspot-orb-wrap")) {
+        el.classList.toggle("align-left", sx > w * 0.54);
       }
       el.style.left = `${sx.toFixed(1)}px`;
       el.style.top = `${sy.toFixed(1)}px`;

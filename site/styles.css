@@ -839,6 +839,182 @@ p {
   background: var(--brand-navy-hover);
 }
 
+/* ==========================================================================
+   Breathing Glowing Dot -> Open Eye + Glide Bubble Hotspots (Desktop & Mobile)
+   ========================================================================== */
+@keyframes orbBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 4px rgba(211, 121, 92, 0.32), 0 0 14px rgba(231, 169, 75, 0.72);
+  }
+  50% {
+    transform: scale(1.16);
+    box-shadow: 0 0 0 10px rgba(211, 121, 92, 0.14), 0 0 22px rgba(231, 169, 75, 0.92);
+  }
+}
+
+@keyframes orbBreatheWa {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 5px rgba(27, 135, 75, 0.34), 0 0 16px rgba(27, 135, 75, 0.74);
+  }
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 11px rgba(27, 135, 75, 0.14), 0 0 24px rgba(27, 135, 75, 0.92);
+  }
+}
+
+.hotspot-orb-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  z-index: 22;
+  transition: opacity 0.25s ease;
+}
+
+.hotspot-orb-wrap.is-open {
+  z-index: 36;
+}
+
+.hotspot-orb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 252, 246, 0.96);
+  background: radial-gradient(circle at 35% 35%, #FFE3A3 0%, #D98A2B 68%, #9E4F36 100%);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #FFFFFF;
+  animation: orbBreathe 2.3s ease-in-out infinite;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.22s ease,
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.hotspot-orb.is-wa {
+  width: 34px;
+  height: 34px;
+  background: radial-gradient(circle at 35% 35%, #4BDD8B 0%, #1B874B 72%, #136136 100%);
+  animation: orbBreatheWa 2.3s ease-in-out infinite;
+}
+
+.wa-orb-logo {
+  width: 19px;
+  height: 19px;
+  fill: #FFFFFF;
+  display: block;
+}
+
+.orb-eye {
+  width: 20px;
+  height: 20px;
+  display: none;
+}
+
+.hotspot-orb-wrap.is-open .hotspot-orb,
+.hotspot-orb-wrap.is-blinking .hotspot-orb {
+  width: 36px;
+  height: 36px;
+  animation: none;
+  background: #FCF9F4;
+  border-color: var(--oak-deep);
+  color: var(--oak-deep);
+  box-shadow: 0 6px 18px rgba(45, 22, 12, 0.26);
+}
+
+.hotspot-orb-wrap.is-open .hotspot-orb.is-wa,
+.hotspot-orb-wrap.is-blinking .hotspot-orb.is-wa {
+  border-color: #1B874B;
+  color: #1B874B;
+}
+
+.hotspot-orb-wrap.is-open .wa-orb-logo,
+.hotspot-orb-wrap.is-blinking .wa-orb-logo {
+  display: none;
+}
+
+.hotspot-orb-wrap.is-open .orb-eye--open,
+.hotspot-orb-wrap.is-blinking .orb-eye--closed {
+  display: block;
+}
+
+.hotspot-orb-bubble {
+  position: absolute;
+  left: calc(100% + 9px);
+  top: 50%;
+  transform: translateY(-50%) scale(0.84) translateX(-8px);
+  opacity: 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(252, 249, 244, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink-primary);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 0.42rem 0.86rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(32, 18, 12, 0.22);
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.hotspot-orb-wrap.align-left .hotspot-orb-bubble {
+  left: auto;
+  right: calc(100% + 9px);
+  transform: translateY(-50%) scale(0.84) translateX(8px);
+}
+
+.hotspot-orb-wrap.is-open .hotspot-orb-bubble {
+  opacity: 1;
+  transform: translateY(-50%) scale(1) translateX(0);
+  pointer-events: auto;
+}
+
+.hotspot-orb-bubble:hover {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #FFFFFF;
+}
+
+.hotspot-orb-bubble:hover .hotspot-sub,
+.hotspot-orb-bubble:hover .orb-bubble-arrow {
+  color: #FFDDD3;
+}
+
+.hotspot-orb-bubble.is-wa {
+  background: #1B874B;
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+}
+
+.hotspot-orb-bubble.is-wa:hover {
+  background: #146939;
+  border-color: #FFFFFF;
+}
+
+.hotspot-orb-bubble.is-wa .orb-bubble-arrow {
+  color: #FFFFFF;
+}
+
+.orb-bubble-arrow {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--oak-deep);
+}
+
 .hotspot-pin--wa {
   background: #1B874B;
   border-color: rgba(255, 255, 255, 0.72);
