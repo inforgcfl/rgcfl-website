@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r46";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r46";
+import { createMaterials } from "./materials3d.js?v=20261219r47";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r47";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -206,7 +206,9 @@ export class ChurchScene3D {
     this.renderer.setSize(w, h);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 0.98;
+    this.baseExposure = 0.98;
+    this.gloryStart = 0;
+    this.renderer.toneMappingExposure = this.baseExposure;
     this.renderer.shadowMap.enabled = !isMobile;
     if (!isMobile) {
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -600,9 +602,12 @@ export class ChurchScene3D {
     this.doorState.frosted = clamped >= 2 || fromIdx >= 2 ? 1 : 0;
     this.doorState.partition = clamped >= 3 || fromIdx >= 3 ? 1 : 0;
 
-    // Warm golden "榮光" glory shine when pushing open the front door into Reception
-    if (fromIdx === 0 && clamped === 1 && typeof window.triggerGloryShine === "function") {
-      window.triggerGloryShine();
+    // Cinematic 3D camera exposure surge + eye-adaptation bloom when pushing open the front door
+    if (fromIdx === 0 && clamped === 1) {
+      this.gloryStart = performance.now();
+      if (typeof window.triggerGloryShine === "function") {
+        window.triggerGloryShine();
+      }
     }
 
     // Entering Reception always starts the right-hand TV on Slide 0 (2027 Annual Theme) first
@@ -893,6 +898,29 @@ export class ChurchScene3D {
     if (this.wavingArmPivot) {
       this.wavingArmPivot.rotation.z = Math.sin(now * 0.0042) * 0.28 + 0.12;
     }
+
+    // Cinematic 3D exposure surge -> eye adaptation when stepping through the front door
+    if (this.gloryStart > 0) {
+      const elapsed = (now - this.gloryStart) / 1000;
+      let k = 0;
+      if (elapsed < 0.55) {
+        const u = elapsed / 0.55;
+        k = u * u * (3 - 2 * u); // smooth rise into radiant light
+      } else if (elapsed < 1.25) {
+        const u = (elapsed - 0.55) / 0.70;
+        k = 1.0 - 0.14 * u; // luminous hold while crossing threshold
+      } else if (elapsed < 2.85) {
+        const u = (elapsed - 1.25) / 1.60;
+        k = 0.86 * Math.pow(1 - u, 2.2); // natural eye-adaptation recovery
+      } else {
+        this.gloryStart = 0;
+        k = 0;
+      }
+      this.renderer.toneMappingExposure = this.baseExposure + 1.48 * k;
+    } else if (this.renderer.toneMappingExposure !== this.baseExposure) {
+      this.renderer.toneMappingExposure = this.baseExposure;
+    }
+
     this.renderer.render(this.scene, this.camera);
     this._updateProjectedPins();
     if (this.onFrameTick) this.onFrameTick();
