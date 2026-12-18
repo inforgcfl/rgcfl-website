@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r35";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r36";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -359,6 +359,8 @@ function openDrawer(view, locationLabel, opts = {}) {
   if (locTag && locationLabel) locTag.textContent = locationLabel;
   backdrop.classList.add("is-open");
   backdrop.setAttribute("aria-hidden", "false");
+  const body = document.getElementById("drawer-body");
+  if (body) body.scrollTop = 0;
   renderDrawerContent();
 }
 
@@ -374,6 +376,8 @@ function closeDrawer() {
 async function renderDrawerContent() {
   const body = document.getElementById("drawer-body");
   if (!body || !state.core) return;
+  body.scrollTop = 0;
+  requestAnimationFrame(() => { body.scrollTop = 0; });
   const c = state.core;
   const v = state.drawerView;
   const backBar = renderDrawerBackBar();
