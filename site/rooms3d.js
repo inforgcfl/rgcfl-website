@@ -1065,13 +1065,14 @@ export function buildChurchWorld(scene, mats) {
   crossLight.position.set(-3.72, 3.02, -10.02);
   root.add(crossLight);
 
-  // Clean 2-line Sanctuary Hotspots — placed to the RIGHT of the centered pulpit so mic & Bible stay 100% visible!
+  // Clean 2-line Sanctuary Hotspots — dot centered right on the wooden pulpit front face!
   registerHotspot({
     id: "sanctuary-pulpit-cross",
     station: 2,
     title: "講道與靈修",
     subtitle: "崇拜講道 · 釋經靈修",
-    anchor: [-2.88, 1.56, -12.18],
+    anchor: [-2.62, 1.06, -11.08],
+    mobileAnchor: [-2.62, 1.06, -11.08],
     camFocus: { pos: [0.55, 1.65, -11.08], look: [-3.3, 1.9, -11.08] },
     meshes: [pulpitBody, pulpitTop, bible, crossV, crossH, crossGlowV, crossGlowH],
     action: { type: "drawer", view: "pastoral", location: "牧聲道 · 講道與靈修" }
@@ -1088,8 +1089,8 @@ export function buildChurchWorld(scene, mats) {
     station: 2,
     title: "年度主題",
     subtitle: "主日午堂直播",
-    anchor: [-4.0, 2.74, -13.24],
-    mobileAnchor: [-4.0, 3.74, -11.72],
+    anchor: [-4.02, 3.46, -11.72],
+    mobileAnchor: [-4.02, 3.46, -11.72],
     camFocus: { pos: [0.85, 1.72, -11.6], look: [-4.0, 2.74, -11.72] },
     meshes: [wallProj],
     action: { type: "drawer", view: "theme-live", location: "年度主題與主日午堂直播" }
@@ -1103,8 +1104,8 @@ export function buildChurchWorld(scene, mats) {
     station: 2,
     title: "原創詩歌",
     subtitle: "試聽 · 歌詞 · 琴譜",
-    anchor: [-1.42, 1.42, -13.08],
-    mobileAnchor: [-1.42, 1.02, -12.95],
+    anchor: [-1.42, 0.62, -12.84],
+    mobileAnchor: [-1.42, 0.62, -12.84],
     camFocus: { pos: [0.55, 1.52, -11.55], look: [-1.42, 0.84, -13.06] },
     meshes: [...pianoMeshes, ...drumMeshes],
     action: { type: "drawer", view: "hymns", location: "粉嶺堂原創詩歌" }
@@ -1298,14 +1299,14 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "links", location: "主內連結" }
   });
 
-  // "學習資源 / 課程系列 · 圖書館借閱"
+  // "學習資源 / 課程系列 · 圖書館借閱" — dot placed cleanly above the books on the dark walnut cabinet for high visibility!
   registerHotspot({
     id: "library-courses-books",
     station: 3,
     title: "學習資源",
     subtitle: "課程系列 · 圖書館借閱",
-    anchor: [16.5, 1.52, -9.15],
-    mobileAnchor: [16.9, 1.50, -9.25],
+    anchor: [16.5, 1.98, -9.15],
+    mobileAnchor: [16.5, 1.98, -9.15],
     camFocus: { pos: [14.3, 1.62, -11.3], look: [17.4, 1.45, -9.2] },
     meshes: [libLower, libMiddleBack, ...book3DMeshes],
     action: { type: "drawer", view: "courses", location: "學習資源" }
