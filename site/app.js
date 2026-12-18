@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r27";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r28";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -379,59 +379,102 @@ async function renderDrawerContent() {
   if (v === "sitemap") {
     body.innerHTML = `
       <h2 id="drawer-title">網頁地圖 · 快速導覽</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:0.8rem;">點擊以下任何一個項目，即可直接跳轉到對應教會空間並打開相關資料，無須逐個空間尋找：</p>
+      <p style="color:var(--ink-secondary);margin-bottom:0.4rem;">熟客會友可一按直達常用功能；新朋友可按以下教會實景空間探索並跳轉至 3D 場景：</p>
+
+      <h3 style="font-size:1.05rem;color:var(--oak-deep);margin:1.1rem 0 0.2rem;">常用捷徑（一按直達）</h3>
+      <div class="quick-shortcuts-grid">
+        <button type="button" class="quick-tile quick-tile--primary" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="pdf" data-sitemap-loc="崇拜程序表及聚會時間">
+          <svg class="quick-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>崇拜程序表</span>
+        </button>
+        <button type="button" class="quick-tile" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="schedule" data-sitemap-loc="崇拜程序表及聚會時間">
+          <svg class="quick-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>各堂崇拜時間</span>
+        </button>
+        <button type="button" class="quick-tile" data-sitemap-station="1" data-sitemap-view="giving" data-sitemap-loc="奉獻方法">
+          <svg class="quick-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>奉獻方法</span>
+        </button>
+        <button type="button" class="quick-tile" data-sitemap-station="1" data-sitemap-view="news" data-sitemap-loc="最新消息及活動報名">
+          <svg class="quick-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>教會最新消息</span>
+        </button>
+        <button type="button" class="quick-tile" data-sitemap-station="2" data-sitemap-view="pastoral" data-sitemap-subtab="sermons" data-sitemap-loc="牧聲道 · 講道與靈修">
+          <svg class="quick-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>講道與靈修</span>
+        </button>
+        <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="quick-tile quick-tile--wa">
+          <span class="quick-tile__icon" style="display:inline-flex;align-items:center;justify-content:center;">${WA_ICON_SVG}</span>
+          <span>聯絡教會幹事</span>
+        </a>
+      </div>
+
+      <h3 style="font-size:1.05rem;color:var(--oak-deep);margin:0.4rem 0 0.2rem;">教會四大空間實景導覽</h3>
       <div class="sitemap-grid">
         <section class="sitemap-card">
-          <div class="sitemap-card__head">
-            <h3 style="margin:0;font-size:1.08rem;">正門（祥華商場 L304）</h3>
-            <button type="button" class="btn btn--subtle" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.8rem;" data-sitemap-station="0">前往空間</button>
-          </div>
-          <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0;">商場玻璃門面及五堂崇拜時間橫額</p>
-          <div class="sitemap-links">
-            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="schedule" data-sitemap-loc="崇拜接待桌">各堂崇拜時間</button>
-          </div>
-        </section>
-
-        <section class="sitemap-card">
-          <div class="sitemap-card__head">
-            <h3 style="margin:0;font-size:1.08rem;">接待處 · 銘恩園</h3>
-            <button type="button" class="btn btn--subtle" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.8rem;" data-sitemap-station="1">前往空間</button>
-          </div>
-          <div class="sitemap-links">
-            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="center-events" data-sitemap-loc="銘恩園服務中心 · 中心活動">中心活動海報</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="mingen" data-sitemap-loc="銘恩園服務中心">銘恩園服務中心</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="news" data-sitemap-loc="最新消息及活動報名">教會最新消息</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="pdf" data-sitemap-loc="崇拜程序表及聚會時間">崇拜程序表</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="giving" data-sitemap-loc="奉獻方法">奉獻方法</button>
-            <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--wa">${WA_ICON_SVG}中心社工</a>
-            <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--wa">${WA_ICON_SVG}教會幹事</a>
+          <img src="./assets/spaces/space-entrance.jpg?v=20261216r19" alt="祥華商場 L304 正門" class="sitemap-card__thumb" data-sitemap-station="0" />
+          <div class="sitemap-card__body">
+            <div class="sitemap-card__head">
+              <h3 style="margin:0;font-size:1.12rem;">正門（祥華 L304）</h3>
+              <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.2rem 0.72rem;font-size:0.84rem;" data-sitemap-station="0">3D 查看 ↗</button>
+            </div>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0;">商場玻璃門面 · 崇拜時間橫額</p>
+            <div class="sitemap-links">
+              <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="schedule" data-sitemap-loc="崇拜程序表及聚會時間">各堂崇拜時間</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="about" data-sitemap-loc="認識教會及聯絡牧者">地址及交通</button>
+            </div>
           </div>
         </section>
 
         <section class="sitemap-card">
-          <div class="sitemap-card__head">
-            <h3 style="margin:0;font-size:1.08rem;">禮堂</h3>
-            <button type="button" class="btn btn--subtle" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.8rem;" data-sitemap-station="2">前往空間</button>
-          </div>
-          <div class="sitemap-links">
-            <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="theme-live" data-sitemap-loc="年度主題與主日午堂直播">年度主題及午堂直播</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="pastoral" data-sitemap-subtab="sermons" data-sitemap-loc="牧聲道 · 講道與靈修">崇拜講道紀錄</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="pastoral" data-sitemap-subtab="devotionals" data-sitemap-loc="牧聲道 · 講道與靈修">釋經靈修及文章</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="hymns" data-sitemap-loc="粉嶺堂原創詩歌">粉嶺堂原創詩歌</button>
+          <img src="./assets/spaces/space-reception.jpg" alt="接待處與銘恩園服務中心" class="sitemap-card__thumb" data-sitemap-station="1" />
+          <div class="sitemap-card__body">
+            <div class="sitemap-card__head">
+              <h3 style="margin:0;font-size:1.12rem;">接待處 · 銘恩園</h3>
+              <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.2rem 0.72rem;font-size:0.84rem;" data-sitemap-station="1">3D 查看 ↗</button>
+            </div>
+            <div class="sitemap-links">
+              <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="center-events" data-sitemap-loc="銘恩園服務中心 · 中心活動">中心活動海報</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="mingen" data-sitemap-loc="銘恩園服務中心">銘恩園服務中心</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="news" data-sitemap-loc="最新消息及活動報名">教會最新消息</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="pdf" data-sitemap-loc="崇拜程序表及聚會時間">崇拜程序表</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="giving" data-sitemap-loc="奉獻方法">奉獻方法</button>
+              <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--wa">${WA_ICON_SVG}中心社工</a>
+              <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--wa">${WA_ICON_SVG}教會幹事</a>
+            </div>
           </div>
         </section>
 
         <section class="sitemap-card">
-          <div class="sitemap-card__head">
-            <h3 style="margin:0;font-size:1.08rem;">活動室 · 圖書館</h3>
-            <button type="button" class="btn btn--subtle" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.8rem;" data-sitemap-station="3">前往空間</button>
+          <img src="./assets/spaces/space-sanctuary.jpg" alt="L304 禮堂" class="sitemap-card__thumb" data-sitemap-station="2" />
+          <div class="sitemap-card__body">
+            <div class="sitemap-card__head">
+              <h3 style="margin:0;font-size:1.12rem;">禮堂</h3>
+              <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.2rem 0.72rem;font-size:0.84rem;" data-sitemap-station="2">3D 查看 ↗</button>
+            </div>
+            <div class="sitemap-links">
+              <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="theme-live" data-sitemap-loc="年度主題與主日午堂直播">年度主題及午堂直播</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="pastoral" data-sitemap-subtab="sermons" data-sitemap-loc="牧聲道 · 講道與靈修">崇拜講道紀錄</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="pastoral" data-sitemap-subtab="devotionals" data-sitemap-loc="牧聲道 · 講道與靈修">釋經靈修及文章</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="hymns" data-sitemap-loc="粉嶺堂原創詩歌">粉嶺堂原創詩歌</button>
+            </div>
           </div>
-          <div class="sitemap-links">
-            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="courses" data-sitemap-loc="神學及聖經課程 · 圖書館">神學及聖經課程</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="fellowships" data-sitemap-loc="各團契及小組">各團契及小組</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="booking" data-sitemap-loc="會友預約場地">會友預約場地</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="links" data-sitemap-loc="主內連結">主內連結（姊妹堂及機構）</button>
-            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="about" data-sitemap-loc="認識教會及聯絡牧者">認識教會及牧者團隊</button>
+        </section>
+
+        <section class="sitemap-card">
+          <img src="./assets/spaces/space-library.jpg" alt="多功能活動室與教會圖書館" class="sitemap-card__thumb" data-sitemap-station="3" />
+          <div class="sitemap-card__body">
+            <div class="sitemap-card__head">
+              <h3 style="margin:0;font-size:1.12rem;">活動室 · 圖書館</h3>
+              <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.2rem 0.72rem;font-size:0.84rem;" data-sitemap-station="3">3D 查看 ↗</button>
+            </div>
+            <div class="sitemap-links">
+              <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="courses" data-sitemap-loc="神學及聖經課程 · 圖書館">神學及聖經課程</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="fellowships" data-sitemap-loc="各團契及小組">各團契及小組</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="booking" data-sitemap-loc="會友預約場地">會友預約場地</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="links" data-sitemap-loc="主內連結">主內連結（姊妹堂及機構）</button>
+              <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="about" data-sitemap-loc="認識教會及聯絡牧者">認識教會及牧者團隊</button>
+            </div>
           </div>
         </section>
       </div>`;
