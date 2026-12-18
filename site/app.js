@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r26";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r27";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -552,6 +552,16 @@ async function renderDrawerContent() {
       }
     } else if (sub === "schedule") {
       content = `
+        <div class="giving-card" style="margin-bottom:1.15rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;background:linear-gradient(90deg,#F4F7FF 0%,#FCF9F2 100%);border-left:4px solid var(--brand-navy);">
+          <div>
+            <h3 style="margin:0 0 0.2rem;font-size:1.05rem;">2027 崇拜時間及交通單張（大字版 PDF）</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);">方便下載或直接 WhatsApp 轉發俾親友，內含一撳直達網站及 WhatsApp 連結。</p>
+          </div>
+          <div class="btn-row">
+            <a href="./assets/rgcfl-worship-flyer-2027.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="min-height:40px;padding:0.4rem 0.95rem;">打開預覽 PDF</a>
+            <a href="./assets/rgcfl-worship-flyer-2027.pdf" download="基督教銘恩堂粉嶺堂-2027崇拜時間單張.pdf" class="btn btn--oak" style="min-height:40px;padding:0.4rem 0.95rem;">下載單張 PDF</a>
+          </div>
+        </div>
         <div class="worship-grid" style="margin-bottom:1.25rem;">
           ${c.worships.map((w) => `
             <article class="worship-card ${w.isLive ? "worship-card--featured" : ""}">
