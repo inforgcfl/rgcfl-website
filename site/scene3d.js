@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r45";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r45";
+import { createMaterials } from "./materials3d.js?v=20261219r46";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r46";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
