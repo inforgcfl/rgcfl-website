@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r47";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r47";
+import { createMaterials } from "./materials3d.js?v=20261219r48";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r48";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -588,7 +588,10 @@ export class ChurchScene3D {
     const fromIdx = this.currentStation;
     this.currentStation = clamped;
     this.activeCurves = buildTransitionCurves(fromIdx, clamped);
-    this.transitionDuration = Math.abs(clamped - fromIdx) > 1 ? 1500 : 1950;
+    // Unhurried cinematic POV walk when pushing open the front door (3.1s) so door opens before light surges
+    this.transitionDuration = (fromIdx === 0 && clamped === 1)
+      ? 3100
+      : (Math.abs(clamped - fromIdx) > 1 ? 1500 : 1950);
     this.transitionStart = performance.now();
     this.isTransitioning = true;
     this.targetYaw = 0;
@@ -602,12 +605,13 @@ export class ChurchScene3D {
     this.doorState.frosted = clamped >= 2 || fromIdx >= 2 ? 1 : 0;
     this.doorState.partition = clamped >= 3 || fromIdx >= 3 ? 1 : 0;
 
-    // Cinematic 3D camera exposure surge + eye-adaptation bloom when pushing open the front door
+    // Cinematic 3D POV camera exposure surge + synced eye-adaptation bloom when pushing open the front door
     if (fromIdx === 0 && clamped === 1) {
       this.gloryStart = performance.now();
-      if (typeof window.triggerGloryShine === "function") {
-        window.triggerGloryShine();
-      }
+    } else {
+      this.gloryStart = 0;
+      const gEl = document.getElementById("glory-shine");
+      if (gEl) gEl.style.opacity = "0";
     }
 
     // Entering Reception always starts the right-hand TV on Slide 0 (2027 Annual Theme) first
@@ -899,26 +903,36 @@ export class ChurchScene3D {
       this.wavingArmPivot.rotation.z = Math.sin(now * 0.0042) * 0.28 + 0.12;
     }
 
-    // Cinematic 3D exposure surge -> eye adaptation when stepping through the front door
+    // Cinematic POV "stepping into heavenly light" — door swings open first (0–0.72s),
+    // then light surges dramatically across threshold (0.72–1.65s), holds softly while stepping in (1.65–2.45s),
+    // and slowly, naturally adapts as the protagonist comes to a stop in Reception (2.45–4.25s).
     if (this.gloryStart > 0) {
       const elapsed = (now - this.gloryStart) / 1000;
       let k = 0;
-      if (elapsed < 0.55) {
-        const u = elapsed / 0.55;
-        k = u * u * (3 - 2 * u); // smooth rise into radiant light
-      } else if (elapsed < 1.25) {
-        const u = (elapsed - 0.55) / 0.70;
-        k = 1.0 - 0.14 * u; // luminous hold while crossing threshold
-      } else if (elapsed < 2.85) {
-        const u = (elapsed - 1.25) / 1.60;
-        k = 0.86 * Math.pow(1 - u, 2.2); // natural eye-adaptation recovery
+      if (elapsed < 0.72) {
+        k = 0; // Wait until the protagonist has pushed open the glass door!
+      } else if (elapsed < 1.68) {
+        const u = (elapsed - 0.72) / 0.96;
+        k = u * u * (3 - 2 * u); // Smooth, powerful cinematic exposure bloom as you cross the open doorway
+      } else if (elapsed < 2.45) {
+        const u = (elapsed - 1.68) / 0.77;
+        k = 1.0 - 0.08 * u; // Luminous hold bathed in light
+      } else if (elapsed < 4.25) {
+        const u = (elapsed - 2.45) / 1.80;
+        k = 0.92 * Math.pow(1 - u, 1.9); // Slow, natural eye-adaptation fade-out after settling in Reception
       } else {
         this.gloryStart = 0;
         k = 0;
       }
-      this.renderer.toneMappingExposure = this.baseExposure + 1.48 * k;
+      this.renderer.toneMappingExposure = this.baseExposure + 2.05 * k;
+      const gEl = document.getElementById("glory-shine");
+      if (gEl) {
+        gEl.style.opacity = (Math.min(0.92, Math.pow(k, 1.15) * 0.92)).toFixed(3);
+      }
     } else if (this.renderer.toneMappingExposure !== this.baseExposure) {
       this.renderer.toneMappingExposure = this.baseExposure;
+      const gEl = document.getElementById("glory-shine");
+      if (gEl) gEl.style.opacity = "0";
     }
 
     this.renderer.render(this.scene, this.camera);

@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r47";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r48";
 
 const DEFAULT_CENTER_EVENTS = [
   {
