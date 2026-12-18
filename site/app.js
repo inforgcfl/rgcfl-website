@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r40";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r41";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -638,8 +638,8 @@ async function renderDrawerContent() {
             <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);">可直接打開查閱，或下載轉發親友。</p>
           </div>
           <div class="btn-row">
-            <a href="./assets/rgcfl-worship-flyer-2027.pdf?v=20261218r40" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="min-height:44px;padding:0.4rem 0.95rem;">查看單張 PDF</a>
-            <a href="./assets/rgcfl-worship-flyer-2027.pdf?v=20261218r40" download="基督教銘恩堂粉嶺堂-2027崇拜時間單張.pdf" class="btn btn--oak" style="min-height:44px;padding:0.4rem 0.95rem;">下載 PDF</a>
+            <a href="./assets/rgcfl-worship-flyer-2027.pdf?v=20261218r41" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="min-height:44px;padding:0.4rem 0.95rem;">查看單張 PDF</a>
+            <a href="./assets/rgcfl-worship-flyer-2027.pdf?v=20261218r41" download="基督教銘恩堂粉嶺堂-2027崇拜時間單張.pdf" class="btn btn--oak" style="min-height:44px;padding:0.4rem 0.95rem;">下載 PDF</a>
           </div>
         </div>
         <div class="worship-grid" style="margin-bottom:1.25rem;">
