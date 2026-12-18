@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r48";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r48";
+import { createMaterials } from "./materials3d.js?v=20261219r49";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r49";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -903,31 +903,32 @@ export class ChurchScene3D {
       this.wavingArmPivot.rotation.z = Math.sin(now * 0.0042) * 0.28 + 0.12;
     }
 
-    // Cinematic POV "stepping into heavenly light" — door swings open first (0–0.72s),
-    // then light surges dramatically across threshold (0.72–1.65s), holds softly while stepping in (1.65–2.45s),
-    // and slowly, naturally adapts as the protagonist comes to a stop in Reception (2.45–4.25s).
+    // Silky C2-continuous (Perlin smootherstep) POV eye-adaptation light curve:
+    // 0.00–0.72s: door opens first (normal exposure)
+    // 0.72–1.78s: silky rise into radiant light as you cross the open doorway
+    // 1.78–2.65s: rock-steady luminous peak (zero flicker)
+    // 2.65–5.35s: unhurried 2.7s perceptual eye-adaptation fade-out after settling in Reception
     if (this.gloryStart > 0) {
       const elapsed = (now - this.gloryStart) / 1000;
+      const smoother = (u) => u * u * u * (u * (u * 6 - 15) + 10);
       let k = 0;
       if (elapsed < 0.72) {
-        k = 0; // Wait until the protagonist has pushed open the glass door!
-      } else if (elapsed < 1.68) {
-        const u = (elapsed - 0.72) / 0.96;
-        k = u * u * (3 - 2 * u); // Smooth, powerful cinematic exposure bloom as you cross the open doorway
-      } else if (elapsed < 2.45) {
-        const u = (elapsed - 1.68) / 0.77;
-        k = 1.0 - 0.08 * u; // Luminous hold bathed in light
-      } else if (elapsed < 4.25) {
-        const u = (elapsed - 2.45) / 1.80;
-        k = 0.92 * Math.pow(1 - u, 1.9); // Slow, natural eye-adaptation fade-out after settling in Reception
+        k = 0;
+      } else if (elapsed < 1.78) {
+        k = smoother((elapsed - 0.72) / 1.06);
+      } else if (elapsed < 2.65) {
+        k = 1.0;
+      } else if (elapsed < 5.35) {
+        k = 1.0 - smoother((elapsed - 2.65) / 2.70);
       } else {
         this.gloryStart = 0;
         k = 0;
       }
-      this.renderer.toneMappingExposure = this.baseExposure + 2.05 * k;
+      // Perceptual stop-based exposure (matches human eye & ACES Filmic response with zero mid-fade speed-up!)
+      this.renderer.toneMappingExposure = this.baseExposure * Math.pow(2.95, k);
       const gEl = document.getElementById("glory-shine");
       if (gEl) {
-        gEl.style.opacity = (Math.min(0.92, Math.pow(k, 1.15) * 0.92)).toFixed(3);
+        gEl.style.opacity = (0.88 * k).toFixed(4);
       }
     } else if (this.renderer.toneMappingExposure !== this.baseExposure) {
       this.renderer.toneMappingExposure = this.baseExposure;
