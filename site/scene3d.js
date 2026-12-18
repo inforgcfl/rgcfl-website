@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261218r26";
-import { buildChurchWorld } from "./rooms3d.js?v=20261218r26";
+import { createMaterials } from "./materials3d.js?v=20261218r29";
+import { buildChurchWorld } from "./rooms3d.js?v=20261218r29";
 
 function isPortraitView() {
   return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
@@ -37,7 +37,7 @@ export const STATIONS = [
   {
     index: 3,
     name: "多功能活動室 · 教會圖書館",
-    hint: "點擊查閱神學及聖經課程、各團契及小組、主內連結或認識粉嶺堂",
+    hint: "點擊查閱學習資源、各團契及小組、主內連結或認識粉嶺堂",
     pos: new THREE.Vector3(13.25, 1.64, -11.45),
     look: new THREE.Vector3(18.5, 1.44, -10.65),
     mobilePos: new THREE.Vector3(12.22, 1.72, -11.35),

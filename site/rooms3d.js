@@ -1297,17 +1297,17 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "links", location: "主內連結" }
   });
 
-  // "神學及聖經課程 / 各系列 · 圖書館借閱" (Item 9!)
+  // "學習資源 / 課程系列 · 圖書館借閱"
   registerHotspot({
     id: "library-courses-books",
     station: 3,
-    title: "神學及聖經課程",
-    subtitle: "各系列 · 圖書館借閱",
+    title: "學習資源",
+    subtitle: "課程系列 · 圖書館借閱",
     anchor: [16.5, 1.52, -9.15],
     mobileAnchor: [16.9, 1.50, -9.25],
     camFocus: { pos: [14.3, 1.62, -11.3], look: [17.4, 1.45, -9.2] },
     meshes: [libLower, libMiddleBack, ...book3DMeshes],
-    action: { type: "drawer", view: "courses", location: "神學及聖經課程 · 圖書館借閱" }
+    action: { type: "drawer", view: "courses", location: "學習資源" }
   });
 
   // Pastors' Meeting Room Door with High-Contrast Warm Walnut Frame, Glass Vision Slot, Handle & Door Plate!
