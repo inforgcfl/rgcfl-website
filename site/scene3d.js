@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r51";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r51";
+import { createMaterials } from "./materials3d.js?v=20261219r52";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r52";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -919,9 +919,8 @@ export class ChurchScene3D {
 
     // Silky C2-continuous (Perlin smootherstep) POV eye-adaptation light radiating FROM THE SANCTUARY GLASS DOOR CROSS:
     // 0.00–1.05s: protagonist walks up & pushes glass door open (normal lighting — light waits until door swings open!)
-    // 1.05–2.15s: silky bloom radiating outward from the Sanctuary glass-door cross in real 3D space
-    // 2.15–2.95s: rock-steady luminous peak
-    // 2.95–5.55s: unhurried 2.6s perceptual eye-adaptation fade-out after settling in Reception
+    // 1.05–2.15s: silky bloom radiating outward from the Sanctuary glass-door cross to peak
+    // 2.15–4.55s: ZERO hold at maximum — immediately begins gentle, eye-comfortable 2.4s adaptation back to normal!
     if (this.gloryStart > 0) {
       const elapsed = (now - this.gloryStart) / 1000;
       const smoother = (u) => u * u * u * (u * (u * 6 - 15) + 10);
@@ -930,19 +929,17 @@ export class ChurchScene3D {
         k = 0;
       } else if (elapsed < 2.15) {
         k = smoother((elapsed - 1.05) / 1.10);
-      } else if (elapsed < 2.95) {
-        k = 1.0;
-      } else if (elapsed < 5.55) {
-        k = 1.0 - smoother((elapsed - 2.95) / 2.60);
+      } else if (elapsed < 4.55) {
+        k = 1.0 - smoother((elapsed - 2.15) / 2.40);
       } else {
         this.gloryStart = 0;
         k = 0;
       }
-      // 1) Real 3D light surging outward from the Sanctuary door cross + perceptual camera exposure
+      // 1) Real 3D light surging outward from the Sanctuary door cross + gentle perceptual camera exposure
       if (this.crossDoorGloryLight) {
-        this.crossDoorGloryLight.intensity = 26 * k;
+        this.crossDoorGloryLight.intensity = 22 * k;
       }
-      this.renderer.toneMappingExposure = this.baseExposure * Math.pow(2.65, k);
+      this.renderer.toneMappingExposure = this.baseExposure * Math.pow(2.45, k);
       // 2) Project the exact 3D Sanctuary glass-door cross onto 2D screen so the atmospheric bloom tracks the cross live!
       const gEl = document.getElementById("glory-shine");
       if (gEl) {
@@ -951,7 +948,7 @@ export class ChurchScene3D {
         const gy = Math.max(15, Math.min(78, (-proj.y * 0.5 + 0.5) * 100));
         gEl.style.setProperty("--glory-x", `${gx.toFixed(1)}%`);
         gEl.style.setProperty("--glory-y", `${gy.toFixed(1)}%`);
-        gEl.style.opacity = (0.86 * k).toFixed(4);
+        gEl.style.opacity = (0.80 * k).toFixed(4);
       }
     } else if (this.renderer.toneMappingExposure !== this.baseExposure) {
       this.renderer.toneMappingExposure = this.baseExposure;
