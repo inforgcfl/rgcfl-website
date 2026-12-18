@@ -1663,6 +1663,21 @@ p {
     padding: 0.78rem 0.88rem;
   }
 
+  /* Give sermon titles & scriptures generous horizontal width on mobile (swipe right to read cleanly) */
+  .data-table--sermons {
+    min-width: 680px;
+  }
+
+  .data-table--sermons .col-title {
+    min-width: 12.5rem;
+    line-height: 1.5;
+  }
+
+  .data-table--sermons .col-scripture {
+    min-width: 6.5rem;
+    white-space: nowrap;
+  }
+
   .station-btn {
     padding: 0.42rem 0.68rem;
     font-size: 0.8rem;

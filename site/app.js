@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r33";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r34";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1175,15 +1175,15 @@ function buildSermonTableHtml() {
     count: list.length,
     html: `
       <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>日期</th><th>堂次</th><th>講員</th><th>講題</th><th>經文</th><th>重溫</th></tr></thead>
+        <table class="data-table data-table--sermons">
+          <thead><tr><th>日期</th><th>堂次</th><th>講員</th><th class="col-title">講題</th><th class="col-scripture">經文</th><th>重溫</th></tr></thead>
           <tbody>${slice.map((s) => `
             <tr>
               <td class="tabular" style="white-space:nowrap;">${esc(s.date)}</td>
               <td style="white-space:nowrap;">${esc(s.service)}</td>
               <td style="white-space:nowrap;">${esc(s.speaker)}</td>
-              <td><strong>${esc(s.title)}</strong></td>
-              <td>${esc(s.scripture)}</td>
+              <td class="col-title"><strong>${esc(s.title)}</strong></td>
+              <td class="col-scripture">${esc(s.scripture)}</td>
               <td>${s.youtubeUrl ? `<a href="${esc(s.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:32px;padding:0.15rem 0.6rem;font-size:0.8rem;">影片</a>` : "—"}</td>
             </tr>`).join("")}</tbody>
         </table>
