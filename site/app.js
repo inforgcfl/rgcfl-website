@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r29";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r30";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -378,9 +378,21 @@ async function renderDrawerContent() {
 
   if (v === "sitemap") {
     body.innerHTML = `
-      <h2 id="drawer-title">網站導覽</h2>
+      <section class="ed-hero">
+        <img src="./assets/spaces/space-sanctuary.jpg" alt="" class="ed-hero__bg" />
+        <div class="ed-hero__content">
+          <span class="ed-eyebrow" style="color:#FFB59E;">2027 年度主題</span>
+          <h2 id="drawer-title" class="ed-hero__theme">信仰突破 · 義人發旺</h2>
+          <div style="font-size:0.86rem;color:#DAC1BA;">粉嶺祥華商場 L304 室</div>
+        </div>
+        <div class="ed-hero__meta">
+          <div style="font-weight:700;color:#FFFFFF;">主日崇拜</div>
+          <div class="tabular">午堂 10:30（直播）· 早堂 09:00 · 青崇 12:30</div>
+        </div>
+      </section>
 
-      <h3 style="font-size:1.05rem;color:var(--oak-deep);margin:0.6rem 0 0.2rem;">常用捷徑</h3>
+      <span class="ed-eyebrow">一按直達</span>
+      <h3 style="font-size:1.18rem;margin:0 0 0.25rem;">常用捷徑</h3>
       <div class="quick-shortcuts-grid">
         <button type="button" class="quick-tile quick-tile--primary" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="pdf" data-sitemap-loc="崇拜程序表及聚會時間">
           <svg class="quick-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -408,14 +420,15 @@ async function renderDrawerContent() {
         </a>
       </div>
 
-      <h3 style="font-size:1.08rem;color:var(--brand-navy);margin:0.4rem 0 0.2rem;">基督教銘恩堂粉嶺堂（教會資訊）</h3>
-      <div class="sitemap-grid" style="margin-bottom:1.5rem;">
-        <section class="sitemap-card">
+      <span class="ed-eyebrow">教會資訊</span>
+      <h3 style="font-size:1.18rem;margin:0 0 0.25rem;">基督教銘恩堂粉嶺堂</h3>
+      <div class="sitemap-grid" style="margin-bottom:1.65rem;">
+        <section class="sitemap-card sitemap-card--photo">
           <img src="./assets/spaces/space-entrance.jpg?v=20261216r19" alt="祥華商場 L304 正門" class="sitemap-card__thumb" data-sitemap-station="0" />
           <div class="sitemap-card__body">
             <div class="sitemap-card__head">
-              <h3 style="margin:0;font-size:1.1rem;">正門（祥華 L304）</h3>
-              <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.2rem 0.72rem;font-size:0.84rem;" data-sitemap-station="0">3D 查看 ↗</button>
+              <h3 style="margin:0;font-size:1.08rem;">正門（祥華 L304）</h3>
+              <button type="button" class="sitemap-3d-link" data-sitemap-station="0">3D 查看 ↗</button>
             </div>
             <div class="sitemap-links">
               <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="schedule" data-sitemap-loc="崇拜程序表及聚會時間">各堂崇拜時間</button>
@@ -424,12 +437,12 @@ async function renderDrawerContent() {
           </div>
         </section>
 
-        <section class="sitemap-card">
+        <section class="sitemap-card sitemap-card--photo">
           <img src="./assets/spaces/space-reception.jpg" alt="教會接待處" class="sitemap-card__thumb" data-sitemap-station="1" />
           <div class="sitemap-card__body">
             <div class="sitemap-card__head">
-              <h3 style="margin:0;font-size:1.1rem;">教會接待處</h3>
-              <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.2rem 0.72rem;font-size:0.84rem;" data-sitemap-station="1">3D 查看 ↗</button>
+              <h3 style="margin:0;font-size:1.08rem;">教會接待處</h3>
+              <button type="button" class="sitemap-3d-link" data-sitemap-station="1">3D 查看 ↗</button>
             </div>
             <div class="sitemap-links">
               <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="news" data-sitemap-loc="最新消息及活動報名">教會最新消息</button>
@@ -440,12 +453,12 @@ async function renderDrawerContent() {
           </div>
         </section>
 
-        <section class="sitemap-card">
+        <section class="sitemap-card sitemap-card--photo">
           <img src="./assets/spaces/space-sanctuary.jpg" alt="L304 禮堂" class="sitemap-card__thumb" data-sitemap-station="2" />
           <div class="sitemap-card__body">
             <div class="sitemap-card__head">
-              <h3 style="margin:0;font-size:1.1rem;">禮堂</h3>
-              <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.2rem 0.72rem;font-size:0.84rem;" data-sitemap-station="2">3D 查看 ↗</button>
+              <h3 style="margin:0;font-size:1.08rem;">禮堂</h3>
+              <button type="button" class="sitemap-3d-link" data-sitemap-station="2">3D 查看 ↗</button>
             </div>
             <div class="sitemap-links">
               <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="theme-live" data-sitemap-loc="年度主題與主日午堂直播">年度主題及午堂直播</button>
@@ -456,12 +469,12 @@ async function renderDrawerContent() {
           </div>
         </section>
 
-        <section class="sitemap-card">
+        <section class="sitemap-card sitemap-card--photo">
           <img src="./assets/spaces/space-library.jpg" alt="多功能活動室與教會圖書館" class="sitemap-card__thumb" data-sitemap-station="3" />
           <div class="sitemap-card__body">
             <div class="sitemap-card__head">
-              <h3 style="margin:0;font-size:1.1rem;">活動室 · 圖書館</h3>
-              <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.2rem 0.72rem;font-size:0.84rem;" data-sitemap-station="3">3D 查看 ↗</button>
+              <h3 style="margin:0;font-size:1.08rem;">活動室 · 圖書館</h3>
+              <button type="button" class="sitemap-3d-link" data-sitemap-station="3">3D 查看 ↗</button>
             </div>
             <div class="sitemap-links">
               <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="courses" data-sitemap-loc="學習資源">學習資源</button>
@@ -474,12 +487,13 @@ async function renderDrawerContent() {
         </section>
       </div>
 
-      <h3 style="font-size:1.08rem;color:var(--accent-teal);margin:0.4rem 0 0.5rem;">銘恩園服務中心（社區服侍）</h3>
+      <span class="ed-eyebrow" style="color:var(--accent-teal);">社區服侍</span>
+      <h3 style="font-size:1.18rem;margin:0 0 0.55rem;">銘恩園服務中心</h3>
       <section class="sitemap-card" style="border-left:4px solid var(--accent-teal);">
         <div class="sitemap-card__body">
           <div class="sitemap-card__head">
-            <h3 style="margin:0;font-size:1.1rem;">銘恩園服務中心 · 社區資源網絡</h3>
-            <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.2rem 0.72rem;font-size:0.84rem;" data-sitemap-station="1">3D 查看 ↗</button>
+            <h3 style="margin:0;font-size:1.08rem;">社區資源網絡 · 街坊活動</h3>
+            <button type="button" class="sitemap-3d-link" style="color:var(--accent-teal);" data-sitemap-station="1">3D 查看 ↗</button>
           </div>
           <div class="sitemap-links">
             <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="center-events" data-sitemap-loc="銘恩園服務中心 · 中心活動">中心活動海報</button>

@@ -339,12 +339,72 @@ p {
   margin-bottom: 0.14rem;
 }
 
-/* Member Quick-Access Shortcuts Grid (Presbyopia-Friendly Large Touch Tiles) */
+/* Editorial Eyebrow + Minimal Architectural Card System (Inspired by Stitch 2d.html & mobile.html) */
+.ed-eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--oak-deep);
+  margin-bottom: 0.2rem;
+}
+
+.ed-hero {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #131411;
+  color: #E5E2DD;
+  padding: 1.35rem 1.4rem;
+  margin-bottom: 1.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ed-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.26;
+  pointer-events: none;
+}
+
+.ed-hero__content {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 240px;
+}
+
+.ed-hero__theme {
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.8vw, 1.85rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0.15rem 0 0.25rem;
+  line-height: 1.25;
+}
+
+.ed-hero__meta {
+  position: relative;
+  z-index: 1;
+  border-left: 2px solid var(--accent-coral);
+  padding-left: 0.9rem;
+  font-size: 0.88rem;
+  color: #DAC1BA;
+  line-height: 1.55;
+}
+
+/* Member Quick-Access Shortcuts Grid (Matches Stitch 6-col Desktop / 2-col Mobile Quiet Minimal Tiles) */
 .quick-shortcuts-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.72rem;
-  margin: 0.85rem 0 1.65rem;
+  gap: 0.7rem;
+  margin: 0.65rem 0 1.65rem;
 }
 
 .quick-tile {
@@ -352,27 +412,27 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.36rem;
-  min-height: 78px;
-  padding: 0.78rem 0.65rem;
-  background: var(--bg-surface);
-  border: 1.5px solid var(--border-strong);
+  gap: 0.42rem;
+  min-height: 84px;
+  padding: 0.85rem 0.65rem;
+  background: var(--bg-linen);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   color: var(--ink-primary);
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   font-weight: 700;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
   transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
 .quick-tile:hover {
   border-color: var(--oak-deep);
-  background: var(--bg-oak-wash);
+  background: var(--bg-surface);
   color: var(--oak-deep);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .quick-tile__icon {
@@ -399,8 +459,8 @@ p {
 }
 
 .quick-tile--wa {
-  background: #EDF7F2;
-  border-color: #9DD6B7;
+  background: #F1F8F4;
+  border-color: #B4DFC7;
   color: #146338;
 }
 
@@ -420,24 +480,29 @@ p {
 
 .sitemap-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 1.05rem;
-  margin-top: 0.85rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.95rem;
+  margin-top: 0.65rem;
 }
 
 .sitemap-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
+  transition: border-color 0.16s ease;
+}
+
+.sitemap-card:hover {
+  border-color: var(--oak-deep);
 }
 
 .sitemap-card__thumb {
   width: 100%;
-  height: 132px;
+  height: 128px;
   object-fit: cover;
   display: block;
   border-bottom: 1px solid var(--border-subtle);
@@ -445,10 +510,10 @@ p {
 }
 
 .sitemap-card__body {
-  padding: 0.95rem 1.05rem 1.1rem;
+  padding: 0.95rem 1.05rem 1.05rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.62rem;
   flex: 1;
 }
 
@@ -459,10 +524,25 @@ p {
   gap: 0.5rem;
 }
 
+.sitemap-3d-link {
+  background: none;
+  border: none;
+  padding: 0.15rem 0;
+  color: var(--oak-deep);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sitemap-3d-link:hover {
+  text-decoration: underline;
+}
+
 .sitemap-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.48rem;
+  gap: 0.45rem;
 }
 
 .sitemap-pill {
@@ -470,9 +550,9 @@ p {
   border: 1px solid var(--border-strong);
   color: var(--ink-primary);
   border-radius: 999px;
-  padding: 0.42rem 0.88rem;
-  min-height: 40px;
-  font-size: 0.9rem;
+  padding: 0.38rem 0.85rem;
+  min-height: 38px;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
@@ -1454,8 +1534,31 @@ p {
   }
 
   .quick-tile {
-    min-height: 76px;
-    font-size: 1.04rem;
+    min-height: 82px;
+    font-size: 1.06rem;
+  }
+
+  /* Stitch mobile.html horizontal space cards: left photo + right text/actions! */
+  .sitemap-grid {
+    grid-template-columns: 1fr;
+    gap: 0.78rem;
+  }
+
+  .sitemap-card--photo {
+    display: grid;
+    grid-template-columns: 106px 1fr;
+    align-items: stretch;
+  }
+
+  .sitemap-card--photo .sitemap-card__thumb {
+    height: 100%;
+    min-height: 112px;
+    border-bottom: none;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .sitemap-card--photo .sitemap-card__body {
+    padding: 0.78rem 0.88rem;
   }
 
   .station-btn {
