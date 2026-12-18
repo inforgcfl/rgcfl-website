@@ -144,7 +144,7 @@ p {
   cursor: pointer;
 }
 
-/* Cinematic Eye-Adaptation Heavenly Light Bloom (frame-synced directly with 3D camera exposure surge in scene3d.js) */
+/* Cinematic Eye-Adaptation Heavenly Light Bloom — centered live on the 3D Sanctuary glass-door cross! */
 .glory-shine {
   position: fixed;
   inset: 0;
@@ -153,11 +153,12 @@ p {
   opacity: 0;
   will-change: opacity;
   background: radial-gradient(
-    ellipse 120% 115% at 50% 42%,
-    rgba(255, 254, 248, 0.98) 0%,
-    rgba(255, 249, 232, 0.88) 44%,
-    rgba(255, 240, 204, 0.68) 80%,
-    rgba(255, 234, 188, 0.48) 100%
+    circle at var(--glory-x, 46%) var(--glory-y, 48%),
+    rgba(255, 255, 248, 1) 0%,
+    rgba(255, 248, 224, 0.92) 22%,
+    rgba(255, 236, 186, 0.66) 52%,
+    rgba(255, 226, 168, 0.34) 82%,
+    rgba(255, 224, 164, 0.14) 100%
   );
   mix-blend-mode: screen;
 }

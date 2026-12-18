@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r49";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r49";
+import { createMaterials } from "./materials3d.js?v=20261219r50";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r50";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -208,6 +208,7 @@ export class ChurchScene3D {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.baseExposure = 0.98;
     this.gloryStart = 0;
+    this.gloryOrigin3D = new THREE.Vector3(-0.3, 1.25, -8.35); // Exact center of Sanctuary frosted-glass door cross!
     this.renderer.toneMappingExposure = this.baseExposure;
     this.renderer.shadowMap.enabled = !isMobile;
     if (!isMobile) {
@@ -224,6 +225,10 @@ export class ChurchScene3D {
 
     this.mats = createMaterials();
     const built = buildChurchWorld(this.scene, this.mats);
+    // Dedicated 3D heavenly light emanating directly from the Sanctuary glass-door cross during entrance walk!
+    this.crossDoorGloryLight = new THREE.PointLight(0xFFF4D4, 0, 15);
+    this.crossDoorGloryLight.position.set(-0.3, 1.55, -7.45);
+    this.scene.add(this.crossDoorGloryLight);
     this.doors = built.doors;
     this.fridge = built.fridge;
     this.centerBoard = built.centerBoard;
@@ -588,11 +593,12 @@ export class ChurchScene3D {
     const fromIdx = this.currentStation;
     this.currentStation = clamped;
     this.activeCurves = buildTransitionCurves(fromIdx, clamped);
-    // Unhurried cinematic POV walk when pushing open the front door (3.1s) so door opens before light surges
+    // Unhurried cinematic POV walk when pushing open the front door (3.3s) so door opens first before cross light blooms
     this.transitionDuration = (fromIdx === 0 && clamped === 1)
-      ? 3100
+      ? 3300
       : (Math.abs(clamped - fromIdx) > 1 ? 1500 : 1950);
     this.transitionStart = performance.now();
+    this.entranceDoorDelayUntil = (fromIdx === 0 && clamped === 1) ? this.transitionStart + 460 : 0;
     this.isTransitioning = true;
     this.targetYaw = 0;
     this.targetPitch = 0;
@@ -605,11 +611,12 @@ export class ChurchScene3D {
     this.doorState.frosted = clamped >= 2 || fromIdx >= 2 ? 1 : 0;
     this.doorState.partition = clamped >= 3 || fromIdx >= 3 ? 1 : 0;
 
-    // Cinematic 3D POV camera exposure surge + synced eye-adaptation bloom when pushing open the front door
+    // Cinematic 3D POV camera exposure surge + synced eye-adaptation bloom originating from Sanctuary door cross
     if (fromIdx === 0 && clamped === 1) {
       this.gloryStart = performance.now();
     } else {
       this.gloryStart = 0;
+      if (this.crossDoorGloryLight) this.crossDoorGloryLight.intensity = 0;
       const gEl = document.getElementById("glory-shine");
       if (gEl) gEl.style.opacity = "0";
     }
@@ -771,10 +778,11 @@ export class ChurchScene3D {
     window.addEventListener("pointercancel", handlePointerEnd);
   }
 
-  _updateDoors() {
-    // Smoothly damp physical 3D doors
-    const targetEnt = this.currentStation >= 1 || this.isTransitioning ? 1.32 : 0;
-    this.doors.entrancePivot.rotation.y += (targetEnt - this.doors.entrancePivot.rotation.y) * 0.08;
+  _updateDoors(now = performance.now()) {
+    // Smoothly damp physical 3D doors (delay front door swing by 0.46s during 0->1 walk so protagonist approaches first!)
+    const waitingForDoor = this.entranceDoorDelayUntil && now < this.entranceDoorDelayUntil;
+    const targetEnt = (!waitingForDoor && (this.currentStation >= 1 || this.isTransitioning)) ? 1.32 : 0;
+    this.doors.entrancePivot.rotation.y += (targetEnt - this.doors.entrancePivot.rotation.y) * 0.085;
 
     const targetFrost = this.currentStation >= 2 || (this.isTransitioning && this.doorState.frosted) ? 1.36 : 0;
     this.doors.frostedLeftPivot.rotation.y += (targetFrost - this.doors.frostedLeftPivot.rotation.y) * 0.08;
@@ -886,7 +894,7 @@ export class ChurchScene3D {
       this.camPos.z + dir.z
     );
 
-    this._updateDoors();
+    this._updateDoors(now);
     this._updateConfetti(0.016);
     if (this.centerEvents.length > 1 && now - this.lastCenterSlideAt > 4000) {
       this.lastCenterSlideAt = now;
@@ -903,35 +911,45 @@ export class ChurchScene3D {
       this.wavingArmPivot.rotation.z = Math.sin(now * 0.0042) * 0.28 + 0.12;
     }
 
-    // Silky C2-continuous (Perlin smootherstep) POV eye-adaptation light curve:
-    // 0.00–0.72s: door opens first (normal exposure)
-    // 0.72–1.78s: silky rise into radiant light as you cross the open doorway
-    // 1.78–2.65s: rock-steady luminous peak (zero flicker)
-    // 2.65–5.35s: unhurried 2.7s perceptual eye-adaptation fade-out after settling in Reception
+    // Silky C2-continuous (Perlin smootherstep) POV eye-adaptation light radiating FROM THE SANCTUARY GLASS DOOR CROSS:
+    // 0.00–1.05s: protagonist walks up & pushes glass door open (normal lighting — light waits until door swings open!)
+    // 1.05–2.15s: silky bloom radiating outward from the Sanctuary glass-door cross in real 3D space
+    // 2.15–2.95s: rock-steady luminous peak
+    // 2.95–5.55s: unhurried 2.6s perceptual eye-adaptation fade-out after settling in Reception
     if (this.gloryStart > 0) {
       const elapsed = (now - this.gloryStart) / 1000;
       const smoother = (u) => u * u * u * (u * (u * 6 - 15) + 10);
       let k = 0;
-      if (elapsed < 0.72) {
+      if (elapsed < 1.05) {
         k = 0;
-      } else if (elapsed < 1.78) {
-        k = smoother((elapsed - 0.72) / 1.06);
-      } else if (elapsed < 2.65) {
+      } else if (elapsed < 2.15) {
+        k = smoother((elapsed - 1.05) / 1.10);
+      } else if (elapsed < 2.95) {
         k = 1.0;
-      } else if (elapsed < 5.35) {
-        k = 1.0 - smoother((elapsed - 2.65) / 2.70);
+      } else if (elapsed < 5.55) {
+        k = 1.0 - smoother((elapsed - 2.95) / 2.60);
       } else {
         this.gloryStart = 0;
         k = 0;
       }
-      // Perceptual stop-based exposure (matches human eye & ACES Filmic response with zero mid-fade speed-up!)
-      this.renderer.toneMappingExposure = this.baseExposure * Math.pow(2.95, k);
+      // 1) Real 3D light surging outward from the Sanctuary door cross + perceptual camera exposure
+      if (this.crossDoorGloryLight) {
+        this.crossDoorGloryLight.intensity = 26 * k;
+      }
+      this.renderer.toneMappingExposure = this.baseExposure * Math.pow(2.65, k);
+      // 2) Project the exact 3D Sanctuary glass-door cross onto 2D screen so the atmospheric bloom tracks the cross live!
       const gEl = document.getElementById("glory-shine");
       if (gEl) {
-        gEl.style.opacity = (0.88 * k).toFixed(4);
+        const proj = this.gloryOrigin3D.clone().project(this.camera);
+        const gx = Math.max(12, Math.min(88, (proj.x * 0.5 + 0.5) * 100));
+        const gy = Math.max(15, Math.min(78, (-proj.y * 0.5 + 0.5) * 100));
+        gEl.style.setProperty("--glory-x", `${gx.toFixed(1)}%`);
+        gEl.style.setProperty("--glory-y", `${gy.toFixed(1)}%`);
+        gEl.style.opacity = (0.86 * k).toFixed(4);
       }
     } else if (this.renderer.toneMappingExposure !== this.baseExposure) {
       this.renderer.toneMappingExposure = this.baseExposure;
+      if (this.crossDoorGloryLight) this.crossDoorGloryLight.intensity = 0;
       const gEl = document.getElementById("glory-shine");
       if (gEl) gEl.style.opacity = "0";
     }
