@@ -924,10 +924,10 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "news", location: "最新消息及活動報名" }
   });
 
-  const recLight1 = new THREE.PointLight(0xFFF0D4, 6.2, 10);
+  const recLight1 = new THREE.PointLight(0xFFF0D4, 4.6, 10);
   recLight1.position.set(0.2, 2.75, -2.6);
   root.add(recLight1);
-  const recLight2 = new THREE.PointLight(0xFFECC8, 5.8, 10);
+  const recLight2 = new THREE.PointLight(0xFFECC8, 4.4, 10);
   recLight2.position.set(3.8, 2.75, -3.4);
   root.add(recLight2);
 
@@ -1056,13 +1056,34 @@ export function buildChurchWorld(scene, mats) {
   box(0.28, 0.05, 0.14, bagMat, -2.02, 0.77, -10.84, root);
   box(0.28, 0.05, 0.14, bagMat, -2.02, 0.77, -10.66, root);
 
-  // Balanced Chancel Wall Composition: 46cm left margin -> Cross (-10.02) -> 45cm gap -> 2027 Projection (-11.72) -> 40cm right margin!
-  const crossV = box(0.08, 1.16, 0.075, mats.lightOak, -4.01, 2.94, -10.02, root);
-  const crossH = box(0.08, 0.085, 0.72, mats.lightOak, -4.01, 3.22, -10.02, root);
-  const crossGlowV = box(0.024, 1.20, 0.11, mats.glowWarm, -4.07, 2.94, -10.02, root);
-  const crossGlowH = box(0.024, 0.12, 0.76, mats.glowWarm, -4.07, 3.22, -10.02, root);
-  const crossLight = new THREE.PointLight(0xFFE4AD, 4.2, 4.5);
-  crossLight.position.set(-3.72, 3.02, -10.02);
+  // Balanced Chancel Wall Composition: Sculptural 3D warm-walnut Cross with side bevel depth & gentle warm backlit halo (never blown-out white!)
+  const crossWoodMat = new THREE.MeshStandardMaterial({
+    color: 0xB27D48,
+    roughness: 0.58,
+    metalness: 0.05
+  });
+  const crossSideMat = new THREE.MeshStandardMaterial({
+    color: 0x7A4F28,
+    roughness: 0.7,
+    metalness: 0.04
+  });
+  const crossBackGlowMat = new THREE.MeshBasicMaterial({
+    color: 0xFFE3A6,
+    transparent: true,
+    opacity: 0.65
+  });
+  // Deeper dark-walnut backing/bevel gives crisp 3D edge contrast against the cream wall
+  box(0.065, 1.18, 0.095, crossSideMat, -4.035, 2.94, -10.02, root);
+  box(0.065, 0.105, 0.74, crossSideMat, -4.035, 3.22, -10.02, root);
+  // Raised warm oak front beam catching raking light
+  const crossV = box(0.055, 1.15, 0.072, crossWoodMat, -3.98, 2.94, -10.02, root);
+  const crossH = box(0.055, 0.082, 0.71, crossWoodMat, -3.98, 3.22, -10.02, root);
+  // Subtle recessed warm LED backlit halo flush against chancel wall
+  const crossGlowV = box(0.014, 1.22, 0.125, crossBackGlowMat, -4.08, 2.94, -10.02, root);
+  const crossGlowH = box(0.014, 0.135, 0.78, crossBackGlowMat, -4.08, 3.22, -10.02, root);
+  // Soft oblique upper-left raking light so the cross shows crisp 3D light-and-shadow modeling
+  const crossLight = new THREE.PointLight(0xFFE6B8, 1.65, 4.2);
+  crossLight.position.set(-3.15, 3.55, -9.52);
   root.add(crossLight);
 
   // Clean 2-line Sanctuary Hotspots — dot centered right on the wooden pulpit front face!

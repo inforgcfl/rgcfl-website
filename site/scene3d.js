@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r42";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r42";
+import { createMaterials } from "./materials3d.js?v=20261219r43";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r43";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -191,7 +191,7 @@ export class ChurchScene3D {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0xEDE4D5);
-    this.scene.fog = new THREE.FogExp2(0xEDE4D5, 0.024);
+    this.scene.fog = new THREE.FogExp2(0xEDE4D5, 0.0085);
 
     this.camera = new THREE.PerspectiveCamera(54, w / h, 0.1, 60);
     this._syncFovForAspect(w / h);
@@ -206,7 +206,7 @@ export class ChurchScene3D {
     this.renderer.setSize(w, h);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.06;
+    this.renderer.toneMappingExposure = 0.98;
     this.renderer.shadowMap.enabled = !isMobile;
     if (!isMobile) {
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;

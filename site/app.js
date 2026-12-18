@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r42";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r43";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1534,7 +1534,7 @@ window.triggerGloryShine = () => {
   void el.offsetWidth; // restart animation cleanly
   el.classList.add("is-shining");
   clearTimeout(window.triggerGloryShine._t);
-  window.triggerGloryShine._t = setTimeout(() => el.classList.remove("is-shining"), 1950);
+  window.triggerGloryShine._t = setTimeout(() => el.classList.remove("is-shining"), 1350);
 };
 
 function activate2DFallback() {

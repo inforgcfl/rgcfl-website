@@ -152,42 +152,42 @@ p {
   pointer-events: none;
   opacity: 0;
   background:
-    radial-gradient(circle at 50% 34%, rgba(255, 250, 224, 0.94) 0%, rgba(255, 226, 152, 0.62) 26%, rgba(255, 206, 112, 0.22) 54%, rgba(255, 248, 232, 0) 78%),
+    radial-gradient(circle at 50% 34%, rgba(255, 240, 186, 0.78) 0%, rgba(255, 214, 118, 0.44) 24%, rgba(242, 184, 78, 0.14) 50%, rgba(255, 248, 232, 0) 74%),
     conic-gradient(from 0deg at 50% 34%,
-      rgba(255, 240, 190, 0) 0deg,
-      rgba(255, 244, 204, 0.28) 18deg,
-      rgba(255, 240, 190, 0) 40deg,
-      rgba(255, 244, 204, 0.24) 75deg,
-      rgba(255, 240, 190, 0) 110deg,
-      rgba(255, 244, 204, 0.26) 150deg,
-      rgba(255, 240, 190, 0) 195deg,
-      rgba(255, 244, 204, 0.24) 245deg,
-      rgba(255, 240, 190, 0) 290deg,
-      rgba(255, 244, 204, 0.28) 330deg,
-      rgba(255, 240, 190, 0) 360deg);
+      rgba(255, 232, 160, 0) 0deg,
+      rgba(255, 224, 134, 0.24) 18deg,
+      rgba(255, 232, 160, 0) 40deg,
+      rgba(255, 224, 134, 0.2) 75deg,
+      rgba(255, 232, 160, 0) 110deg,
+      rgba(255, 224, 134, 0.22) 150deg,
+      rgba(255, 232, 160, 0) 195deg,
+      rgba(255, 224, 134, 0.2) 245deg,
+      rgba(255, 232, 160, 0) 290deg,
+      rgba(255, 224, 134, 0.24) 330deg,
+      rgba(255, 232, 160, 0) 360deg);
   mix-blend-mode: screen;
 }
 
 .glory-shine.is-shining {
-  animation: gloryBloom 1.85s cubic-bezier(0.22, 0.9, 0.32, 1) forwards;
+  animation: gloryBloom 1.25s cubic-bezier(0.22, 0.9, 0.32, 1) forwards;
 }
 
 @keyframes gloryBloom {
   0% {
     opacity: 0;
-    transform: scale(0.86);
+    transform: scale(0.88);
   }
-  26% {
-    opacity: 0.95;
-    transform: scale(1.04);
+  24% {
+    opacity: 0.72;
+    transform: scale(1.02);
   }
-  58% {
-    opacity: 0.65;
-    transform: scale(1.08);
+  55% {
+    opacity: 0.36;
+    transform: scale(1.06);
   }
   100% {
     opacity: 0;
-    transform: scale(1.16);
+    transform: scale(1.12);
   }
 }
 
