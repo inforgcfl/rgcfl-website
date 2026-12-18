@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r32";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r33";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -916,19 +916,37 @@ async function renderDrawerContent() {
         <div class="drawer-back-bar">
           <button type="button" class="btn btn--subtle" data-ltab="series">← 返回學習資源</button>
         </div>
-        <h2 id="drawer-title">${esc(srName)}</h2>
-        <div class="article-list">
-          ${lessons.map((it) => `
-            <article class="article-row">
-              <div style="min-width:0;flex:1;">
-                <div style="margin-bottom:0.25rem;">
-                  ${it.hasVideo ? `<span class="tag-pill tag-pill--video">影片課程</span>` : ""}
-                  <span class="card__date tabular">${esc(it.date)}</span>
+        <h2 id="drawer-title" style="margin-bottom:1rem;">${esc(srName)}</h2>
+        <div class="worship-grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));">
+          ${lessons.map((it) => {
+            const ytId = it.youtubeIds && it.youtubeIds.length ? it.youtubeIds[0] : "";
+            if (ytId) {
+              return `
+              <article class="course-card">
+                <div class="course-card__thumb-wrap" data-play-yt="${esc(ytId)}" data-play-title="${esc(it.title)}" role="button" tabindex="0" aria-label="播放影片：${esc(it.title)}">
+                  <img class="course-card__thumb" src="https://i.ytimg.com/vi/${esc(ytId)}/hqdefault.jpg" alt="${esc(it.title)}" loading="lazy" />
+                  <div class="course-card__play">
+                    <span class="course-card__play-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                  </div>
                 </div>
-                <h3 style="font-size:1.1rem;margin:0;"><button type="button" data-cid="${esc(it.id)}" style="background:none;border:0;padding:0;text-align:left;font-family:var(--font-serif);font-weight:700;cursor:pointer;color:var(--ink-primary);">${esc(it.title)}</button></h3>
-              </div>
-              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.3rem 0.85rem;white-space:nowrap;" data-cid="${esc(it.id)}">觀看</button>
-            </article>`).join("")}
+                <div class="course-card__body">
+                  <div class="card__date tabular" style="margin-bottom:0.2rem;">${esc(it.date)}</div>
+                  <h3 style="font-size:1.06rem;margin:0;line-height:1.4;">${esc(it.title)}</h3>
+                  ${it.excerpt ? `<div style="margin-top:0.65rem;"><button type="button" class="btn btn--subtle" style="min-height:36px;padding:0.2rem 0.75rem;font-size:0.84rem;" data-cid="${esc(it.id)}">閱讀文字筆記</button></div>` : ""}
+                </div>
+              </article>`;
+            }
+            return `
+              <article class="course-card">
+                <div class="course-card__body">
+                  <div class="card__date tabular" style="margin-bottom:0.2rem;">${esc(it.date)}</div>
+                  <h3 style="font-size:1.06rem;margin:0 0 0.65rem;line-height:1.4;">${esc(it.title)}</h3>
+                  <div style="margin-top:auto;"><button type="button" class="btn btn--oak" style="min-height:38px;padding:0.25rem 0.85rem;font-size:0.86rem;" data-cid="${esc(it.id)}">閱讀內容</button></div>
+                </div>
+              </article>`;
+          }).join("")}
         </div>`;
       return;
     }
@@ -1388,6 +1406,23 @@ function bindUiEvents() {
       state.librarySubtab = "series-list";
       renderDrawerContent();
       body.scrollTop = 0;
+      return;
+    }
+    const playYt = e.target.closest("[data-play-yt]");
+    if (playYt) {
+      const ytId = playYt.dataset.playYt;
+      const ytTitle = playYt.dataset.playTitle || "課程影片";
+      // Pause background vinyl hymn so video audio plays cleanly without clash
+      const bgm = document.getElementById("bgm-audio");
+      const vBtn = document.getElementById("vinyl-btn");
+      if (bgm && !bgm.paused) {
+        bgm.pause();
+        vBtn?.classList.remove("is-playing");
+        vBtn?.setAttribute("aria-pressed", "false");
+      }
+      playYt.innerHTML = `<iframe style="width:100%;height:100%;border:0;display:block;" src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0" title="${esc(ytTitle)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      playYt.removeAttribute("data-play-yt");
+      playYt.style.cursor = "default";
       return;
     }
     const cid = e.target.closest("[data-cid]");
