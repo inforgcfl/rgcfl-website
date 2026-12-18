@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261216r25" />
+  <link rel="stylesheet" href="./styles.css?v=20261218r26" />
   <script>
     (function () {
       try {
@@ -49,27 +49,40 @@
 
     <div id="urgent-banner" class="hud-urgent" role="region" aria-label="特別聚會通告" hidden></div>
 
-    <button type="button" id="vinyl-btn" class="vinyl-btn" aria-label="播放或暫停背景詩歌《獻呈銘恩祭》" aria-pressed="false" title="點擊播放／暫停背景音樂">
-      <div class="vinyl-disc"></div>
-      <span class="vinyl-label" aria-hidden="true">音樂</span>
-      <svg class="vinyl-tonearm" viewBox="0 0 24 34" fill="none" aria-hidden="true">
-        <circle cx="18" cy="6" r="4" fill="#D9D2C5" stroke="#5A5147" stroke-width="1.2" />
-        <path d="M18 6 L13 24 L8 28" stroke="#E5DDD0" stroke-width="2.2" stroke-linecap="round" />
-        <rect x="5" y="26" width="5" height="4" rx="1" transform="rotate(-25 5 26)" fill="#B88E58" />
-      </svg>
-    </button>
+    <div class="hud-top-right">
+      <button type="button" id="sitemap-btn" class="hud-sitemap-btn" aria-label="打開網頁地圖快速導覽" title="瀏覽全網站四個空間資訊目錄">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+          <line x1="8" y1="2" x2="8" y2="18"></line>
+          <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+        <span>網頁地圖</span>
+      </button>
+      <button type="button" id="vinyl-btn" class="vinyl-btn" aria-label="播放或暫停背景詩歌《獻呈銘恩祭》" aria-pressed="false" title="點擊播放／暫停背景音樂">
+        <div class="vinyl-disc"></div>
+        <span class="vinyl-label" aria-hidden="true">音樂</span>
+        <svg class="vinyl-tonearm" viewBox="0 0 24 34" fill="none" aria-hidden="true">
+          <circle cx="18" cy="6" r="4" fill="#D9D2C5" stroke="#5A5147" stroke-width="1.2" />
+          <path d="M18 6 L13 24 L8 28" stroke="#E5DDD0" stroke-width="2.2" stroke-linecap="round" />
+          <rect x="5" y="26" width="5" height="4" rx="1" transform="rotate(-25 5 26)" fill="#B88E58" />
+        </svg>
+      </button>
+    </div>
   </header>
 
   <!-- 操作小提示 -->
   <div id="hud-hint" class="hud-hint">點擊 L304 玻璃大門推門進入教會</div>
 
+  <!-- 電腦滑鼠懸停地點預覽浮窗 -->
+  <div id="station-preview-tip" class="station-preview-tip" role="tooltip" hidden></div>
+
   <!-- 底部 4 站快速跳轉列 -->
   <nav class="station-bar" aria-label="教會空間導覽站點">
     <button type="button" class="station-step-btn" id="prev-station-btn" aria-label="返回上一個空間" disabled>‹</button>
-    <button type="button" class="station-btn is-active" data-station="0">正門</button>
-    <button type="button" class="station-btn" data-station="1">接待處 · 銘恩園</button>
-    <button type="button" class="station-btn" data-station="2">禮堂</button>
-    <button type="button" class="station-btn" data-station="3">活動室 · 圖書館</button>
+    <button type="button" class="station-btn is-active" data-station="0" data-preview="教會正門入口 · 崇拜時間橫額">正門</button>
+    <button type="button" class="station-btn" data-station="1" data-preview="中心活動 · 銘恩園 · 奉獻 · 程序表 · 最新消息 · 聯絡同工">接待處 · 銘恩園</button>
+    <button type="button" class="station-btn" data-station="2" data-preview="年度主題及直播 · 講道與靈修 · 原創詩歌">禮堂</button>
+    <button type="button" class="station-btn" data-station="3" data-preview="神學及聖經課程 · 團契小組 · 預約場地 · 主內連結 · 認識教會及牧者">活動室 · 圖書館</button>
     <button type="button" class="station-step-btn" id="next-station-btn" aria-label="前往下一個空間">›</button>
   </nav>
 
@@ -101,6 +114,6 @@
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast-live" aria-live="polite" style="position:fixed; bottom:84px; right:20px; z-index:999; pointer-events:none;"></div>
 
-  <script type="module" src="./app.js?v=20261216r25"></script>
+  <script type="module" src="./app.js?v=20261218r26"></script>
 </body>
 </html>

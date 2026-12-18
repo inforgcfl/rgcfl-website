@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261216r25";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r26";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -41,6 +41,8 @@ const state = {
   scene3d: null,
   drawerOpen: false,
   drawerView: null,
+  drawerLoc: "",
+  drawerHistory: [],
   // Drawer internal states
   bulletinSubtab: "pdf", // pdf | schedule | weather | forms
   selectedBulletinYear: "all",
@@ -52,10 +54,17 @@ const state = {
   selectedArticleId: null,
   devotionalQuery: "",
   devotionalSeries: "all",
+  devotionalCategory: "all",
+  devotionalYear: "all",
+  devotionalSort: "newest",
   devotionalPage: 1,
   sermonQuery: "",
+  sermonYear: "all",
+  sermonService: "all",
+  sermonSort: "newest",
   sermonPage: 1,
   librarySubtab: "series", // series | guide | series-list | lesson
+  courseCategory: "all",
   selectedCourseSeries: null,
   selectedCourseLessonId: null,
   aboutSubtab: "welcome", // welcome | map
@@ -299,11 +308,50 @@ async function ensureDevotionals() {
 }
 
 /* ==========================================================================
+   Category Helpers & Universal Drawer Back Navigation
+   ========================================================================== */
+const COURSE_CATEGORIES = [
+  "「怎麼樣？」神學系列",
+  "聖經導論與書卷查經",
+  "神學專題與靈命實踐"
+];
+
+function classifyCourseSeries(name) {
+  const n = String(name || "");
+  if (n.includes("怎麼樣")) return "「怎麼樣？」神學系列";
+  if (["使徒信經", "加爾文", "潘霍華", "祈禱"].some((k) => n.includes(k))) {
+    return "神學專題與靈命實踐";
+  }
+  return "聖經導論與書卷查經";
+}
+
+const DEVOTIONAL_CATEGORIES = ["大齋期靈修", "書卷查經", "淺談及故事"];
+
+function classifyDevotionalItem(it) {
+  const joined = `${(it.tags || []).join(" ")} ${it.title || ""}`;
+  if (joined.includes("大齋期")) return "大齋期靈修";
+  if (["書信", "叮嚀", "使徒行傳", "釋經"].some((k) => joined.includes(k))) return "書卷查經";
+  return "淺談及故事";
+}
+
+function renderDrawerBackBar() {
+  if (!state.drawerHistory.length) return "";
+  const prev = state.drawerHistory[state.drawerHistory.length - 1];
+  return `<div class="drawer-back-bar"><button type="button" class="btn btn--subtle" data-drawer-back="1">← 返回「${esc(prev.loc || "上一頁")}」</button></div>`;
+}
+
+/* ==========================================================================
    Drawer Renderers for All 3D Objects
    ========================================================================== */
-function openDrawer(view, locationLabel) {
+function openDrawer(view, locationLabel, opts = {}) {
+  if (opts.pushHistory && state.drawerOpen && state.drawerView && state.drawerView !== view) {
+    state.drawerHistory.push({ view: state.drawerView, loc: state.drawerLoc });
+  } else if (!opts.preserveHistory) {
+    state.drawerHistory = [];
+  }
   state.drawerOpen = true;
   state.drawerView = view;
+  state.drawerLoc = locationLabel || state.drawerLoc || "";
   const backdrop = document.getElementById("drawer-backdrop");
   const locTag = document.getElementById("drawer-location-tag");
   if (locTag && locationLabel) locTag.textContent = locationLabel;
@@ -314,6 +362,7 @@ function openDrawer(view, locationLabel) {
 
 function closeDrawer() {
   state.drawerOpen = false;
+  state.drawerHistory = [];
   const backdrop = document.getElementById("drawer-backdrop");
   backdrop.classList.remove("is-open");
   backdrop.setAttribute("aria-hidden", "true");
@@ -325,9 +374,72 @@ async function renderDrawerContent() {
   if (!body || !state.core) return;
   const c = state.core;
   const v = state.drawerView;
+  const backBar = renderDrawerBackBar();
+
+  if (v === "sitemap") {
+    body.innerHTML = `
+      <h2 id="drawer-title">網頁地圖 · 快速導覽</h2>
+      <p style="color:var(--ink-secondary);margin-bottom:0.8rem;">點擊以下任何一個項目，即可直接跳轉到對應教會空間並打開相關資料，無須逐個空間尋找：</p>
+      <div class="sitemap-grid">
+        <section class="sitemap-card">
+          <div class="sitemap-card__head">
+            <h3 style="margin:0;font-size:1.08rem;">正門（祥華商場 L304）</h3>
+            <button type="button" class="btn btn--subtle" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.8rem;" data-sitemap-station="0">前往空間</button>
+          </div>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0;">商場玻璃門面及五堂崇拜時間橫額</p>
+          <div class="sitemap-links">
+            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="schedule" data-sitemap-loc="崇拜接待桌">各堂崇拜時間</button>
+          </div>
+        </section>
+
+        <section class="sitemap-card">
+          <div class="sitemap-card__head">
+            <h3 style="margin:0;font-size:1.08rem;">接待處 · 銘恩園</h3>
+            <button type="button" class="btn btn--subtle" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.8rem;" data-sitemap-station="1">前往空間</button>
+          </div>
+          <div class="sitemap-links">
+            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="center-events" data-sitemap-loc="銘恩園服務中心 · 中心活動">中心活動海報</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="mingen" data-sitemap-loc="銘恩園服務中心">銘恩園服務中心</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="news" data-sitemap-loc="最新消息及活動報名">教會最新消息</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="pdf" data-sitemap-loc="崇拜程序表及聚會時間">崇拜程序表</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="giving" data-sitemap-loc="奉獻方法">奉獻方法</button>
+            <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--wa">${WA_ICON_SVG}中心社工</a>
+            <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--wa">${WA_ICON_SVG}教會幹事</a>
+          </div>
+        </section>
+
+        <section class="sitemap-card">
+          <div class="sitemap-card__head">
+            <h3 style="margin:0;font-size:1.08rem;">禮堂</h3>
+            <button type="button" class="btn btn--subtle" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.8rem;" data-sitemap-station="2">前往空間</button>
+          </div>
+          <div class="sitemap-links">
+            <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="theme-live" data-sitemap-loc="年度主題與主日午堂直播">年度主題及午堂直播</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="pastoral" data-sitemap-subtab="sermons" data-sitemap-loc="牧聲道 · 講道與靈修">崇拜講道紀錄</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="pastoral" data-sitemap-subtab="devotionals" data-sitemap-loc="牧聲道 · 講道與靈修">釋經靈修及文章</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="2" data-sitemap-view="hymns" data-sitemap-loc="粉嶺堂原創詩歌">粉嶺堂原創詩歌</button>
+          </div>
+        </section>
+
+        <section class="sitemap-card">
+          <div class="sitemap-card__head">
+            <h3 style="margin:0;font-size:1.08rem;">活動室 · 圖書館</h3>
+            <button type="button" class="btn btn--subtle" style="min-height:32px;padding:0.2rem 0.65rem;font-size:0.8rem;" data-sitemap-station="3">前往空間</button>
+          </div>
+          <div class="sitemap-links">
+            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="courses" data-sitemap-loc="神學及聖經課程 · 圖書館">神學及聖經課程</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="fellowships" data-sitemap-loc="各團契及小組">各團契及小組</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="booking" data-sitemap-loc="會友預約場地">會友預約場地</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="links" data-sitemap-loc="主內連結">主內連結（姊妹堂及機構）</button>
+            <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="about" data-sitemap-loc="認識教會及聯絡牧者">認識教會及牧者團隊</button>
+          </div>
+        </section>
+      </div>`;
+    return;
+  }
 
   if (v === "mingen") {
-    body.innerHTML = `
+    body.innerHTML = `${backBar}
       <h2 id="drawer-title">銘恩園服務中心 · 社區資源網絡</h2>
       <p style="color:var(--ink-secondary);">基督教銘恩堂粉嶺堂於祥華商場 L304 室開辦之社區服務中心，透過多元社區活動、長者及照顧者支援、興趣班及鄰舍關懷，服侍粉嶺區街坊。</p>
       <img src="./assets/spaces/space-entrance.jpg?v=20261216r19" alt="銘恩園服務中心門面及接待處" style="width:100%;border-radius:12px;border:1px solid var(--border-subtle);margin:0.8rem 0 1.25rem;" />
@@ -364,7 +476,7 @@ async function renderDrawerContent() {
         return;
       }
     }
-    body.innerHTML = `
+    body.innerHTML = `${backBar}
       <h2 id="drawer-title">銘恩園服務中心 · 中心活動</h2>
       <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">點擊下方中心活動海報可放大查閱完整內容及報名詳情（此頁海報與接待處左牆 3D 報告板同步輪播）：</p>
       <div class="cards-grid" style="margin-bottom:1.25rem;">
@@ -466,10 +578,10 @@ async function renderDrawerContent() {
         </div>`;
     }
 
-    body.innerHTML = `
+    body.innerHTML = `${backBar}
       <h2 id="drawer-title">崇拜程序表及聚會時間</h2>
       <div class="subtabs">
-        <button type="button" class="chip ${sub === "pdf" ? "is-active" : ""}" data-btab="pdf">本週及歷年程序表</button>
+        <button type="button" class="chip ${sub === "pdf" ? "is-active" : ""}" data-btab="pdf">本週程序表</button>
         <button type="button" class="chip ${sub === "schedule" ? "is-active" : ""}" data-btab="schedule">各堂崇拜時間</button>
         <button type="button" class="chip ${sub === "weather" ? "is-active" : ""}" data-btab="weather">惡劣天氣指引</button>
         <button type="button" class="chip ${sub === "forms" ? "is-active" : ""}" data-btab="forms">點到卡表格</button>
@@ -603,7 +715,9 @@ async function renderDrawerContent() {
     const sub = state.pastoralSubtab === "devotionals" ? "devotionals" : "sermons";
     if (sub === "sermons") {
       const sRes = buildSermonTableHtml();
-      body.innerHTML = `
+      const sYears = Array.from(new Set(state.core.sermons.map((s) => (s.date || "").slice(0, 4)).filter((y) => /^\d{4}$/.test(y)))).sort().reverse();
+      const sServices = Array.from(new Set(state.core.sermons.map((s) => s.service).filter(Boolean)));
+      body.innerHTML = `${backBar}
         <h2 id="drawer-title">牧聲道 — 講道與靈修</h2>
         <div class="subtabs">
           <button type="button" class="chip is-active" data-ptab="sermons">崇拜講道紀錄</button>
@@ -611,24 +725,50 @@ async function renderDrawerContent() {
         </div>
         <div class="toolbar">
           <input id="sermon-search" type="search" class="search-input" placeholder="搜尋講題、牧者、經文或日期…" value="${esc(state.sermonQuery)}" />
+          <select id="sermon-sort" class="select-input" aria-label="講道排序">
+            <option value="newest" ${state.sermonSort === "newest" ? "selected" : ""}>最新 ➔ 最舊</option>
+            <option value="oldest" ${state.sermonSort === "oldest" ? "selected" : ""}>最舊 ➔ 最新</option>
+          </select>
+          <select id="sermon-year" class="select-input" aria-label="按年份篩選">
+            <option value="all">全部年份</option>
+            ${sYears.map((y) => `<option value="${esc(y)}" ${state.sermonYear === y ? "selected" : ""}>${esc(y)} 年</option>`).join("")}
+          </select>
+          <select id="sermon-service" class="select-input" aria-label="按堂別篩選">
+            <option value="all">全部堂別</option>
+            ${sServices.map((sv) => `<option value="${esc(sv)}" ${state.sermonService === sv ? "selected" : ""}>${esc(sv)}</option>`).join("")}
+          </select>
           <span id="sermon-count-lbl" class="tabular" style="font-size:0.86rem;color:var(--ink-secondary);">顯示 ${sRes.count} 項</span>
         </div>
         <div id="sermon-results-box">${sRes.html}</div>`;
     } else {
       const dRes = buildDevotionalListHtml();
+      const devItemsOnly = state.devotionals.items.filter((it) => it.kind !== "course");
+      const dYears = Array.from(new Set(devItemsOnly.map((it) => (it.date || "").slice(0, 4)).filter((y) => /^\d{4}$/.test(y)))).sort().reverse();
       const devOnlySeries = state.devotionals.series.filter((sr) => sr.kind !== "course");
-      body.innerHTML = `
+      body.innerHTML = `${backBar}
         <h2 id="drawer-title">牧聲道 — 講道與靈修</h2>
         <div class="subtabs">
           <button type="button" class="chip" data-ptab="sermons">崇拜講道紀錄</button>
           <button type="button" class="chip is-active" data-ptab="devotionals">釋經靈修及文章</button>
         </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.85rem;">
+          <button type="button" class="chip chip--oak ${state.devotionalCategory === "all" ? "is-active" : ""}" data-dev-cat="all">全部類別</button>
+          ${DEVOTIONAL_CATEGORIES.map((cat) => `<button type="button" class="chip chip--oak ${state.devotionalCategory === cat ? "is-active" : ""}" data-dev-cat="${esc(cat)}">${esc(cat)}</button>`).join("")}
+        </div>
         <div class="toolbar">
-          <select id="series-select" class="select-input">
-            <option value="all">全部靈修系列</option>
+          <input id="dev-search" type="search" class="search-input" placeholder="搜尋靈修標題或經文關鍵字…" value="${esc(state.devotionalQuery)}" />
+          <select id="dev-sort" class="select-input" aria-label="靈修排序">
+            <option value="newest" ${state.devotionalSort === "newest" ? "selected" : ""}>最新 ➔ 最舊</option>
+            <option value="oldest" ${state.devotionalSort === "oldest" ? "selected" : ""}>最舊 ➔ 最新</option>
+          </select>
+          <select id="dev-year" class="select-input" aria-label="按年份篩選">
+            <option value="all">全部年份</option>
+            ${dYears.map((y) => `<option value="${esc(y)}" ${state.devotionalYear === y ? "selected" : ""}>${esc(y)} 年</option>`).join("")}
+          </select>
+          <select id="series-select" class="select-input" aria-label="按靈修系列篩選">
+            <option value="all">全部系列</option>
             ${devOnlySeries.map((sr) => `<option value="${esc(sr.name)}" ${sr.name === state.devotionalSeries ? "selected" : ""}>${esc(sr.name)}</option>`).join("")}
           </select>
-          <input id="dev-search" type="search" class="search-input" placeholder="搜尋靈修標題或經文關鍵字…" value="${esc(state.devotionalQuery)}" />
           <span id="dev-count-lbl" class="tabular" style="font-size:0.86rem;color:var(--ink-secondary);">顯示 ${dRes.count} 項</span>
         </div>
         <div id="dev-results-box">${dRes.html}</div>`;
@@ -707,7 +847,10 @@ async function renderDrawerContent() {
       return;
     }
 
-    body.innerHTML = `
+    const filteredCourseSeries = courseSeries.filter(
+      (sr) => state.courseCategory === "all" || classifyCourseSeries(sr.name) === state.courseCategory
+    );
+    body.innerHTML = `${backBar}
       <h2 id="drawer-title">神學及聖經課程 · 教會圖書館</h2>
       <div class="subtabs">
         <button type="button" class="chip ${sub === "series" ? "is-active" : ""}" data-ltab="series">神學及聖經課程系列</button>
@@ -720,12 +863,20 @@ async function renderDrawerContent() {
           ${c.resources.libraryGuideImage ? `<img src="${esc(c.resources.libraryGuideImage)}" alt="圖書館借閱方法" style="width:100%;border-radius:10px;border:1px solid var(--border-subtle);" />` : ""}
         </div>
       ` : `
+        <div style="display:flex;flex-wrap:wrap;gap:0.42rem;margin-bottom:1.05rem;">
+          <button type="button" class="chip chip--oak ${state.courseCategory === "all" ? "is-active" : ""}" data-course-cat="all">全部系列（${courseSeries.length}）</button>
+          ${COURSE_CATEGORIES.map((cat) => {
+            const cnt = courseSeries.filter((sr) => classifyCourseSeries(sr.name) === cat).length;
+            return `<button type="button" class="chip chip--oak ${state.courseCategory === cat ? "is-active" : ""}" data-course-cat="${esc(cat)}">${esc(cat)}（${cnt}）</button>`;
+          }).join("")}
+        </div>
         <div class="worship-grid">
-          ${courseSeries.map((sr) => `
+          ${filteredCourseSeries.map((sr) => `
             <article class="worship-card worship-card--featured">
-              <div class="worship-card__day">神學／聖經課程</div>
+              <div class="worship-card__day">${esc(classifyCourseSeries(sr.name))}</div>
               <h3 class="worship-card__name">${esc(sr.name)}</h3>
-              <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:0.6rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.65rem;gap:0.5rem;">
+                <span class="tabular" style="font-size:0.82rem;color:var(--ink-secondary);">共 ${sr.count || 1} 課</span>
                 <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.25rem 0.8rem;font-size:0.85rem;" data-pick-series="${esc(sr.name)}">進入觀看</button>
               </div>
             </article>`).join("")}
@@ -887,7 +1038,15 @@ async function renderDrawerContent() {
 
 function buildSermonTableHtml() {
   const q = state.sermonQuery.trim().toLowerCase();
-  const list = state.core.sermons.filter((s) => !q || `${s.date} ${s.service} ${s.speaker} ${s.title} ${s.scripture}`.toLowerCase().includes(q));
+  const list = state.core.sermons
+    .filter((s) => {
+      if (state.sermonYear !== "all" && !(s.date || "").startsWith(state.sermonYear)) return false;
+      if (state.sermonService !== "all" && s.service !== state.sermonService) return false;
+      if (q && !`${s.date} ${s.service} ${s.speaker} ${s.title} ${s.scripture}`.toLowerCase().includes(q)) return false;
+      return true;
+    })
+    .slice()
+    .sort((a, b) => state.sermonSort === "oldest" ? (a.date || "").localeCompare(b.date || "") : (b.date || "").localeCompare(a.date || ""));
   const per = 20;
   const pages = Math.max(1, Math.ceil(list.length / per));
   if (state.sermonPage > pages) state.sermonPage = 1;
@@ -916,12 +1075,19 @@ function buildSermonTableHtml() {
 function buildDevotionalListHtml() {
   const q = state.devotionalQuery.trim().toLowerCase();
   const sr = state.devotionalSeries;
-  const list = state.devotionals.items.filter(
-    (it) =>
-      it.kind !== "course" &&
-      (sr === "all" || it.tags.includes(sr)) &&
-      (!q || `${it.title} ${it.tags.join(" ")} ${it.excerpt}`.toLowerCase().includes(q))
-  );
+  const cat = state.devotionalCategory;
+  const yr = state.devotionalYear;
+  const list = state.devotionals.items
+    .filter(
+      (it) =>
+        it.kind !== "course" &&
+        (cat === "all" || classifyDevotionalItem(it) === cat) &&
+        (yr === "all" || (it.date || "").startsWith(yr)) &&
+        (sr === "all" || it.tags.includes(sr)) &&
+        (!q || `${it.title} ${it.tags.join(" ")} ${it.excerpt}`.toLowerCase().includes(q))
+    )
+    .slice()
+    .sort((a, b) => state.devotionalSort === "oldest" ? (a.date || "").localeCompare(b.date || "") : (b.date || "").localeCompare(a.date || ""));
   const per = 14;
   const pages = Math.max(1, Math.ceil(list.length / per));
   if (state.devotionalPage > pages) state.devotionalPage = 1;
@@ -978,8 +1144,34 @@ function bindUiEvents() {
     state.scene3d?.goToStation(0);
   });
 
+  document.getElementById("sitemap-btn")?.addEventListener("click", () => {
+    openDrawer("sitemap", "網頁地圖");
+  });
+
+  // Desktop hover preview tooltip for bottom 4 station buttons
+  const previewTip = document.getElementById("station-preview-tip");
+  const isTouchOnly = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  const showStationPreview = (btn) => {
+    if (!previewTip || isTouchOnly) return;
+    const text = btn.dataset.preview;
+    if (!text) return;
+    previewTip.innerHTML = `<span class="station-preview-tip__title">${esc(btn.textContent.trim())}</span>${esc(text)}`;
+    previewTip.hidden = false;
+    const rect = btn.getBoundingClientRect();
+    const cx = Math.max(150, Math.min(window.innerWidth - 150, rect.left + rect.width / 2));
+    previewTip.style.left = `${cx}px`;
+  };
+  const hideStationPreview = () => {
+    if (previewTip) previewTip.hidden = true;
+  };
+
   document.querySelectorAll(".station-btn").forEach((btn) => {
+    btn.addEventListener("mouseenter", () => showStationPreview(btn));
+    btn.addEventListener("focus", () => showStationPreview(btn));
+    btn.addEventListener("mouseleave", hideStationPreview);
+    btn.addEventListener("blur", hideStationPreview);
     btn.addEventListener("click", () => {
+      hideStationPreview();
       const idx = Number(btn.dataset.station);
       if (idx >= 1 && !state.musicStartedOnce) window.startEntranceMusic?.();
       closeDrawer();
@@ -1026,9 +1218,47 @@ function bindUiEvents() {
   // Delegated clicks inside drawer
   const body = document.getElementById("drawer-body");
   body?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-drawer-back]")) {
+      const prev = state.drawerHistory.pop();
+      if (prev) openDrawer(prev.view, prev.loc, { preserveHistory: true });
+      return;
+    }
+    const smBtn = e.target.closest("[data-sitemap-station]");
+    if (smBtn) {
+      const stIdx = Number(smBtn.dataset.sitemapStation);
+      const targetView = smBtn.dataset.sitemapView;
+      const targetLoc = smBtn.dataset.sitemapLoc;
+      const targetSub = smBtn.dataset.sitemapSubtab;
+      if (stIdx >= 1 && !state.musicStartedOnce) window.startEntranceMusic?.();
+      state.scene3d?.goToStation(stIdx);
+      if (targetView) {
+        if (targetView === "bulletins" && targetSub) state.bulletinSubtab = targetSub;
+        if (targetView === "pastoral" && targetSub) state.pastoralSubtab = targetSub;
+        state.selectedNewsId = null;
+        state.selectedCenterEventId = null;
+        openDrawer(targetView, targetLoc);
+      } else {
+        closeDrawer();
+      }
+      return;
+    }
     const openV = e.target.closest("[data-open-view]");
     if (openV) {
-      openDrawer(openV.dataset.openView, openV.dataset.openLoc);
+      openDrawer(openV.dataset.openView, openV.dataset.openLoc, { pushHistory: true });
+      return;
+    }
+    const devCat = e.target.closest("[data-dev-cat]");
+    if (devCat) {
+      state.devotionalCategory = devCat.dataset.devCat;
+      state.devotionalSeries = "all";
+      state.devotionalPage = 1;
+      renderDrawerContent();
+      return;
+    }
+    const courseCat = e.target.closest("[data-course-cat]");
+    if (courseCat) {
+      state.courseCategory = courseCat.dataset.courseCat;
+      renderDrawerContent();
       return;
     }
     const btab = e.target.closest("[data-btab]");
@@ -1110,6 +1340,26 @@ function bindUiEvents() {
     if (e.target.id === "series-select") {
       state.devotionalSeries = e.target.value;
       state.devotionalPage = 1;
+      renderDrawerContent();
+    } else if (e.target.id === "dev-sort") {
+      state.devotionalSort = e.target.value;
+      state.devotionalPage = 1;
+      renderDrawerContent();
+    } else if (e.target.id === "dev-year") {
+      state.devotionalYear = e.target.value;
+      state.devotionalPage = 1;
+      renderDrawerContent();
+    } else if (e.target.id === "sermon-sort") {
+      state.sermonSort = e.target.value;
+      state.sermonPage = 1;
+      renderDrawerContent();
+    } else if (e.target.id === "sermon-year") {
+      state.sermonYear = e.target.value;
+      state.sermonPage = 1;
+      renderDrawerContent();
+    } else if (e.target.id === "sermon-service") {
+      state.sermonService = e.target.value;
+      state.sermonPage = 1;
       renderDrawerContent();
     }
   });

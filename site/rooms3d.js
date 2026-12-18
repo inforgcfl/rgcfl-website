@@ -804,7 +804,7 @@ export function buildChurchWorld(scene, mats) {
     station: 1,
     title: "中心活動",
     subtitle: "海報輪播 · 社區活動",
-    anchor: [-3.28, 0.96, -4.35],
+    anchor: [-3.02, 1.02, -4.25],
     mobileAnchor: [-2.45, 1.98, -4.45],
     camFocus: { pos: [-1.15, 1.62, -3.55], look: [-3.34, 1.66, -4.35] },
     meshes: [boardFrame, boardBack, boardScreen],

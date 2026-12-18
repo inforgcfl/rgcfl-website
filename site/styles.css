@@ -267,6 +267,145 @@ p {
   display: none;
 }
 
+.hud-top-right {
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.hud-sitemap-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(184, 142, 88, 0.75);
+  color: var(--brand-navy);
+  padding: 0.5rem 0.92rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
+}
+
+.hud-sitemap-btn:hover {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Desktop Hover Preview Tooltip above Station Bar */
+.station-preview-tip {
+  position: fixed;
+  bottom: 5.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  background: rgba(30, 50, 126, 0.96);
+  color: #FFFFFF;
+  padding: 0.55rem 0.98rem;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.45;
+  box-shadow: 0 12px 28px rgba(20, 32, 82, 0.28);
+  pointer-events: none;
+  max-width: min(440px, 90vw);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.station-preview-tip[hidden] {
+  display: none;
+}
+
+.station-preview-tip__title {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #FFD98A;
+  margin-bottom: 0.12rem;
+}
+
+.sitemap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+.sitemap-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.05rem 1.1rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sitemap-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.55rem;
+}
+
+.sitemap-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+}
+
+.sitemap-pill {
+  background: var(--bg-linen);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  border-radius: 999px;
+  padding: 0.36rem 0.82rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.sitemap-pill:hover {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #FFFFFF;
+}
+
+.sitemap-pill--wa {
+  background: #E9F6EF;
+  border-color: #9DD6B7;
+  color: #166C3C;
+}
+
+.sitemap-pill--wa:hover {
+  background: #1B874B;
+  border-color: #1B874B;
+  color: #FFFFFF;
+}
+
+.drawer-back-bar {
+  margin-bottom: 0.9rem;
+}
+
 /* Spinning Vinyl Record Button with crisp upright "音樂" center label */
 .vinyl-btn {
   pointer-events: auto;
@@ -1194,6 +1333,21 @@ p {
   .article-row {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .hud-top {
+    padding: 0.7rem 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .hud-top-right {
+    gap: 0.4rem;
+  }
+
+  .hud-sitemap-btn {
+    padding: 0.4rem 0.66rem;
+    font-size: 0.78rem;
+    gap: 0.3rem;
   }
 
   .station-btn {

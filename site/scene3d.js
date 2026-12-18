@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261216r25";
-import { buildChurchWorld } from "./rooms3d.js?v=20261216r25";
+import { createMaterials } from "./materials3d.js?v=20261218r26";
+import { buildChurchWorld } from "./rooms3d.js?v=20261218r26";
 
 function isPortraitView() {
   return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
@@ -20,8 +20,8 @@ export const STATIONS = [
     index: 1,
     name: "接待處 · 銘恩園服務中心",
     hint: "左右輕移視角，點擊中心活動報告板、社工、程序表、奉獻箱、最新消息或「進入禮堂」",
-    pos: new THREE.Vector3(0.08, 1.62, -0.14),
-    look: new THREE.Vector3(0.95, 1.48, -5.2),
+    pos: new THREE.Vector3(0.12, 1.62, 0.25),
+    look: new THREE.Vector3(0.35, 1.48, -5.2),
     mobilePos: new THREE.Vector3(0.38, 1.64, -0.22),
     mobileLook: new THREE.Vector3(0.35, 1.46, -5.2)
   },
@@ -591,8 +591,9 @@ export class ChurchScene3D {
         this.dragStartX = e.clientX;
         this.dragStartY = e.clientY;
       } else if (e.pointerType === "mouse") {
-        // Gentle parallax micro-look ONLY on desktop mouse hover (never snaps mobile touch back!)
-        this.targetYaw = -nx * 0.2;
+        // Smooth desktop mouse look — wider pan in Reception so both left Center Board & right TV are effortlessly clickable without dragging!
+        const hoverSpan = this.currentStation === 1 ? 0.44 : 0.24;
+        this.targetYaw = -nx * hoverSpan;
         this.targetPitch = ny * 0.09;
       }
 
