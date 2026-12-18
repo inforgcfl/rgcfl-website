@@ -241,8 +241,9 @@ p {
 .hud-brand__title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.2;
+  white-space: nowrap;
   display: block;
 }
 
@@ -274,6 +275,7 @@ p {
 .hud-top-right {
   pointer-events: none;
   display: inline-flex;
+  flex-direction: row-reverse;
   align-items: center;
   gap: 0.6rem;
   flex-shrink: 0;
@@ -1602,12 +1604,28 @@ p {
     gap: 0.45rem;
   }
 
+  .hud-brand {
+    padding: 0.42rem 0.85rem 0.42rem 0.52rem;
+    gap: 0.52rem;
+  }
+
+  .hud-brand__logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hud-brand__title {
+    font-size: 0.94rem;
+  }
+
   .hud-top-right {
-    gap: 0.4rem;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.42rem;
   }
 
   .hud-sitemap-btn {
-    padding: 0.4rem 0.66rem;
+    padding: 0.38rem 0.68rem;
     font-size: 0.78rem;
     gap: 0.3rem;
   }

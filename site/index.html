@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=LXGW+WenKai+TC:wght@700&family=Lato:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261218r31" />
+  <link rel="stylesheet" href="./styles.css?v=20261218r32" />
   <script>
     (function () {
       try {
@@ -41,23 +41,12 @@
   <header class="hud-top">
     <button type="button" class="hud-brand" id="hud-brand-home" title="返回 L304 正門走廊">
       <img src="./assets/logo.png" alt="粉嶺堂會徽" class="hud-brand__logo" width="38" height="38" />
-      <span style="text-align:left;">
-        <span class="hud-brand__title">基督教銘恩堂粉嶺堂</span>
-        <span class="hud-brand__room" id="hud-room-name">祥華商場 L304 正門</span>
-      </span>
+      <span class="hud-brand__title">基督教銘恩堂粉嶺堂</span>
     </button>
 
     <div id="urgent-banner" class="hud-urgent" role="region" aria-label="特別聚會通告" hidden></div>
 
     <div class="hud-top-right">
-      <button type="button" id="sitemap-btn" class="hud-sitemap-btn" aria-label="打開網站導覽" title="瀏覽教會與中心資訊目錄">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-          <line x1="8" y1="2" x2="8" y2="18"></line>
-          <line x1="16" y1="6" x2="16" y2="22"></line>
-        </svg>
-        <span>網站導覽</span>
-      </button>
       <button type="button" id="vinyl-btn" class="vinyl-btn" aria-label="播放或暫停背景詩歌《獻呈銘恩祭》" aria-pressed="false" title="點擊播放／暫停背景音樂">
         <div class="vinyl-disc"></div>
         <span class="vinyl-label" aria-hidden="true">音樂</span>
@@ -66,6 +55,14 @@
           <path d="M18 6 L13 24 L8 28" stroke="#E5DDD0" stroke-width="2.2" stroke-linecap="round" />
           <rect x="5" y="26" width="5" height="4" rx="1" transform="rotate(-25 5 26)" fill="#B88E58" />
         </svg>
+      </button>
+      <button type="button" id="sitemap-btn" class="hud-sitemap-btn" aria-label="打開網站導覽" title="瀏覽教會與中心資訊目錄">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+          <line x1="8" y1="2" x2="8" y2="18"></line>
+          <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+        <span>網站導覽</span>
       </button>
     </div>
   </header>
@@ -114,6 +111,6 @@
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast-live" aria-live="polite" style="position:fixed; bottom:84px; right:20px; z-index:999; pointer-events:none;"></div>
 
-  <script type="module" src="./app.js?v=20261218r31"></script>
+  <script type="module" src="./app.js?v=20261218r32"></script>
 </body>
 </html>

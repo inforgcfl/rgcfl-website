@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r31";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r32";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -388,8 +388,10 @@ async function renderDrawerContent() {
           <div style="font-size:0.86rem;color:#DAC1BA;">粉嶺祥華商場 L304 室</div>
         </div>
         <div class="ed-hero__meta">
-          <div style="font-weight:700;color:#FFFFFF;">主日崇拜</div>
-          <div class="tabular">午堂 10:30（直播）· 早堂 09:00 · 青崇 12:30</div>
+          <div style="font-weight:700;color:#FFFFFF;margin-bottom:0.2rem;">主日崇拜</div>
+          <div class="tabular">午堂 10:30（直播 · 兒童主日學）</div>
+          <div class="tabular">早堂 09:00</div>
+          <div class="tabular">青崇 12:30</div>
         </div>
       </section>
 
@@ -440,7 +442,7 @@ async function renderDrawerContent() {
         </section>
 
         <section class="sitemap-card sitemap-card--photo">
-          <img src="./assets/spaces/space-reception.jpg" alt="教會接待處" class="sitemap-card__thumb" data-sitemap-station="1" />
+          <img src="./assets/spaces/space-reception.jpg?v=20261218r32" alt="教會接待處" class="sitemap-card__thumb" data-sitemap-station="1" />
           <div class="sitemap-card__body">
             <div class="sitemap-card__head">
               <h3 style="margin:0;font-size:1.08rem;">教會接待處</h3>
@@ -456,7 +458,7 @@ async function renderDrawerContent() {
         </section>
 
         <section class="sitemap-card sitemap-card--photo">
-          <img src="./assets/spaces/space-sanctuary.jpg" alt="L304 禮堂" class="sitemap-card__thumb" data-sitemap-station="2" />
+          <img src="./assets/spaces/space-sanctuary.jpg?v=20261218r32" alt="L304 禮堂" class="sitemap-card__thumb" style="object-position:center 16%;" data-sitemap-station="2" />
           <div class="sitemap-card__body">
             <div class="sitemap-card__head">
               <h3 style="margin:0;font-size:1.08rem;">禮堂</h3>
@@ -472,7 +474,7 @@ async function renderDrawerContent() {
         </section>
 
         <section class="sitemap-card sitemap-card--photo">
-          <img src="./assets/spaces/space-library.jpg" alt="多功能活動室與教會圖書館" class="sitemap-card__thumb" data-sitemap-station="3" />
+          <img src="./assets/spaces/space-library.jpg?v=20261218r32" alt="多功能活動室與教會圖書館" class="sitemap-card__thumb" data-sitemap-station="3" />
           <div class="sitemap-card__body">
             <div class="sitemap-card__head">
               <h3 style="margin:0;font-size:1.08rem;">活動室 · 圖書館</h3>
@@ -501,7 +503,7 @@ async function renderDrawerContent() {
             <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="center-events" data-sitemap-loc="銘恩園服務中心 · 中心活動">中心活動海報</button>
             <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="mingen" data-sitemap-loc="銘恩園服務中心">中心簡介及資料</button>
             <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="sitemap-pill">${FB_ICON_SVG}Facebook</a>
-            <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--ig">${IG_ICON_SVG}Instagram (rgcsc.info)</a>
+            <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--ig">${IG_ICON_SVG}Instagram</a>
             <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--wa">${WA_ICON_SVG}中心社工</a>
           </div>
         </div>
@@ -520,7 +522,7 @@ async function renderDrawerContent() {
         <p class="tabular" style="margin-bottom:1rem;"><strong>中心社工 WhatsApp：</strong><a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer">5404 3245</a>（教會查詢：<a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.church.phone)}</a>）</p>
         <div class="btn-row">
           <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook 專頁</a>
-          <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram（rgcsc.info）</a>
+          <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram</a>
           <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 中心社工（5404 3245）</a>
           <button type="button" class="btn btn--oak" data-open-view="center-events" data-open-loc="銘恩園服務中心 · 中心活動">查看「銘恩園服務中心」活動海報</button>
         </div>
@@ -542,7 +544,7 @@ async function renderDrawerContent() {
           <div class="btn-row" style="margin-bottom:1rem;">
             <a href="${esc(signupHref)}" target="_blank" rel="noopener noreferrer" class="btn ${isWa ? "btn--whatsapp" : "btn--primary"}">${isWa ? WA_ICON_SVG + "WhatsApp 中心社工報名（5404 3245）" : "填寫中心活動網上報名表格"}</a>
             <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook</a>
-            <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}IG（rgcsc.info）</a>
+            <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram</a>
           </div>
           <div class="giving-card reader-content">${item.html}</div>`;
         enhanceWhatsAppLinks(body);
@@ -566,7 +568,7 @@ async function renderDrawerContent() {
       </div>
       <div class="btn-row">
         <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook 專頁</a>
-        <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram（rgcsc.info）</a>
+        <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram</a>
         <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 中心社工（5404 3245）</a>
       </div>`;
     return;
@@ -632,8 +634,8 @@ async function renderDrawerContent() {
             <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);">可直接打開查閱，或下載轉發親友。</p>
           </div>
           <div class="btn-row">
-            <a href="./assets/rgcfl-worship-flyer-2027.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="min-height:44px;padding:0.4rem 0.95rem;">查看單張 PDF</a>
-            <a href="./assets/rgcfl-worship-flyer-2027.pdf" download="基督教銘恩堂粉嶺堂-2027崇拜時間單張.pdf" class="btn btn--oak" style="min-height:44px;padding:0.4rem 0.95rem;">下載 PDF</a>
+            <a href="./assets/rgcfl-worship-flyer-2027.pdf?v=20261218r32" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="min-height:44px;padding:0.4rem 0.95rem;">查看單張 PDF</a>
+            <a href="./assets/rgcfl-worship-flyer-2027.pdf?v=20261218r32" download="基督教銘恩堂粉嶺堂-2027崇拜時間單張.pdf" class="btn btn--oak" style="min-height:44px;padding:0.4rem 0.95rem;">下載 PDF</a>
           </div>
         </div>
         <div class="worship-grid" style="margin-bottom:1.25rem;">
