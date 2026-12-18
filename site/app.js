@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r34";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r35";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -8,7 +8,7 @@ const DEFAULT_CENTER_EVENTS = [
     cover: "",
     accentBg: "#F4EFE2",
     summary: "由國家職業技能中級茶藝師即場沖泡與茶藝演示，認識傳統茶文化、「一字觀心」書寫察看當下自己。地點：粉嶺祥華商場三樓 L304 室（免費參加）。",
-    html: "<p><strong>週六社區茶室</strong></p><p>活動由國家職業技能中級茶藝師即場沖泡、茶藝演示，認識傳統茶文化，並透過「一字觀心」書寫察看當下自己。</p><p><strong>時間：</strong>逢每月第 4 個星期六 下午 2:00 – 3:30<br /><strong>地點：</strong>粉嶺祥華商場三樓 L304 室<br /><strong>費用：</strong>免費參加（歡迎經下方按鈕 WhatsApp 社工余 Sir 報名）</p>",
+    html: "<p><strong>週六社區茶室</strong></p><p>活動由國家職業技能中級茶藝師即場沖泡、茶藝演示，認識傳統茶文化，並透過「一字觀心」書寫察看當下自己。</p><p><strong>時間：</strong>逢每月第 4 個週六 下午 2:00 – 3:30<br /><strong>地點：</strong>粉嶺祥華商場三樓 L304 室<br /><strong>費用：</strong>免費參加（歡迎經下方按鈕 WhatsApp 中心社工報名）</p>",
     formUrl: "https://wa.me/85254043245"
   },
   {
