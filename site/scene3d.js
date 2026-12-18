@@ -1,6 +1,13 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261218r39";
-import { buildChurchWorld } from "./rooms3d.js?v=20261218r39";
+import { createMaterials } from "./materials3d.js?v=20261219r42";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r42";
+
+// One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
+const STATION_GUIDE_HOTSPOTS = {
+  1: "reception-worship-desk",
+  2: "sanctuary-pulpit-cross",
+  3: "library-courses-books"
+};
 
 function isPortraitView() {
   return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
@@ -128,11 +135,12 @@ function easeInOutCubic(t) {
 }
 
 export class ChurchScene3D {
-  constructor({ container, hotspotsLayer, onHotspotTrigger, onStationChange }) {
+  constructor({ container, hotspotsLayer, onHotspotTrigger, onStationChange, onWebglLost }) {
     this.container = container;
     this.hotspotsLayer = hotspotsLayer;
     this.onHotspotTrigger = onHotspotTrigger;
     this.onStationChange = onStationChange;
+    this.onWebglLost = onWebglLost;
 
     this.currentStation = 0;
     this.isTransitioning = false;
@@ -188,17 +196,26 @@ export class ChurchScene3D {
     this.camera = new THREE.PerspectiveCamera(54, w / h, 0.1, 60);
     this._syncFovForAspect(w / h);
 
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || Math.min(w, h) < 768;
+    this.isMobileDevice = isMobile;
+
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
-      powerPreference: "high-performance",
-      logarithmicDepthBuffer: true
+      powerPreference: isMobile ? "default" : "high-performance"
     });
     this.renderer.setSize(w, h);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.06;
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.enabled = !isMobile;
+    if (!isMobile) {
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    }
+
+    this.renderer.domElement.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      if (this.onWebglLost) this.onWebglLost();
+    });
 
     this.container.innerHTML = "";
     this.container.appendChild(this.renderer.domElement);
@@ -583,6 +600,11 @@ export class ChurchScene3D {
     this.doorState.frosted = clamped >= 2 || fromIdx >= 2 ? 1 : 0;
     this.doorState.partition = clamped >= 3 || fromIdx >= 3 ? 1 : 0;
 
+    // Warm golden "榮光" glory shine when pushing open the front door into Reception
+    if (fromIdx === 0 && clamped === 1 && typeof window.triggerGloryShine === "function") {
+      window.triggerGloryShine();
+    }
+
     // Entering Reception always starts the right-hand TV on Slide 0 (2027 Annual Theme) first
     if (clamped === 1 && this.newsTvSlides.length > 0) {
       this.currentNewsTvIdx = 0;
@@ -813,6 +835,10 @@ export class ChurchScene3D {
       this.activeCurves.lookCurve.getPointAt(t, this.camLook);
       if (rawT >= 1) {
         this.isTransitioning = false;
+        const guideId = STATION_GUIDE_HOTSPOTS[this.currentStation];
+        if (guideId) {
+          this.openPinOrb(guideId);
+        }
       }
     } else if (this.focusOverride) {
       this.camPos.lerp(this.focusOverride.pos, 0.08);

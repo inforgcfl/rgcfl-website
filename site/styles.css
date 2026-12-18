@@ -144,6 +144,53 @@ p {
   cursor: pointer;
 }
 
+/* Warm Golden Heavenly Glory Shine Overlay when pushing open the front door */
+.glory-shine {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 250, 224, 0.94) 0%, rgba(255, 226, 152, 0.62) 26%, rgba(255, 206, 112, 0.22) 54%, rgba(255, 248, 232, 0) 78%),
+    conic-gradient(from 0deg at 50% 34%,
+      rgba(255, 240, 190, 0) 0deg,
+      rgba(255, 244, 204, 0.28) 18deg,
+      rgba(255, 240, 190, 0) 40deg,
+      rgba(255, 244, 204, 0.24) 75deg,
+      rgba(255, 240, 190, 0) 110deg,
+      rgba(255, 244, 204, 0.26) 150deg,
+      rgba(255, 240, 190, 0) 195deg,
+      rgba(255, 244, 204, 0.24) 245deg,
+      rgba(255, 240, 190, 0) 290deg,
+      rgba(255, 244, 204, 0.28) 330deg,
+      rgba(255, 240, 190, 0) 360deg);
+  mix-blend-mode: screen;
+}
+
+.glory-shine.is-shining {
+  animation: gloryBloom 1.85s cubic-bezier(0.22, 0.9, 0.32, 1) forwards;
+}
+
+@keyframes gloryBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  26% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+  58% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
 .preloader {
   position: fixed;
   inset: 0;

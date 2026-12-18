@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r41";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r42";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1527,69 +1527,99 @@ function bindUiEvents() {
 /* ==========================================================================
    Bootstrap
    ========================================================================== */
+window.triggerGloryShine = () => {
+  const el = document.getElementById("glory-shine");
+  if (!el) return;
+  el.classList.remove("is-shining");
+  void el.offsetWidth; // restart animation cleanly
+  el.classList.add("is-shining");
+  clearTimeout(window.triggerGloryShine._t);
+  window.triggerGloryShine._t = setTimeout(() => el.classList.remove("is-shining"), 1950);
+};
+
+function activate2DFallback() {
+  document.getElementById("preloader")?.classList.add("is-done");
+  const container = document.getElementById("webgl-container");
+  if (container) {
+    container.style.background = "linear-gradient(180deg, rgba(28,24,20,0.45) 0%, rgba(28,24,20,0.72) 100%), url('./assets/spaces/space-sanctuary.jpg') center/cover no-repeat";
+  }
+  if (!state.drawerOpen) {
+    openDrawer("sitemap", "網站導覽");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  // Hard safety timer so preloader can NEVER freeze on older phones
+  setTimeout(() => document.getElementById("preloader")?.classList.add("is-done"), 3200);
+
   initFontSwitcher();
   await loadData();
   initAudioController();
   bindUiEvents();
 
-  state.scene3d = new ChurchScene3D({
-    container: document.getElementById("webgl-container"),
-    hotspotsLayer: document.getElementById("hotspots-layer"),
-    onStationChange: (st) => syncStationHud(st),
-    onHotspotTrigger: (hs) => {
-      if (hs.action.type === "enter-church") {
-        window.startEntranceMusic?.();
-        state.scene3d.goToStation(1);
-      } else if (hs.action.type === "goto-station") {
-        state.scene3d.goToStation(hs.action.station);
-      } else if (hs.action.type === "external-url") {
-        window.open(hs.action.url, "_blank", "noopener,noreferrer");
-      } else if (hs.action.type === "toggle-fridge") {
-        const isOpen = state.scene3d.toggleFridge();
-        const bubble = document.getElementById("fridge-egg-bubble");
-        const pt = state.scene3d.getFridgeScreenAnchor();
-        if (isOpen) {
-          clearTimeout(positionFridgeBubble._hideT);
-          const msg = FRIDGE_EASTER_VERSES[fridgeVerseIdx % FRIDGE_EASTER_VERSES.length];
-          fridgeVerseIdx += 1;
-          launchDomConfetti(pt.x, pt.y);
-          if (bubble) {
-            bubble.textContent = msg;
-            bubble.hidden = false;
-            positionFridgeBubble();
-          }
-        } else {
-          if (bubble) {
-            bubble.textContent = "❄️ 雪櫃門關好啦，節約能源！";
-            bubble.hidden = false;
-            positionFridgeBubble();
+  try {
+    state.scene3d = new ChurchScene3D({
+      container: document.getElementById("webgl-container"),
+      hotspotsLayer: document.getElementById("hotspots-layer"),
+      onStationChange: (st) => syncStationHud(st),
+      onWebglLost: () => activate2DFallback(),
+      onHotspotTrigger: (hs) => {
+        if (hs.action.type === "enter-church") {
+          window.startEntranceMusic?.();
+          state.scene3d.goToStation(1);
+        } else if (hs.action.type === "goto-station") {
+          state.scene3d.goToStation(hs.action.station);
+        } else if (hs.action.type === "external-url") {
+          window.open(hs.action.url, "_blank", "noopener,noreferrer");
+        } else if (hs.action.type === "toggle-fridge") {
+          const isOpen = state.scene3d.toggleFridge();
+          const bubble = document.getElementById("fridge-egg-bubble");
+          const pt = state.scene3d.getFridgeScreenAnchor();
+          if (isOpen) {
             clearTimeout(positionFridgeBubble._hideT);
-            positionFridgeBubble._hideT = setTimeout(() => { bubble.hidden = true; }, 2000);
+            const msg = FRIDGE_EASTER_VERSES[fridgeVerseIdx % FRIDGE_EASTER_VERSES.length];
+            fridgeVerseIdx += 1;
+            launchDomConfetti(pt.x, pt.y);
+            if (bubble) {
+              bubble.textContent = msg;
+              bubble.hidden = false;
+              positionFridgeBubble();
+            }
+          } else {
+            if (bubble) {
+              bubble.textContent = "❄️ 雪櫃門關好啦，節約能源！";
+              bubble.hidden = false;
+              positionFridgeBubble();
+              clearTimeout(positionFridgeBubble._hideT);
+              positionFridgeBubble._hideT = setTimeout(() => { bubble.hidden = true; }, 2000);
+            }
           }
+        } else if (hs.action.type === "drawer") {
+          state.selectedNewsId = null;
+          state.selectedCenterEventId = null;
+          if (hs.action.view === "center-events" && state.centerEvents.length > 0 && hs.id === "reception-center-events-board") {
+            const curEv = state.centerEvents[state.scene3d.currentCenterIdx];
+            if (curEv) state.selectedCenterEventId = curEv.id;
+          }
+          if (hs.action.view === "pastoral") {
+            state.pastoralSubtab = "sermons";
+            state.devotionalSeries = "all";
+          }
+          if (hs.action.view === "courses") {
+            state.librarySubtab = "series";
+          }
+          openDrawer(hs.action.view, hs.action.location);
         }
-      } else if (hs.action.type === "drawer") {
-        state.selectedNewsId = null;
-        state.selectedCenterEventId = null;
-        if (hs.action.view === "center-events" && state.centerEvents.length > 0 && hs.id === "reception-center-events-board") {
-          const curEv = state.centerEvents[state.scene3d.currentCenterIdx];
-          if (curEv) state.selectedCenterEventId = curEv.id;
-        }
-        if (hs.action.view === "pastoral") {
-          state.pastoralSubtab = "sermons";
-          state.devotionalSeries = "all";
-        }
-        if (hs.action.view === "courses") {
-          state.librarySubtab = "series";
-        }
-        openDrawer(hs.action.view, hs.action.location);
       }
-    }
-  });
+    });
 
-  state.scene3d.setCenterEvents(state.centerEvents);
-  state.scene3d.setNewsTvSlides(state.core.news);
-  state.scene3d.onFrameTick = () => positionFridgeBubble();
+    state.scene3d.setCenterEvents(state.centerEvents);
+    state.scene3d.setNewsTvSlides(state.core.news);
+    state.scene3d.onFrameTick = () => positionFridgeBubble();
+  } catch (err) {
+    console.warn("3D WebGL unavailable on this device; switching to 2D navigation:", err);
+    activate2DFallback();
+  }
 
   setTimeout(() => {
     document.getElementById("preloader")?.classList.add("is-done");
