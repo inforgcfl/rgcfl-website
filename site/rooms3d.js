@@ -712,8 +712,8 @@ export function buildChurchWorld(scene, mats) {
   storefrontBanner.position.set(0.84, 0.39, 0.038);
   root.add(storefrontBanner);
 
-  const mallLight = new THREE.PointLight(0xFFF2DC, 5.8, 11);
-  mallLight.position.set(0.5, 2.85, 2.8);
+  const mallLight = new THREE.PointLight(0xFFF2DC, 5.2, 13);
+  mallLight.position.set(1.0, 2.85, 3.4);
   root.add(mallLight);
 
   /* ========================================================================
