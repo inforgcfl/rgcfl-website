@@ -581,7 +581,91 @@ p {
 }
 
 .drawer-back-bar {
-  margin-bottom: 0.9rem;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.btn--instagram {
+  background: linear-gradient(135deg, #C13584 0%, #E1306C 55%, #F56040 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.btn--instagram:hover {
+  filter: brightness(0.93);
+  color: #FFFFFF;
+}
+
+.sitemap-pill--ig {
+  background: #FDF0F5;
+  border-color: #E8B4C9;
+  color: #B02568;
+}
+
+.sitemap-pill--ig:hover {
+  background: #C13584;
+  border-color: #C13584;
+  color: #FFFFFF;
+}
+
+/* Course Card with YouTube Thumbnail Preview */
+.course-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.course-card:hover {
+  border-color: var(--oak-deep);
+  transform: translateY(-2px);
+}
+
+.course-card__thumb-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #1C1A18;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.course-card__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.course-card__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.36) 100%);
+}
+
+.course-card__play-badge {
+  width: 46px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(204, 0, 0, 0.9);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+}
+
+.course-card__body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 /* Spinning Vinyl Record Button with crisp upright "音樂" center label */

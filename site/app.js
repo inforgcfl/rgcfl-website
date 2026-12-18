@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r30";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261218r31";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -74,6 +74,8 @@ const state = {
 
 const WA_ICON_SVG = `<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 13.99c-.25.7-1.44 1.34-1.99 1.42-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.72-.18 1.42z"/></svg>`;
 const FB_ICON_SVG = `<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>`;
+const IG_ICON_SVG = `<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>`;
+const CENTER_IG_URL = "https://www.instagram.com/rgcsc.info/";
 
 function enhanceWhatsAppLinks(container) {
   if (!container) return;
@@ -498,7 +500,8 @@ async function renderDrawerContent() {
           <div class="sitemap-links">
             <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="center-events" data-sitemap-loc="銘恩園服務中心 · 中心活動">中心活動海報</button>
             <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="mingen" data-sitemap-loc="銘恩園服務中心">中心簡介及資料</button>
-            <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="sitemap-pill">${FB_ICON_SVG}中心 Facebook</a>
+            <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="sitemap-pill">${FB_ICON_SVG}Facebook</a>
+            <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--ig">${IG_ICON_SVG}Instagram (rgcsc.info)</a>
             <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="sitemap-pill sitemap-pill--wa">${WA_ICON_SVG}中心社工</a>
           </div>
         </div>
@@ -516,7 +519,8 @@ async function renderDrawerContent() {
         <p style="margin-bottom:0.4rem;"><strong>地址：</strong>${esc(c.church.address)}</p>
         <p class="tabular" style="margin-bottom:1rem;"><strong>中心社工 WhatsApp：</strong><a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer">5404 3245</a>（教會查詢：<a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.church.phone)}</a>）</p>
         <div class="btn-row">
-          <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}前往「銘恩園服務中心」Facebook 專頁</a>
+          <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook 專頁</a>
+          <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram（rgcsc.info）</a>
           <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 中心社工（5404 3245）</a>
           <button type="button" class="btn btn--oak" data-open-view="center-events" data-open-loc="銘恩園服務中心 · 中心活動">查看「銘恩園服務中心」活動海報</button>
         </div>
@@ -532,12 +536,13 @@ async function renderDrawerContent() {
         const signupHref = item.formUrl || "https://wa.me/85254043245";
         const isWa = /wa\.me|whatsapp\.com/i.test(signupHref);
         body.innerHTML = `
-          <div style="margin-bottom:1rem;"><button type="button" class="btn btn--subtle" data-clear-ce="1">← 返回中心活動海報列表</button></div>
+          <div class="drawer-back-bar"><button type="button" class="btn btn--subtle" data-clear-ce="1">← 返回中心活動海報列表</button></div>
           ${item.date ? `<div class="card__date tabular">${esc(item.date)}</div>` : ""}
           <h2 id="drawer-title" style="margin-top:0.2rem;">${esc(item.title)}</h2>
           <div class="btn-row" style="margin-bottom:1rem;">
             <a href="${esc(signupHref)}" target="_blank" rel="noopener noreferrer" class="btn ${isWa ? "btn--whatsapp" : "btn--primary"}">${isWa ? WA_ICON_SVG + "WhatsApp 中心社工報名（5404 3245）" : "填寫中心活動網上報名表格"}</a>
-            <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}中心 Facebook 專頁</a>
+            <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook</a>
+            <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}IG（rgcsc.info）</a>
           </div>
           <div class="giving-card reader-content">${item.html}</div>`;
         enhanceWhatsAppLinks(body);
@@ -560,8 +565,9 @@ async function renderDrawerContent() {
           </article>`).join("")}
       </div>
       <div class="btn-row">
-        <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}前往「銘恩園服務中心」Facebook 專頁</a>
-        <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 社工余 Sir（5404 3245）</a>
+        <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook 專頁</a>
+        <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram（rgcsc.info）</a>
+        <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 中心社工（5404 3245）</a>
       </div>`;
     return;
   }
@@ -713,7 +719,7 @@ async function renderDrawerContent() {
       const item = c.news.find((n) => String(n.id) === String(state.selectedNewsId));
       if (item) {
         body.innerHTML = `
-          <div style="margin-bottom:1rem;"><button type="button" class="btn btn--subtle" data-clear-news="1">← 返回活動消息列表</button></div>
+          <div class="drawer-back-bar"><button type="button" class="btn btn--subtle" data-clear-news="1">← 返回活動消息列表</button></div>
           <div class="card__date tabular">${esc(item.date)}</div>
           <h2 id="drawer-title" style="margin-top:0.2rem;">${esc(item.title)}</h2>
           ${item.formUrl ? `<div style="margin-bottom:1rem;"><a href="${esc(item.formUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${/wa\.me|whatsapp\.com/i.test(item.formUrl) ? "btn--whatsapp" : "btn--primary"}">${/wa\.me|whatsapp\.com/i.test(item.formUrl) ? WA_ICON_SVG + "經教會 WhatsApp 馬上報名" : "填寫網上報名表格"}</a></div>` : ""}
@@ -776,9 +782,9 @@ async function renderDrawerContent() {
       const item = state.devotionals.items[idx];
       if (item) {
         body.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
-            <button type="button" class="btn btn--subtle" data-ptab="devotionals">← 返回靈修及課程列表</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
             <div>${item.tags.map((t) => `<span class="tag-pill">${esc(t)}</span>`).join("")}</div>
+            <button type="button" class="btn btn--subtle" data-ptab="devotionals">← 返回靈修及文章列表</button>
           </div>
           <div class="giving-card">
             <div class="card__date tabular">${esc(item.date)}</div>
@@ -885,9 +891,9 @@ async function renderDrawerContent() {
       const lesson = state.devotionals.items.find((i) => String(i.id) === String(state.selectedCourseLessonId));
       if (lesson) {
         body.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
-            <button type="button" class="btn btn--subtle" data-ltab="series-list">← 返回課程集數列表</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
             <div>${lesson.tags.map((t) => `<span class="tag-pill">${esc(t)}</span>`).join("")}</div>
+            <button type="button" class="btn btn--subtle" data-ltab="series-list">← 返回課程集數列表</button>
           </div>
           <div class="giving-card">
             <div class="card__date tabular">${esc(lesson.date)}</div>
@@ -905,7 +911,7 @@ async function renderDrawerContent() {
         (it) => it.kind === "course" && (it.tags || []).includes(srName)
       );
       body.innerHTML = `
-        <div style="margin-bottom:1rem;">
+        <div class="drawer-back-bar">
           <button type="button" class="btn btn--subtle" data-ltab="series">← 返回學習資源</button>
         </div>
         <h2 id="drawer-title">${esc(srName)}</h2>
@@ -941,23 +947,42 @@ async function renderDrawerContent() {
           ${c.resources.libraryGuideImage ? `<img src="${esc(c.resources.libraryGuideImage)}" alt="圖書館借閱方法" style="width:100%;border-radius:10px;border:1px solid var(--border-subtle);" />` : ""}
         </div>
       ` : `
-        <div style="display:flex;flex-wrap:wrap;gap:0.42rem;margin-bottom:1.05rem;">
-          <button type="button" class="chip chip--oak ${state.courseCategory === "all" ? "is-active" : ""}" data-course-cat="all">全部系列（${courseSeries.length}）</button>
+        <div style="display:flex;flex-wrap:wrap;gap:0.42rem;margin-bottom:0.45rem;">
           ${COURSE_CATEGORIES.map((cat) => {
             const cnt = courseSeries.filter((sr) => classifyCourseSeries(sr.name) === cat).length;
             return `<button type="button" class="chip chip--oak ${state.courseCategory === cat ? "is-active" : ""}" data-course-cat="${esc(cat)}">${esc(cat)}（${cnt}）</button>`;
           }).join("")}
         </div>
+        <div style="margin-bottom:1.1rem;">
+          <button type="button" class="chip chip--oak ${state.courseCategory === "all" ? "is-active" : ""}" data-course-cat="all">全部系列（${courseSeries.length}）</button>
+        </div>
         <div class="worship-grid">
-          ${filteredCourseSeries.map((sr) => `
-            <article class="worship-card worship-card--featured">
-              <div class="worship-card__day">${esc(classifyCourseSeries(sr.name))}</div>
-              <h3 class="worship-card__name">${esc(sr.name)}</h3>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.65rem;gap:0.5rem;">
-                <span class="tabular" style="font-size:0.82rem;color:var(--ink-secondary);">共 ${sr.count || 1} 課</span>
-                <button type="button" class="btn btn--oak" style="min-height:36px;padding:0.25rem 0.8rem;font-size:0.85rem;" data-pick-series="${esc(sr.name)}">進入觀看</button>
+          ${filteredCourseSeries.map((sr) => {
+            const firstLesson = state.devotionals.items.find(
+              (it) => it.kind === "course" && (it.tags || []).includes(sr.name) && it.youtubeIds && it.youtubeIds.length
+            );
+            const ytId = firstLesson ? firstLesson.youtubeIds[0] : "";
+            return `
+            <article class="course-card">
+              ${ytId ? `
+                <div class="course-card__thumb-wrap" data-pick-series="${esc(sr.name)}">
+                  <img class="course-card__thumb" src="https://i.ytimg.com/vi/${esc(ytId)}/hqdefault.jpg" alt="${esc(sr.name)}" loading="lazy" />
+                  <div class="course-card__play">
+                    <span class="course-card__play-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                  </div>
+                </div>` : ""}
+              <div class="course-card__body">
+                <div class="worship-card__day">${esc(classifyCourseSeries(sr.name))}</div>
+                <h3 class="worship-card__name" style="margin-bottom:0.4rem;">${esc(sr.name)}</h3>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:0.55rem;gap:0.5rem;">
+                  <span class="tabular" style="font-size:0.84rem;color:var(--ink-secondary);">共 ${sr.count || 1} 課</span>
+                  <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.25rem 0.85rem;font-size:0.86rem;" data-pick-series="${esc(sr.name)}">進入觀看</button>
+                </div>
               </div>
-            </article>`).join("")}
+            </article>`;
+          }).join("")}
         </div>
       `}`;
     return;
@@ -1100,14 +1125,11 @@ async function renderDrawerContent() {
       </div>
     ` : `
       <div class="giving-card" style="margin-bottom:1rem;">
-        <p><strong>聚會地址：</strong>${esc(c.church.address)}（港鐵東鐵綫<strong>粉嶺站 A2 出口</strong>沿天橋步行約 5 分鐘直達祥華商場 3 樓）</p>
-        <div class="copy-box">
-          <span>新界粉嶺新運路 38 號祥華商場 3 樓 L304 室</span>
-          <button type="button" class="copy-btn" onclick="copyTextValue('新界粉嶺新運路38號祥華商場3樓L304室','教會地址')">複製地址</button>
-        </div>
-        <div class="btn-row" style="margin-top:0.9rem;">
-          <a href="${esc(c.church.googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Google Maps 路線導航</a>
-          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 聯絡同工（9659 6227）</a>
+        <p style="font-weight:700;font-size:1.06rem;margin-bottom:0.35rem;">${esc(c.church.address)}</p>
+        <p style="color:var(--ink-secondary);margin-bottom:1rem;">港鐵粉嶺站 A2 出口，沿行人天橋步行約 5 分鐘直達祥華商場 3 樓。</p>
+        <div class="btn-row">
+          <a href="${esc(c.church.googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Google 地圖導航</a>
+          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 查詢（9659 6227）</a>
         </div>
       </div>
       <iframe title="粉嶺祥華商場地圖" src="https://maps.google.com/maps?q=%E7%B2%89%E5%B6%BA%E7%A5%A5%E8%8F%AF%E5%95%86%E5%A0%B4&t=&z=16&ie=UTF8&iwloc=&output=embed" style="width:100%;height:340px;border:0;border-radius:12px;" loading="lazy"></iframe>
