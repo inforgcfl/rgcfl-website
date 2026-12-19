@@ -1949,11 +1949,21 @@ p {
   }
 
   .hotspot-main {
-    font-size: 0.82rem;
+    font-size: 1.06rem;
   }
 
   .hotspot-sub {
-    font-size: 0.65rem;
+    font-size: 0.84rem;
+    margin-top: 0.08rem;
+  }
+
+  .hotspot-orb-bubble {
+    padding: 0.48rem 0.96rem;
+    border-radius: 15px;
+  }
+
+  .hotspot-orb-bubble.is-wa {
+    padding: 0.48rem 1.05rem;
   }
 
   .hotspot-dot {
@@ -1962,11 +1972,11 @@ p {
   }
 
   .hotspot-pin--cta {
-    padding: 0.3rem 0.68rem 0.32rem 0.5rem;
+    padding: 0.4rem 0.88rem 0.42rem 0.64rem;
   }
 
   .hotspot-pin--cta .hotspot-main {
-    font-size: 0.88rem;
+    font-size: 1.08rem;
   }
 
   .hotspot-pin--wa {
