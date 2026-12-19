@@ -196,7 +196,9 @@ def main() -> int:
             date_str = normalize_date_str(row.get("日期") or "")
             summary = row.get("活動簡介") or row.get("內容") or ""
             poster_link = row.get("Google Drive 海報圖片連結") or row.get("海報連結") or ""
-            form_url = row.get("報名表格連結") or ""
+            form_url = (row.get("報名表格連結") or "").strip()
+            if not form_url.startswith(("http://", "https://")):
+                form_url = ""
             if not title and (summary or poster_link):
                 title = summary.splitlines()[0].strip()[:40] if summary else "教會最新消息"
             if not title or "（範例" in title or "（範例" in date_str:
@@ -230,7 +232,9 @@ def main() -> int:
                     date_str = normalize_date_str(row.get("日期") or "")
                     summary = row.get("活動簡介") or row.get("內容") or ""
                     poster_link = row.get("Google Drive 海報圖片連結") or row.get("海報連結") or ""
-                    form_url = row.get("報名表格連結") or row.get("報名連結") or ""
+                    form_url = (row.get("報名表格連結") or row.get("報名連結") or "").strip()
+                    if not form_url.startswith(("http://", "https://")):
+                        form_url = ""
                     if not title and (summary or poster_link):
                         title = summary.splitlines()[0].strip()[:40] if summary else "中心活動"
                     if not title or "（範例" in title or "（範例" in date_str:
@@ -327,17 +331,23 @@ def main() -> int:
     except Exception as exc:
         print(f"[warn] Tab 靈修及課程 skipped: {exc}")
 
-    # 5. 特別通告（例如打風／黑雨／特別聚會安排）
-    try:
-        for row in fetch_sheet_tab_csv(sheet_id, "特別通告"):
-            status = (row.get("是否顯示") or "").strip()
-            badge = (row.get("標籤") or "特別通告").strip()
-            msg = (row.get("通告內容") or "").strip()
-            if status in ("開啟", "是", "YES", "yes", "TRUE", "true", "1") and msg:
-                urgent_notice = {"enabled": True, "badge": badge, "text": msg}
-                break
-    except Exception as exc:
-        print(f"[warn] Tab 特別通告 skipped: {exc}")
+    # 5. 緊急通告 / 特別通告（例如打風／黑雨／特別聚會安排）
+    for notice_tab in ("緊急通告", "特別通告"):
+        try:
+            notice_rows = fetch_sheet_tab_csv(sheet_id, notice_tab)
+            notice_keys = set(notice_rows[0].keys()) if notice_rows else set()
+            if "是否顯示" not in notice_keys:
+                continue
+            for row in notice_rows:
+                status = (row.get("是否顯示") or "").strip()
+                badge = (row.get("標籤") or "特別通告").strip()
+                msg = (row.get("通告內容") or "").strip()
+                if status in ("開啟", "是", "YES", "yes", "TRUE", "true", "1") and msg:
+                    urgent_notice = {"enabled": True, "badge": badge, "text": msg}
+                    break
+            break
+        except Exception as exc:
+            print(f"[warn] Tab {notice_tab} skipped: {exc}")
 
     out = {
         "lastSyncedAt": datetime.datetime.now(datetime.timezone.utc).astimezone().isoformat(timespec="seconds"),
