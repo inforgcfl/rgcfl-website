@@ -1187,14 +1187,14 @@ export function buildChurchWorld(scene, mats) {
   tapCurve.rotation.y = Math.PI / 2;
   root.add(tapCurve);
 
-  // "會友預約場地" resting neatly on near-left half of long tabletop (well-spaced from Fellowships dot!)
+  // "會友預約場地" resting neatly right on the lower-left Bible on the long tabletop (clearly above bottom bar!)
   registerHotspot({
     id: "activity-room-booking",
     station: 3,
     title: "會友預約場地",
     subtitle: "密碼登入 · 場地借用",
-    anchor: [14.95, 0.81, -11.58],
-    mobileAnchor: [14.95, 0.81, -11.58],
+    anchor: [16.15, 0.82, -11.72],
+    mobileAnchor: [16.15, 0.82, -11.72],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.6, 1.0, -11.35] },
     meshes: [sinkRim, sinkBasin, tapBase, tapCurve],
     action: { type: "drawer", view: "booking", location: "會友預約場地" }
@@ -1271,14 +1271,14 @@ export function buildChurchWorld(scene, mats) {
     box(0.03, 0.03, 0.04, mats.metalSilver, 13.55 + i * 1.42, 1.94, -9.06, root);
   }
 
-  // Single clean "各團契及小組" hotspot — resting right on far-right half of long tabletop (well-spaced from Booking dot!)
+  // Single clean "各團契及小組" hotspot — resting right on far-right Bible on the long tabletop (well-spaced from Booking dot!)
   registerHotspot({
     id: "library-fellowship-table",
     station: 3,
     title: "各團契及小組",
     subtitle: "",
-    anchor: [16.85, 0.81, -11.12],
-    mobileAnchor: [16.85, 0.81, -11.12],
+    anchor: [17.05, 0.82, -10.98],
+    mobileAnchor: [17.05, 0.82, -10.98],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.8, 1.25, -10.2] },
     meshes: [],
     action: { type: "drawer", view: "fellowships", location: "各團契及小組" }

@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r53";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r55";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1245,12 +1245,14 @@ function syncStationHud(stationObj) {
   const roomLbl = document.getElementById("hud-room-name");
   const hintLbl = document.getElementById("hud-hint");
   if (roomLbl) roomLbl.textContent = stationObj.name;
-  const isTouchDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   if (hintLbl) {
-    hintLbl.textContent =
-      isTouchDevice && stationObj.index > 0
-        ? "單指如睇相般拖動環視 · 雙指縮放 · 雙擊重設視角"
-        : stationObj.hint;
+    if (stationObj.index === 0 && stationObj.hint) {
+      hintLbl.textContent = stationObj.hint;
+      hintLbl.style.display = "";
+    } else {
+      hintLbl.textContent = "";
+      hintLbl.style.display = "none";
+    }
   }
 
   document.querySelectorAll(".station-btn").forEach((b) => {
