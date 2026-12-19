@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r56";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r57";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -527,7 +527,7 @@ async function renderDrawerContent() {
         <div class="btn-row">
           <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook 專頁</a>
           <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram</a>
-          <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 中心社工（5404 3245）</a>
+          <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}<span class="nowrap">WhatsApp 中心社工</span><span class="nowrap">（5404 3245）</span></a>
           <button type="button" class="btn btn--oak" data-open-view="center-events" data-open-loc="銘恩園服務中心 · 中心活動">查看「銘恩園服務中心」活動海報</button>
         </div>
       </div>`;
@@ -546,7 +546,7 @@ async function renderDrawerContent() {
           ${item.date ? `<div class="card__date tabular">${esc(item.date)}</div>` : ""}
           <h2 id="drawer-title" style="margin-top:0.2rem;">${esc(item.title)}</h2>
           <div class="btn-row" style="margin-bottom:1rem;">
-            <a href="${esc(signupHref)}" target="_blank" rel="noopener noreferrer" class="btn ${isWa ? "btn--whatsapp" : "btn--primary"}">${isWa ? WA_ICON_SVG + "WhatsApp 中心社工報名（5404 3245）" : "填寫中心活動網上報名表格"}</a>
+            <a href="${esc(signupHref)}" target="_blank" rel="noopener noreferrer" class="btn ${isWa ? "btn--whatsapp" : "btn--primary"}">${isWa ? WA_ICON_SVG + '<span class="nowrap">WhatsApp 中心社工報名</span><span class="nowrap">（5404 3245）</span>' : "填寫中心活動網上報名表格"}</a>
             <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook</a>
             <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram</a>
           </div>
@@ -573,7 +573,7 @@ async function renderDrawerContent() {
       <div class="btn-row">
         <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook 專頁</a>
         <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram</a>
-        <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 中心社工（5404 3245）</a>
+        <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}<span class="nowrap">WhatsApp 中心社工</span><span class="nowrap">（5404 3245）</span></a>
       </div>`;
     return;
   }
