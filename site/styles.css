@@ -1894,27 +1894,26 @@ p {
     font-size: 1.06rem;
   }
 
-  /* Stitch mobile.html horizontal space cards: left photo + right text/actions! */
+  /* Clean full-width landscape room photos on top of mobile cards so cross & full room angle show beautifully! */
   .sitemap-grid {
     grid-template-columns: 1fr;
-    gap: 0.78rem;
+    gap: 0.9rem;
   }
 
   .sitemap-card--photo {
-    display: grid;
-    grid-template-columns: 106px 1fr;
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
   }
 
   .sitemap-card--photo .sitemap-card__thumb {
-    height: 100%;
-    min-height: 112px;
-    border-bottom: none;
-    border-right: 1px solid var(--border-subtle);
+    width: 100%;
+    height: 156px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .sitemap-card--photo .sitemap-card__body {
-    padding: 0.78rem 0.84rem;
+    padding: 0.85rem 0.95rem 0.95rem;
   }
 
   .sitemap-card__head {

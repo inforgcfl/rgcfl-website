@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r60";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r61";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -477,7 +477,7 @@ async function renderDrawerContent() {
         </section>
 
         <section class="sitemap-card sitemap-card--photo">
-          <img src="./assets/spaces/space-library.jpg?v=20261218r32" alt="多功能活動室與教會圖書館" class="sitemap-card__thumb" data-sitemap-station="3" />
+          <img src="./assets/spaces/space-library.jpg?v=20261218r32" alt="多功能活動室與教會圖書館" class="sitemap-card__thumb" style="object-position:center 62%;" data-sitemap-station="3" />
           <div class="sitemap-card__body">
             <div class="sitemap-card__head">
               <h3 style="margin:0;font-size:1.08rem;">活動室 · 圖書館</h3>
@@ -554,19 +554,22 @@ async function renderDrawerContent() {
       }
     }
     body.innerHTML = `${backBar}
-      <h2 id="drawer-title">銘恩園服務中心 · 中心活動</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">點擊下方中心活動海報可放大查閱完整內容及報名詳情（此頁海報與接待處左牆 3D 報告板同步輪播）：</p>
+      <h2 id="drawer-title" style="margin-bottom:0.9rem;">銘恩園服務中心 · 中心活動</h2>
       <div class="cards-grid" style="margin-bottom:1.25rem;">
-        ${events.map((n) => `
+        ${events.map((n) => {
+          const cleanSum = (n.summary || "").trim();
+          const showSum = cleanSum && cleanSum !== (n.title || "").trim();
+          return `
           <article class="card">
             ${n.cover ? `<div class="card__media" style="cursor:pointer;" data-ceid="${esc(n.id)}"><img src="${esc(n.cover)}" alt="${esc(n.title)}" loading="lazy" /></div>` : ""}
             <div class="card__body">
               ${n.date ? `<div class="card__date tabular">${esc(n.date)}</div>` : ""}
               <h3 style="font-size:1.12rem;margin:0;">${esc(n.title)}</h3>
-              <p style="font-size:0.9rem;color:var(--ink-secondary);flex:1;">${esc(n.summary || "")}</p>
-              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.35rem 0.85rem;font-size:0.88rem;" data-ceid="${esc(n.id)}">查看海報及報名詳情</button>
+              ${showSum ? `<p style="font-size:0.9rem;color:var(--ink-secondary);margin:0;">${esc(cleanSum)}</p>` : ""}
+              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.35rem 0.85rem;font-size:0.88rem;margin-top:0.25rem;" data-ceid="${esc(n.id)}">查看海報及報名</button>
             </div>
-          </article>`).join("")}
+          </article>`;
+        }).join("")}
       </div>
       <div class="btn-row">
         <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook 專頁</a>
@@ -733,19 +736,22 @@ async function renderDrawerContent() {
       }
     }
     body.innerHTML = `
-      <h2 id="drawer-title">最新消息及活動報名</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:1.25rem;">點擊海報或標題可放大查閱詳情及報名連結：</p>
+      <h2 id="drawer-title" style="margin-bottom:0.9rem;">最新消息及活動報名</h2>
       <div class="cards-grid">
-        ${c.news.map((n) => `
+        ${c.news.map((n) => {
+          const cleanSum = (n.summary || "").trim();
+          const showSum = cleanSum && cleanSum !== (n.title || "").trim();
+          return `
           <article class="card">
             ${n.cover ? `<div class="card__media" style="cursor:pointer;" data-nid="${esc(n.id)}"><img src="${esc(n.cover)}" alt="${esc(n.title)}" loading="lazy" /></div>` : ""}
             <div class="card__body">
               <div class="card__date tabular">${esc(n.date)}</div>
               <h3 style="font-size:1.12rem;margin:0;">${esc(n.title)}</h3>
-              <p style="font-size:0.9rem;color:var(--ink-secondary);flex:1;">${esc(n.summary || "")}</p>
-              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.35rem 0.85rem;font-size:0.88rem;" data-nid="${esc(n.id)}">查看海報及詳情</button>
+              ${showSum ? `<p style="font-size:0.9rem;color:var(--ink-secondary);margin:0;">${esc(cleanSum)}</p>` : ""}
+              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.35rem 0.85rem;font-size:0.88rem;margin-top:0.25rem;" data-nid="${esc(n.id)}">查看海報及詳情</button>
             </div>
-          </article>`).join("")}
+          </article>`;
+        }).join("")}
       </div>`;
     return;
   }
