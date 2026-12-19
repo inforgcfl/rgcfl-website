@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r57";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r58";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -428,14 +428,13 @@ async function renderDrawerContent() {
         </a>
       </div>
 
-      <span class="ed-eyebrow">教會資訊</span>
-      <h3 style="font-size:1.18rem;margin:0 0 0.25rem;">基督教銘恩堂粉嶺堂</h3>
-      <div class="sitemap-grid" style="margin-bottom:1.65rem;">
+      <h3 style="font-size:1.18rem;margin:0.35rem 0 0.55rem;">基督教銘恩堂粉嶺堂</h3>
+      <div class="sitemap-grid" style="margin-bottom:1.35rem;">
         <section class="sitemap-card sitemap-card--photo">
           <img src="./assets/spaces/space-entrance.jpg?v=20261216r19" alt="祥華商場 L304 正門" class="sitemap-card__thumb" data-sitemap-station="0" />
           <div class="sitemap-card__body">
             <div class="sitemap-card__head">
-              <h3 style="margin:0;font-size:1.08rem;">正門（祥華 L304）</h3>
+              <h3 style="margin:0;font-size:1.08rem;">正門</h3>
               <button type="button" class="sitemap-3d-link" data-sitemap-station="0">3D 查看 ↗</button>
             </div>
             <div class="sitemap-links">
@@ -495,7 +494,6 @@ async function renderDrawerContent() {
         </section>
       </div>
 
-      <span class="ed-eyebrow" style="color:var(--accent-teal);">社區服侍</span>
       <h3 style="font-size:1.18rem;margin:0 0 0.55rem;">銘恩園服務中心</h3>
       <section class="sitemap-card" style="border-left:4px solid var(--accent-teal);">
         <div class="sitemap-card__body">
@@ -585,7 +583,7 @@ async function renderDrawerContent() {
       if (!state.bulletins.length) {
         content = `
           <div class="giving-card" style="text-align:center;padding:2rem 1.5rem;">
-            <h3 style="margin-bottom:0.5rem;">每週崇拜程序表（保留最近一個月）</h3>
+            <h3 style="margin-bottom:0.5rem;"><span class="nowrap">每週崇拜程序表</span><span class="nowrap">（保留最近一個月）</span></h3>
             <p style="color:var(--ink-secondary);max-width:460px;margin:0 auto 1.2rem;line-height:1.75;">
               本堂將於 <strong>2027 年 1 月第一個主日</strong>起陸續上載最新主日崇拜程序表。為保障會眾私隱，網站只保留最近一個月之程序表並會到期自動下架。
             </p>
