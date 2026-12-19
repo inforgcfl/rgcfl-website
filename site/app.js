@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r61";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r62";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1107,32 +1107,44 @@ async function renderDrawerContent() {
         <h3 class="welcome-section-title">教牧同工團隊</h3>
         <div class="table-wrap" style="margin-bottom:1.25rem;">
           <table class="data-table">
-            <thead><tr><th>同工及職銜</th><th>負責部門</th><th>主要牧養及服侍對象</th></tr></thead>
+            <thead>
+              <tr>
+                <th style="width:26%;">同工及職銜</th>
+                <th style="width:28%;">負責部門</th>
+                <th style="width:46%;">主要牧養及服侍對象</th>
+              </tr>
+            </thead>
             <tbody>
               <tr>
-                <td><strong>鄭才之牧師</strong><div style="font-size:0.84rem;color:var(--ink-secondary);">堂主任、聯會董事、執事會主席</div></td>
+                <td>
+                  <strong>鄭才之牧師</strong>
+                  <div style="font-size:0.84rem;color:var(--ink-secondary);line-height:1.45;margin-top:0.15rem;"><span class="nowrap">堂主任、聯會董事</span><br /><span class="nowrap">執事會主席</span></div>
+                </td>
                 <td>關顧部</td>
-                <td>初婚、在職人士、男士、金齡夫婦、全教會會眾及教會禮儀</td>
+                <td style="line-height:1.55;"><span class="nowrap">初婚、在職人士、男士、金齡夫婦</span><br /><span class="nowrap">全教會會眾及教會禮儀</span></td>
               </tr>
               <tr>
-                <td><strong>廖坤儀傳道</strong><div style="font-size:0.84rem;color:var(--ink-secondary);">銘恩園服務中心主任</div></td>
-                <td>宣教部、銘恩園服務中心、教會行政</td>
-                <td>初婚、在職人士、社區人士及神學生督導</td>
+                <td>
+                  <strong>廖坤儀傳道</strong>
+                  <div style="font-size:0.84rem;color:var(--ink-secondary);line-height:1.45;margin-top:0.15rem;"><span class="nowrap">中心主任</span></div>
+                </td>
+                <td style="line-height:1.55;"><span class="nowrap">宣教部、教會行政</span><br /><span class="nowrap">銘恩園服務中心</span></td>
+                <td style="line-height:1.55;"><span class="nowrap">初婚、在職人士</span><br /><span class="nowrap">社區人士及神學生督導</span></td>
               </tr>
               <tr>
                 <td><strong>鍾振華傳道</strong></td>
-                <td>基教部、總務部</td>
+                <td><span class="nowrap">基教部、總務部</span></td>
                 <td>夫婦</td>
               </tr>
               <tr>
                 <td><strong>楊寶琪傳道</strong></td>
                 <td>傳道部</td>
-                <td>長者、智障人士、兒童與家長、婦女</td>
+                <td style="line-height:1.55;"><span class="nowrap">長者、智障人士、</span><span class="nowrap">兒童與家長、婦女</span></td>
               </tr>
               <tr>
                 <td><strong>蕭浩文傳道</strong></td>
-                <td>青少年事工部、敬拜部</td>
-                <td>青少年、基督少年軍、校園事工</td>
+                <td><span class="nowrap">青少年事工部、敬拜部</span></td>
+                <td style="line-height:1.55;"><span class="nowrap">青少年、基督少年軍、</span><span class="nowrap">校園事工</span></td>
               </tr>
             </tbody>
           </table>
