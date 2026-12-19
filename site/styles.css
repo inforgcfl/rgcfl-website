@@ -1029,9 +1029,64 @@ p {
 }
 
 .orb-bubble-arrow {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--oak-deep);
+  display: none;
+}
+
+/* Mobile-refined smaller breathing dots with wider, eye-catching pulse & generous invisible tap target */
+@keyframes orbBreatheMobile {
+  0%, 100% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 3px rgba(211, 121, 92, 0.34), 0 0 12px rgba(231, 169, 75, 0.72);
+  }
+  50% {
+    transform: scale(1.28);
+    box-shadow: 0 0 0 11px rgba(211, 121, 92, 0.14), 0 0 22px rgba(231, 169, 75, 0.96);
+  }
+}
+
+@keyframes orbBreatheWaMobile {
+  0%, 100% {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 4px rgba(27, 135, 75, 0.36), 0 0 14px rgba(27, 135, 75, 0.74);
+  }
+  50% {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 12px rgba(27, 135, 75, 0.14), 0 0 24px rgba(27, 135, 75, 0.96);
+  }
+}
+
+@media (max-width: 768px) {
+  .hotspot-orb {
+    position: relative;
+    width: 17px;
+    height: 17px;
+    border-width: 1.5px;
+    animation: orbBreatheMobile 2.1s ease-in-out infinite;
+  }
+  .hotspot-orb::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 999px;
+  }
+  .hotspot-orb.is-wa {
+    width: 26px;
+    height: 26px;
+    animation: orbBreatheWaMobile 2.1s ease-in-out infinite;
+  }
+  .wa-orb-logo {
+    width: 15px;
+    height: 15px;
+  }
+  .hotspot-orb-wrap.is-open .hotspot-orb,
+  .hotspot-orb-wrap.is-blinking .hotspot-orb {
+    width: 30px;
+    height: 30px;
+  }
+  .orb-eye {
+    width: 17px;
+    height: 17px;
+  }
 }
 
 .hotspot-pin--wa {

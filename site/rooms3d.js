@@ -1187,14 +1187,14 @@ export function buildChurchWorld(scene, mats) {
   tapCurve.rotation.y = Math.PI / 2;
   root.add(tapCurve);
 
-  // "會友預約場地" positioned over front half of table — cleanly BELOW "各團契及小組" and safely ABOVE bottom HUD hint!
+  // "會友預約場地" resting neatly on near-left half of long tabletop (well-spaced from Fellowships dot!)
   registerHotspot({
     id: "activity-room-booking",
     station: 3,
     title: "會友預約場地",
     subtitle: "密碼登入 · 場地借用",
-    anchor: [15.55, 0.92, -11.35],
-    mobileAnchor: [15.10, 0.92, -11.35],
+    anchor: [14.95, 0.81, -11.58],
+    mobileAnchor: [14.95, 0.81, -11.58],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.6, 1.0, -11.35] },
     meshes: [sinkRim, sinkBasin, tapBase, tapCurve],
     action: { type: "drawer", view: "booking", location: "會友預約場地" }
@@ -1271,14 +1271,14 @@ export function buildChurchWorld(scene, mats) {
     box(0.03, 0.03, 0.04, mats.metalSilver, 13.55 + i * 1.42, 1.94, -9.06, root);
   }
 
-  // Single clean "各團契及小組" hotspot — ONLY clicking the floating icon triggers it (no accidental table/chair/cabinet clicks!)
+  // Single clean "各團契及小組" hotspot — resting right on far-right half of long tabletop (well-spaced from Booking dot!)
   registerHotspot({
     id: "library-fellowship-table",
     station: 3,
     title: "各團契及小組",
     subtitle: "",
-    anchor: [16.65, 1.08, -11.35],
-    mobileAnchor: [16.35, 1.06, -11.35],
+    anchor: [16.85, 0.81, -11.12],
+    mobileAnchor: [16.85, 0.81, -11.12],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.8, 1.25, -10.2] },
     meshes: [],
     action: { type: "drawer", view: "fellowships", location: "各團契及小組" }
@@ -1293,14 +1293,14 @@ export function buildChurchWorld(scene, mats) {
   giantTvScreen.position.set(19.27, 1.48, -10.35);
   root.add(giantTvScreen);
 
-  // Dedicated "主內連結 / 各姊妹堂 · 主內機構" hotspot right above the Activity Room giant TV (Items 8 & 13!)
+  // Dedicated "主內連結 / 各姊妹堂 · 主內機構" hotspot hugging top edge of Activity Room giant TV!
   registerHotspot({
     id: "activity-links-above-tv",
     station: 3,
     title: "主內連結",
     subtitle: "各姊妹堂 · 主內機構",
-    anchor: [19.15, 2.34, -10.35],
-    mobileAnchor: [19.15, 2.48, -10.35],
+    anchor: [19.24, 2.10, -10.35],
+    mobileAnchor: [19.24, 2.10, -10.35],
     camFocus: { pos: [15.4, 1.75, -10.65], look: [19.25, 1.95, -10.35] },
     meshes: [giantTvFrame, giantTvScreen],
     action: { type: "drawer", view: "links", location: "主內連結" }
@@ -1341,8 +1341,8 @@ export function buildChurchWorld(scene, mats) {
     station: 3,
     title: "認識教會",
     subtitle: "牧者歡迎 · 地圖聯絡",
-    anchor: [19.22, 1.56, -12.45],
-    mobileAnchor: [19.22, 1.88, -12.65],
+    anchor: [19.26, 2.33, -12.45],
+    mobileAnchor: [19.26, 2.33, -12.45],
     camFocus: { pos: [15.4, 1.6, -11.9], look: [19.35, 1.38, -12.45] },
     meshes: [doorOuterFrameTop, doorOuterFrameL, doorOuterFrameR, pastorDoorLeaf, pastorDoorGlass, doorLever, doorPlate],
     action: { type: "drawer", view: "about", location: "認識教會及聯絡牧者" }

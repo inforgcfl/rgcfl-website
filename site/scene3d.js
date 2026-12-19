@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r52";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r52";
+import { createMaterials } from "./materials3d.js?v=20261219r53";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r53";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -304,10 +304,10 @@ export class ChurchScene3D {
       bubble.type = "button";
       bubble.className = hs.isWhatsApp ? "hotspot-orb-bubble is-wa" : "hotspot-orb-bubble";
       if (hs.isWhatsApp) {
-        bubble.innerHTML = `<span class="hotspot-text"><span class="hotspot-main">${hs.title} WhatsApp</span></span><span class="orb-bubble-arrow" aria-hidden="true">➔</span>`;
+        bubble.innerHTML = `<span class="hotspot-text"><span class="hotspot-main">${hs.title} WhatsApp</span></span>`;
       } else {
         const subHtml = hs.subtitle ? `<span class="hotspot-sub">${hs.subtitle}</span>` : "";
-        bubble.innerHTML = `<span class="hotspot-text"><span class="hotspot-main">${hs.title}</span>${subHtml}</span><span class="orb-bubble-arrow" aria-hidden="true">➔</span>`;
+        bubble.innerHTML = `<span class="hotspot-text"><span class="hotspot-main">${hs.title}</span>${subHtml}</span>`;
       }
 
       orb.addEventListener("click", (e) => {
