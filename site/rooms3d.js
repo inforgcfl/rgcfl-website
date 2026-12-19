@@ -677,15 +677,19 @@ export function buildChurchWorld(scene, mats) {
   root.add(entrancePivot);
   const doorGlass = box(1.16, 2.4, 0.024, mats.clearGlass, 0.58, 1.2, 0, entrancePivot);
   const doorFrameBot = box(1.16, 0.065, 0.055, mats.metalSilver, 0.58, 0.035, 0, entrancePivot);
-  const doorHandle = box(0.035, 0.94, 0.075, mats.metalSilver, 1.03, 1.18, 0.055, entrancePivot);
+  // Sleek stainless-steel vertical pull handle + top/bottom standoffs so the glass door is immediately recognizable!
+  const doorHandleMat = new THREE.MeshStandardMaterial({ color: 0x3A3F45, roughness: 0.3, metalness: 0.72 });
+  const doorHandle = box(0.038, 0.96, 0.042, doorHandleMat, 1.03, 1.15, 0.065, entrancePivot);
+  box(0.036, 0.036, 0.06, doorHandleMat, 1.03, 1.54, 0.032, entrancePivot);
+  box(0.036, 0.036, 0.06, doorHandleMat, 1.03, 0.76, 0.032, entrancePivot);
 
   registerHotspot({
     id: "push-entrance-door",
     station: 0,
     title: "推門進入",
-    subtitle: "基督教銘恩堂粉嶺堂",
+    subtitle: "",
     isCta: true,
-    anchor: [-1.88, 1.28, -0.45],
+    anchor: [-1.92, 1.82, -0.45],
     meshes: [doorGlass, doorFrameBot, doorHandle],
     action: { type: "enter-church" }
   });
