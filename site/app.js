@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r55";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r56";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -523,7 +523,7 @@ async function renderDrawerContent() {
       <div class="giving-card" style="margin-bottom:1.2rem;">
         <h3 style="margin-bottom:0.45rem;">中心服務及聯絡資料</h3>
         <p style="margin-bottom:0.4rem;"><strong>地址：</strong>${esc(c.church.address)}</p>
-        <p class="tabular" style="margin-bottom:1rem;"><strong>中心社工 WhatsApp：</strong><a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer">5404 3245</a>（教會查詢：<a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.church.phone)}</a>）</p>
+        <p class="tabular" style="margin-bottom:1rem;"><strong>中心社工 WhatsApp：</strong><a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer">5404 3245</a></p>
         <div class="btn-row">
           <a href="${esc(c.church.mingEnCenterUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--facebook">${FB_ICON_SVG}Facebook 專頁</a>
           <a href="${CENTER_IG_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">${IG_ICON_SVG}Instagram</a>

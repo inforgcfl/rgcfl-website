@@ -1910,7 +1910,59 @@ p {
   }
 
   .sitemap-card--photo .sitemap-card__body {
-    padding: 0.78rem 0.88rem;
+    padding: 0.78rem 0.84rem;
+  }
+
+  .sitemap-card__head {
+    gap: 0.35rem;
+  }
+
+  .sitemap-card__head h3 {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .sitemap-3d-link {
+    font-size: 0.78rem;
+  }
+
+  /* Clean, balanced Chinese line-breaking at standard mobile font size */
+  .drawer__body {
+    padding: 1.15rem 1.05rem 2.2rem;
+  }
+
+  .drawer__body h2 {
+    font-size: 1.32rem;
+    line-height: 1.38;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  .drawer__body h3 {
+    font-size: 1.08rem;
+    line-height: 1.38;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  .drawer__body p,
+  .drawer__body li {
+    line-height: 1.72;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .btn {
+    font-size: 0.92rem;
+    padding: 0.54rem 0.95rem;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .sitemap-hero__title {
+    font-size: 1.38rem;
+    line-height: 1.32;
   }
 
   /* Give sermon titles & scriptures generous horizontal width on mobile (swipe right to read cleanly) */
@@ -1929,16 +1981,20 @@ p {
   }
 
   .station-btn {
-    padding: 0.42rem 0.68rem;
+    padding: 0.42rem 0.64rem;
     font-size: 0.8rem;
+    white-space: nowrap;
   }
 
   .hud-hint {
     bottom: 4.8rem;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
+    line-height: 1.42;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+    padding: 0.38rem 0.92rem;
     max-width: calc(100vw - 1.5rem);
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   /* Compact, crisp hotspot pins on portrait phones so EVERY pin fits cleanly with zero overlap! */
