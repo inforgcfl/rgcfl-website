@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r55";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r55";
+import { createMaterials } from "./materials3d.js?v=20261219r59";
+import { buildChurchWorld } from "./rooms3d.js?v=20261219r59";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -17,7 +17,7 @@ export const STATIONS = [
   {
     index: 0,
     name: "祥華商場 L304 正門",
-    hint: "點擊「推門進入」步入教會，或左右輕移欣賞正門玻璃廚窗",
+    hint: "點擊大門進入 · 左右滑動環視",
     pos: new THREE.Vector3(1.0, 1.56, 5.35),
     look: new THREE.Vector3(1.0, 1.44, 0.0),
     mobilePos: new THREE.Vector3(-0.15, 1.56, 5.45),

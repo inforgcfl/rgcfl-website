@@ -1998,12 +1998,10 @@ p {
   .hud-hint {
     bottom: 4.8rem;
     font-size: 0.78rem;
-    line-height: 1.42;
-    white-space: normal;
-    text-align: center;
-    text-wrap: balance;
-    padding: 0.38rem 0.92rem;
-    max-width: calc(100vw - 1.5rem);
+    line-height: 1.25;
+    white-space: nowrap;
+    padding: 0.34rem 0.92rem;
+    max-width: calc(100vw - 1.2rem);
   }
 
   /* Compact, crisp hotspot pins on portrait phones so EVERY pin fits cleanly with zero overlap! */
