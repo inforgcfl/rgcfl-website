@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-19T08:07:37+00:00",
+  "lastSyncedAt": "2026-12-19T09:03:34+00:00",
   "urgentNotice": {
     "enabled": false,
     "badge": "特別通告",
@@ -14,6 +14,15 @@
       "cover": "./uploads/google-sync/1yPfYzHjy94O-4plGXZhoUiVwHCqmI1FZ.jpg",
       "summary": "傳道書",
       "html": "<p><img src=\"./uploads/google-sync/1yPfYzHjy94O-4plGXZhoUiVwHCqmI1FZ.jpg\" alt=\"傳道書\" /></p><p>傳道書</p>",
+      "formUrl": ""
+    },
+    {
+      "id": "gs-news-2",
+      "title": "ON & ON",
+      "date": "2026-12-19",
+      "cover": "./uploads/google-sync/1QqvGed4_w9KN6k0Pf210eKI3VFH_NKEC.jpg",
+      "summary": "ON & ON",
+      "html": "<p><img src=\"./uploads/google-sync/1QqvGed4_w9KN6k0Pf210eKI3VFH_NKEC.jpg\" alt=\"ON &amp; ON\" /></p><p>ON &amp; ON</p>",
       "formUrl": ""
     }
   ],
