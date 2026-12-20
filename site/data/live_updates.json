@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-20T04:30:33+00:00",
+  "lastSyncedAt": "2026-12-20T05:27:37+00:00",
   "urgentNotice": {
     "enabled": false,
     "badge": "特別通告",
@@ -23,6 +23,15 @@
       "cover": "./uploads/google-sync/1QqvGed4_w9KN6k0Pf210eKI3VFH_NKEC.jpg",
       "summary": "ON & ON",
       "html": "<p><img src=\"./uploads/google-sync/1QqvGed4_w9KN6k0Pf210eKI3VFH_NKEC.jpg\" alt=\"ON &amp; ON\" /></p><p>ON &amp; ON</p>",
+      "formUrl": ""
+    },
+    {
+      "id": "gs-news-3",
+      "title": "婚姻值得維護嗎？",
+      "date": "2026-12-20",
+      "cover": "./uploads/google-sync/1HU01ZahP75womMgbcSrrXHpLyYSX3He0.jpg",
+      "summary": "婚姻值得維護嗎？",
+      "html": "<p><img src=\"./uploads/google-sync/1HU01ZahP75womMgbcSrrXHpLyYSX3He0.jpg\" alt=\"婚姻值得維護嗎？\" /></p><p>婚姻值得維護嗎？</p>",
       "formUrl": ""
     }
   ],
