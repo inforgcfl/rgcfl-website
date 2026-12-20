@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=LXGW+WenKai+TC:wght@700&family=Lato:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261219r62" />
+  <link rel="stylesheet" href="./styles.css?v=20261220r63" />
   <script>
     (function () {
       try {
@@ -39,6 +39,14 @@
 
   <!-- 3D 物件對應懸浮熱點標籤層 -->
   <div id="hotspots-layer" aria-label="空間內可點擊資訊項目"></div>
+
+  <!-- 手機版 3D 室內左右環視引導箭咀（點擊或滑動可探索兩側空間） -->
+  <button type="button" id="pan-guide-left" class="pan-guide pan-guide--left" aria-label="向左環視空間" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button type="button" id="pan-guide-right" class="pan-guide pan-guide--right" aria-label="向右環視空間" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </button>
 
   <!-- 頂部極簡 HUD：左邊會徽與所在空間、中間特別通告、右邊旋轉黑膠唱片開關 -->
   <header class="hud-top">
@@ -114,6 +122,6 @@
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast-live" aria-live="polite" style="position:fixed; bottom:84px; right:20px; z-index:999; pointer-events:none;"></div>
 
-  <script type="module" src="./app.js?v=20261219r62"></script>
+  <script type="module" src="./app.js?v=20261220r63"></script>
 </body>
 </html>

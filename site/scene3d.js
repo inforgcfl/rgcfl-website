@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261219r60";
-import { buildChurchWorld } from "./rooms3d.js?v=20261219r60";
+import { createMaterials } from "./materials3d.js?v=20261220r63";
+import { buildChurchWorld } from "./rooms3d.js?v=20261220r63";
 
 // One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
 const STATION_GUIDE_HOTSPOTS = {
@@ -584,6 +584,14 @@ export class ChurchScene3D {
     this.focusOverride = null;
   }
 
+  panBy(deltaYaw) {
+    this.focusOverride = null;
+    this.closeAllPinOrbs();
+    const maxYaw = 0.92;
+    this.targetYaw = Math.max(-maxYaw, Math.min(maxYaw, this.targetYaw + deltaYaw));
+    this.velYaw = 0;
+  }
+
   goToStation(targetIdx) {
     const clamped = Math.max(0, Math.min(STATIONS.length - 1, targetIdx));
     this.focusOverride = null;
@@ -959,6 +967,20 @@ export class ChurchScene3D {
 
     this.renderer.render(this.scene, this.camera);
     this._updateProjectedPins();
+    this._updateMobilePanGuides();
     if (this.onFrameTick) this.onFrameTick();
+  }
+
+  _updateMobilePanGuides() {
+    const leftBtn = document.getElementById("pan-guide-left");
+    const rightBtn = document.getElementById("pan-guide-right");
+    if (!leftBtn || !rightBtn) return;
+    const show = isPortraitView() && this.currentStation > 0 && !this.isTransitioning && !this.focusOverride;
+    leftBtn.hidden = !show;
+    rightBtn.hidden = !show;
+    if (show) {
+      leftBtn.classList.toggle("is-dimmed", this.targetYaw > 0.62);
+      rightBtn.classList.toggle("is-dimmed", this.targetYaw < -0.62);
+    }
   }
 }

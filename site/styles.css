@@ -2055,6 +2055,61 @@ p {
   }
 }
 
+/* Game-style subtle floating Left/Right Pan Guide Arrows on Mobile Portrait 3D Rooms */
+@keyframes panNudgeLeft {
+  0%, 100% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-50%) translateX(-4px); }
+}
+
+@keyframes panNudgeRight {
+  0%, 100% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-50%) translateX(4px); }
+}
+
+.pan-guide {
+  position: fixed;
+  top: 52%;
+  z-index: 28;
+  width: 38px;
+  height: 54px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 250, 240, 0.72);
+  background: rgba(30, 50, 126, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(18, 28, 68, 0.28);
+  transition: opacity 0.25s ease, background-color 0.18s ease;
+  padding: 0;
+}
+
+.pan-guide[hidden] {
+  display: none !important;
+}
+
+.pan-guide--left {
+  left: 0.55rem;
+  animation: panNudgeLeft 1.9s ease-in-out infinite;
+}
+
+.pan-guide--right {
+  right: 0.55rem;
+  animation: panNudgeRight 1.9s ease-in-out infinite;
+}
+
+.pan-guide.is-dimmed {
+  opacity: 0.22;
+  animation: none;
+}
+
+.pan-guide:active {
+  background: rgba(30, 50, 126, 0.85);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vinyl-disc,
   .hotspot-dot,

@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261219r62";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261220r63";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -655,7 +655,7 @@ async function renderDrawerContent() {
     } else if (sub === "weather") {
       content = `
         <div class="giving-card">
-          <h3 style="color:var(--brand-crimson);">惡劣天氣聚會安排（八號風球 / 黑色暴雨）</h3>
+          <h3 style="color:var(--brand-crimson);"><span class="nowrap">惡劣天氣聚會安排</span><br /><span class="nowrap">（八號風球／黑色暴雨）</span></h3>
           <ol style="padding-left:1.2rem;margin:0.8rem 0 0;display:grid;gap:0.65rem;">
             ${c.weatherRules.map((r) => `<li>${esc(r)}</li>`).join("")}
           </ol>
@@ -828,8 +828,10 @@ async function renderDrawerContent() {
             ${sYears.map((y) => `<option value="${esc(y)}" ${state.sermonYear === y ? "selected" : ""}>${esc(y)} 年</option>`).join("")}
           </select>
           <select id="sermon-service" class="select-input" aria-label="按堂別篩選">
-            <option value="all">全部堂別</option>
-            ${sServices.map((sv) => `<option value="${esc(sv)}" ${state.sermonService === sv ? "selected" : ""}>${esc(sv)}</option>`).join("")}
+            <option value="all" ${state.sermonService === "all" ? "selected" : ""}>全部堂別</option>
+            <option value="成人崇拜" ${state.sermonService === "成人崇拜" ? "selected" : ""}>成人崇拜</option>
+            <option value="青年崇拜" ${state.sermonService === "青年崇拜" ? "selected" : ""}>青年崇拜</option>
+            <option value="節期崇拜" ${state.sermonService === "節期崇拜" ? "selected" : ""}>節期崇拜</option>
           </select>
           <span id="sermon-count-lbl" class="tabular" style="font-size:0.86rem;color:var(--ink-secondary);">顯示 ${sRes.count} 項</span>
         </div>
@@ -1076,11 +1078,14 @@ async function renderDrawerContent() {
       </div>
       <h3 class="welcome-section-title">主內機構連結</h3>
       <div class="article-list">
-        ${c.resources.ministryLinks.map((m) => `
+        ${c.resources.ministryLinks.map((m) => {
+          const isFb = /facebook\.com/i.test(m.url || "");
+          return `
           <div class="article-row">
             <div><strong>${esc(m.name)}</strong><div style="font-size:0.86rem;color:var(--ink-secondary);">${esc(m.desc)}</div></div>
-            <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:38px;padding:0.3rem 0.85rem;">前往網站</a>
-          </div>`).join("")}
+            <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="btn ${isFb ? "btn--facebook" : "btn--oak"}" style="min-height:38px;padding:0.3rem 0.85rem;">${isFb ? FB_ICON_SVG + "前往 Facebook" : "前往網站"}</a>
+          </div>`;
+        }).join("")}
       </div>`;
     return;
   }
@@ -1176,12 +1181,19 @@ async function renderDrawerContent() {
     `}`;
 }
 
+function classifySermonService(serviceStr) {
+  const s = (serviceStr || "").trim();
+  if (/青年|青崇/.test(s)) return "青年崇拜";
+  if (/復活|受苦|聖週|聖誕|新春|感恩|佈道|週年|受浸|節期|晚會/.test(s)) return "節期崇拜";
+  return "成人崇拜";
+}
+
 function buildSermonTableHtml() {
   const q = state.sermonQuery.trim().toLowerCase();
   const list = state.core.sermons
     .filter((s) => {
       if (state.sermonYear !== "all" && !(s.date || "").startsWith(state.sermonYear)) return false;
-      if (state.sermonService !== "all" && s.service !== state.sermonService) return false;
+      if (state.sermonService !== "all" && classifySermonService(s.service) !== state.sermonService) return false;
       if (q && !`${s.date} ${s.service} ${s.speaker} ${s.title} ${s.scripture}`.toLowerCase().includes(q)) return false;
       return true;
     })
@@ -1196,7 +1208,7 @@ function buildSermonTableHtml() {
     html: `
       <div class="table-wrap">
         <table class="data-table data-table--sermons">
-          <thead><tr><th>日期</th><th>堂次</th><th>講員</th><th class="col-title">講題</th><th class="col-scripture">經文</th><th>重溫</th></tr></thead>
+          <thead><tr><th>日期</th><th>堂次</th><th>講員</th><th class="col-title">講題</th><th class="col-scripture">經文</th></tr></thead>
           <tbody>${slice.map((s) => `
             <tr>
               <td class="tabular" style="white-space:nowrap;">${esc(s.date)}</td>
@@ -1204,7 +1216,6 @@ function buildSermonTableHtml() {
               <td style="white-space:nowrap;">${esc(s.speaker)}</td>
               <td class="col-title"><strong>${esc(s.title)}</strong></td>
               <td class="col-scripture">${esc(s.scripture)}</td>
-              <td>${s.youtubeUrl ? `<a href="${esc(s.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:32px;padding:0.15rem 0.6rem;font-size:0.8rem;">影片</a>` : "—"}</td>
             </tr>`).join("")}</tbody>
         </table>
       </div>
@@ -1347,6 +1358,16 @@ function bindUiEvents() {
       state.scene3d.goToStation(state.scene3d.currentStation - 1);
     }
   }, { passive: true });
+
+  // Mobile game-style left/right pan guide arrows
+  document.getElementById("pan-guide-left")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    state.scene3d?.panBy(0.46);
+  });
+  document.getElementById("pan-guide-right")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    state.scene3d?.panBy(-0.46);
+  });
 
   // Drawer close controls
   document.getElementById("drawer-close-btn")?.addEventListener("click", closeDrawer);
