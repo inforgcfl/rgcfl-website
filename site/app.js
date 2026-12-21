@@ -408,10 +408,10 @@ async function renderDrawerContent() {
           <div style="font-size:0.86rem;color:#DAC1BA;">粉嶺祥華商場 L304 室</div>
         </div>
         <div class="ed-hero__meta">
-          <div style="font-weight:700;color:#FFFFFF;margin-bottom:0.2rem;">主日崇拜</div>
-          <div class="tabular">午堂 10:30（直播 · 兒童主日學）</div>
-          <div class="tabular">早堂 09:00</div>
-          <div class="tabular">青崇 12:30</div>
+          <div style="font-weight:700;color:#FFFFFF;margin-bottom:0.22rem;">各堂崇拜</div>
+          <div class="tabular">主日午堂 10:30（直播 · 兒童主日學）</div>
+          <div class="tabular">主日早堂 09:00 ｜ 青崇 12:30</div>
+          <div class="tabular">週六晚堂 19:30 ｜ 週五崇拜 10:00</div>
         </div>
       </section>
 
