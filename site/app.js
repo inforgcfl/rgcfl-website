@@ -605,7 +605,7 @@ async function renderDrawerContent() {
           <div class="giving-card" style="text-align:center;padding:2rem 1.5rem;">
             <h3 style="margin-bottom:0.5rem;"><span class="nowrap">每週崇拜程序表</span><span class="nowrap">（保留最近一個月）</span></h3>
             <p style="color:var(--ink-secondary);max-width:460px;margin:0 auto 1.2rem;line-height:1.75;">
-              本堂將於 <strong>2026 年 12 月 25 日聖誕感恩崇拜</strong>起上載最新崇拜程序表。為保障會眾私隱，網站只保留最近一個月之程序表並會到期自動下架。
+              本堂將於 <strong>2026 年 12 月 25 日聖誕感恩崇拜</strong>起上載最新崇拜程序表，網頁只保留最近一個月之程序表並會到期自動下架。
             </p>
             <button type="button" class="btn btn--oak" data-btab="schedule">查看各堂崇拜時間</button>
           </div>`;
@@ -614,7 +614,7 @@ async function renderDrawerContent() {
         const filtered = state.bulletins.filter((b) => state.selectedBulletinYear === "all" || b.year === state.selectedBulletinYear);
         const activeB = filtered.find((b) => String(b.id) === String(state.selectedBulletinId)) || filtered[0];
         content = `
-          <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 0.85rem;">為保障會眾私隱，網頁只保留最近一個月之崇拜程序表並會到期自動下架。</p>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 0.85rem;">網頁只保留最近一個月之崇拜程序表，並會到期自動下架。</p>
           ${years.length > 1 ? `
             <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem;">
               <button type="button" class="chip chip--oak ${state.selectedBulletinYear === "all" ? "is-active" : ""}" data-byear="all">全部（${state.bulletins.length}）</button>
