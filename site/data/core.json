@@ -31,7 +31,7 @@
     {
       "name": "主日早堂崇拜",
       "day": "逢主日",
-      "time": "上午 9:00 – 10:15",
+      "time": "上午 09:00 – 10:15",
       "audience": "各界人士",
       "note": "實體崇拜（第四週設感恩見證）",
       "isLive": false
@@ -39,7 +39,7 @@
     {
       "name": "青年崇拜",
       "day": "逢主日",
-      "time": "中午 12:30 – 1:30",
+      "time": "中午 12:30 – 13:30",
       "audience": "青少年、大專及初職",
       "note": "實體崇拜 · 敬拜與信息分享",
       "isLive": false
@@ -47,7 +47,7 @@
     {
       "name": "週六晚堂崇拜",
       "day": "逢週六",
-      "time": "晚上 7:30 – 8:45",
+      "time": "晚上 19:30 – 20:45",
       "audience": "各界人士",
       "note": "適合主日未能出席之肢體及新朋友",
       "isLive": false
@@ -141,7 +141,7 @@
     },
     {
       "name": "上水堂",
-      "url": "http://ss.rgchurch.hk/"
+      "url": "https://ss.rgchurch.hk/"
     },
     {
       "name": "葵涌堂",
@@ -153,7 +153,7 @@
     }
   ],
   "giving": {
-    "fpsId": "55853794",
+    "fpsId": "5585 3794",
     "fpsNote": "轉數快（FPS）電話號碼識別碼。不同銀行或會收取約 1% 手續費。",
     "bankName": "東亞銀行（Bank of East Asia）儲蓄戶口",
     "bankAccountName": "Remembrance of Grace Church Fanling Church Ltd",
@@ -166,7 +166,7 @@
     "email": "gracechacc2021@gmail.com"
   },
   "resources": {
-    "attendanceCardFormUrl": "https://forms.gle/1t7HNBUhmavEchzU9",
+    "attendanceCardFormUrl": "https://script.google.com/macros/s/AKfycbw6cLWtaIJqiNjHEG-hNS8TJ-X-TeME7NGK891WGVjg0X9Gte4ZOMYfdW8cUxigBT8rFw/exec",
     "libraryGuideImage": "./uploads/2024/05/12-b9f05d3200.jpg",
     "ministryLinks": [
       {
@@ -196,7 +196,7 @@
       {
         "name": "香港聖經公會（和合本修訂版）",
         "desc": "網上聖經閱讀資源",
-        "url": "http://rcuv.hkbs.org.hk/",
+        "url": "https://rcuv.hkbs.org.hk/",
         "logo": ""
       }
     ]
@@ -204,7 +204,7 @@
   "hymns": [
     {
       "id": 1010,
-      "title": "〈敬拜的距離〉",
+      "title": "《敬拜的距離》",
       "youtubeId": "2xsYREl_jzM",
       "pdfs": [],
       "images": [],
@@ -212,7 +212,7 @@
     },
     {
       "id": 680,
-      "title": "〈讚樂之泉〉",
+      "title": "《讚樂之泉》",
       "youtubeId": "bHiI0LGAeBo",
       "pdfs": [],
       "images": [],
@@ -220,7 +220,7 @@
     },
     {
       "id": 677,
-      "title": "〈敬拜永生神〉",
+      "title": "《敬拜永生神》",
       "youtubeId": "S6_8rZsJLZE",
       "pdfs": [],
       "images": [],
@@ -228,7 +228,7 @@
     },
     {
       "id": 673,
-      "title": "〈願這地願這城〉",
+      "title": "《願這地願這城》",
       "youtubeId": "UYHMxRDEaeI",
       "pdfs": [],
       "images": [],
@@ -236,7 +236,7 @@
     },
     {
       "id": 668,
-      "title": "〈願．我能〉",
+      "title": "《願．我能》",
       "youtubeId": "ORhaXa9E680",
       "pdfs": [],
       "images": [],
@@ -244,7 +244,7 @@
     },
     {
       "id": 664,
-      "title": "〈有祢是完美〉",
+      "title": "《有祢是完美》",
       "youtubeId": "98ZCEr1-Ado",
       "pdfs": [],
       "images": [],
@@ -252,84 +252,20 @@
     },
     {
       "id": 640,
-      "title": "〈獻呈銘恩祭〉",
+      "title": "《獻呈銘恩祭》",
       "youtubeId": "Rm6dfLo44u0",
       "pdfs": [],
       "images": [],
       "lyrics": "〈獻呈銘恩祭〉\n\n榮光今將照耀全地 \n\n來感恩讚美 共奏起 \n\n榮美至尊君王 祂掌權 \n\n慈愛 存留這地\n\n呈感恩的祭 歸予主 \n\n同說述神恩 手拖帶 \n\n沿途靠主跨出大步 \n\n不憂徒勞 傳遍大地國土\n\n獻上讚美感恩不歇息 \n\n萬籟奏凱歌諸天呼應 \n\n見證著祢 神恩遍地 \n\n傳揚萬世 永活永生王\n\n要銘記救主恩典滿傾 \n\n盡力盡意獻上我生命 \n\n來榮耀祢 \n\n願盡這生 將主愛念記\n\n曲、詞:Elvis MAN \n\n編:Sunny LAI \n\nProgramming及混音:\n\nSunny LAI\n\n主唱:詩詩、晴晴\n\n和唱:Queenie \n\n鋼琴:Etern Chung \n\n木結他:Billy \n\n電結他:叉 \n\n低音結他:楊煥浩 \n\n鼓:薯仔"
     }
   ],
-  "news": [
-    {
-      "id": 5854,
-      "title": "短宣物資籌集",
-      "date": "2026-08-13",
-      "cover": "./uploads/2026/08/asset-ffb4fde8d2.jpg",
-      "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img fetchpriority=\"high\" decoding=\"async\" width=\"1019\" height=\"764\" src=\"./uploads/2026/08/asset-ffb4fde8d2.jpg\" alt=\"\" class=\"wp-image-5856\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想報名每週一詩\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
-      "formUrl": ""
-    },
-    {
-      "id": 5785,
-      "title": "每週一詩-詩篇自學計劃",
-      "date": "2026-07-09",
-      "cover": "./uploads/2026/07/2-0347327eb4.jpg",
-      "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"960\" height=\"720\" src=\"./uploads/2026/07/2-0347327eb4.jpg\" alt=\"\" class=\"wp-image-5788\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想報名每週一詩\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
-      "formUrl": ""
-    },
-    {
-      "id": 5780,
-      "title": "讀經ON&ON7月",
-      "date": "2026-07-09",
-      "cover": "./uploads/2026/07/1-8c9af8e62e.jpg",
-      "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"960\" height=\"720\" src=\"./uploads/2026/07/1-8c9af8e62e.jpg\" alt=\"\" class=\"wp-image-5782\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
-      "formUrl": ""
-    },
-    {
-      "id": 5711,
-      "title": "讀書會：猶太古史記_選讀(被擄-回歸篇)",
-      "date": "2026-06-17",
-      "cover": "./uploads/2026/06/202607-02c3abc0cc.jpeg",
-      "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1019\" height=\"762\" src=\"./uploads/2026/06/202607-02c3abc0cc.jpeg\" alt=\"\" class=\"wp-image-5712\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參加讀經on &amp; on\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
-      "formUrl": ""
-    },
-    {
-      "id": 5551,
-      "title": "幼班收生指引/須知",
-      "date": "2026-04-30",
-      "cover": "./uploads/2026/04/1-e0e170fed7.jpg",
-      "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1019\" height=\"573\" src=\"./uploads/2026/04/1-e0e170fed7.jpg\" alt=\"\" class=\"wp-image-5552\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
-      "formUrl": ""
-    },
-    {
-      "id": 5526,
-      "title": "靜心舒寫.銘記主恩",
-      "date": "2026-04-23",
-      "cover": "./uploads/2026/04/9-65665dc195.jpg",
-      "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"960\" height=\"540\" src=\"./uploads/2026/04/9-65665dc195.jpg\" alt=\"\" class=\"wp-image-5527\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
-      "formUrl": ""
-    },
-    {
-      "id": 5523,
-      "title": "讀經ON&ON",
-      "date": "2026-04-23",
-      "cover": "./uploads/2026/04/5-882cd5558a.jpg",
-      "summary": "馬上報名",
-      "html": "<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1019\" height=\"573\" src=\"./uploads/2026/04/5-882cd5558a.jpg\" alt=\"\" class=\"wp-image-5524\" /></figure>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/85296596227?text=我想參以斯帖記\" target=\"_blank\" rel=\"noreferrer noopener\">馬上報名</a></div>\n</div>",
-      "formUrl": ""
-    }
-  ],
+  "news": [],
   "sermons": [
     {
       "date": "2026-12-20",
       "service": "主日崇拜",
       "speaker": "陳集仁牧師",
-      "title": "徹底的信靠,驚嘆的恩惠",
+      "title": "徹底的信靠，驚嘆的恩惠",
       "scripture": "馬可福音 5：23-34",
       "youtubeUrl": ""
     },
@@ -361,7 +297,7 @@
       "date": "2026-12-06",
       "service": "主日崇拜",
       "speaker": "鄭才之牧師",
-      "title": "卸下重擔,同瞻主榮",
+      "title": "卸下重擔，同瞻主榮",
       "scripture": "希伯來書 12：1-2",
       "youtubeUrl": ""
     },
@@ -369,7 +305,7 @@
       "date": "2026-12-06",
       "service": "青年崇拜",
       "speaker": "廖坤儀傳道",
-      "title": "推石有時,吃飯有時",
+      "title": "推石有時，吃飯有時",
       "scripture": "傳道書 3：1-13",
       "youtubeUrl": ""
     },
@@ -377,7 +313,7 @@
       "date": "2026-11-29",
       "service": "主日崇拜",
       "speaker": "廖坤儀傳道",
-      "title": "渴望成熟,在愛中⻑進",
+      "title": "渴望成熟，在愛中⻑進",
       "scripture": "腓立比書 1：3-11",
       "youtubeUrl": ""
     },
@@ -385,7 +321,7 @@
       "date": "2026-11-29",
       "service": "青年崇拜",
       "speaker": "蕭浩文傳道",
-      "title": "信仰超進化(8)主角,唔代表你係主",
+      "title": "信仰超進化(8)主角，唔代表你係主",
       "scripture": "雅各書 4：1-12",
       "youtubeUrl": ""
     },
@@ -393,7 +329,7 @@
       "date": "2026-11-22",
       "service": "主日崇拜",
       "speaker": "張天和牧師",
-      "title": "我的渴慕......",
+      "title": "我的渴慕……",
       "scripture": "詩篇 84",
       "youtubeUrl": ""
     },
@@ -433,7 +369,7 @@
       "date": "2026-11-08",
       "service": "青年崇拜",
       "speaker": "蔣如鳳傳道",
-      "title": "爭咩?爭咩?爭咩?",
+      "title": "爭咩？爭咩？爭咩？",
       "scripture": "創世記 32：22-32",
       "youtubeUrl": ""
     },
@@ -449,7 +385,7 @@
       "date": "2026-11-01",
       "service": "青年崇拜",
       "speaker": "陸文鑾神學生",
-      "title": "你要神帶路,還是神批准?",
+      "title": "你要神帶路，還是神批准？",
       "scripture": "出埃及記 33：12-23",
       "youtubeUrl": ""
     },
@@ -481,7 +417,7 @@
       "date": "2026-10-18",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "誰定義你?從前與如今",
+      "title": "誰定義你？從前與如今",
       "scripture": "以弗所書 2：1-10",
       "youtubeUrl": ""
     },
@@ -513,7 +449,7 @@
       "date": "2026-10-04",
       "service": "青年崇拜",
       "speaker": "蕭浩文傳道",
-      "title": "信仰超進化(7)  --我啱晒,然後呢?",
+      "title": "信仰超進化(7)  --我啱晒，然後呢？",
       "scripture": "雅各書 3：13-18",
       "youtubeUrl": ""
     },
@@ -545,7 +481,7 @@
       "date": "2026-09-20",
       "service": "青年崇拜",
       "speaker": "蕭浩文傳道",
-      "title": "信咗,點解仲要返教會?",
+      "title": "信咗，點解仲要返教會？",
       "scripture": "使徒行傳 2：37-47",
       "youtubeUrl": ""
     },
@@ -553,7 +489,7 @@
       "date": "2026-09-13",
       "service": "主日崇拜",
       "speaker": "鄭才之牧師",
-      "title": "放手,放心",
+      "title": "放手，放心",
       "scripture": "馬可福音 10：13-16",
       "youtubeUrl": ""
     },
@@ -633,7 +569,7 @@
       "date": "2026-08-09",
       "service": "主日崇拜",
       "speaker": "林泳鋒傳道",
-      "title": "有「根」就有「果」...",
+      "title": "有「根」就有「果」……",
       "scripture": "詩篇 1",
       "youtubeUrl": ""
     },
@@ -649,7 +585,7 @@
       "date": "2026-08-02",
       "service": "主日崇拜",
       "speaker": "鄭才之牧師",
-      "title": "我們,在一起",
+      "title": "我們，在一起",
       "scripture": "以弗所書 4：1-3, 15-16",
       "youtubeUrl": ""
     },
@@ -657,7 +593,7 @@
       "date": "2026-08-02",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "我們,在一起",
+      "title": "我們，在一起",
       "scripture": "以弗所書 4：1-3, 15-16",
       "youtubeUrl": ""
     },
@@ -697,7 +633,7 @@
       "date": "2026-07-12",
       "service": "主日崇拜",
       "speaker": "任志強博士",
-      "title": "吹笛不跳舞,  唱哀歌不捶胸",
+      "title": "吹笛不跳舞，唱哀歌不捶胸",
       "scripture": "馬太福音 11：16-19",
       "youtubeUrl": ""
     },
@@ -713,7 +649,7 @@
       "date": "2026-07-05",
       "service": "主日崇拜",
       "speaker": "羅合梅牧師",
-      "title": "尋找...初心",
+      "title": "尋找……初心",
       "scripture": "啟示錄 2：1-7",
       "youtubeUrl": ""
     },
@@ -721,7 +657,7 @@
       "date": "2026-07-05",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "真智慧從哪裡開始?",
+      "title": "真智慧從哪裡開始？",
       "scripture": "箴言選讀",
       "youtubeUrl": ""
     },
@@ -777,7 +713,7 @@
       "date": "2026-06-07",
       "service": "主日崇拜",
       "speaker": "鄭才之牧師",
-      "title": "扎根神家,同瞻主榮",
+      "title": "扎根神家，同瞻主榮",
       "scripture": "詩篇 84",
       "youtubeUrl": ""
     },
@@ -849,7 +785,7 @@
       "date": "2026-05-10",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "你拿什麼來敬拜?",
+      "title": "你拿什麼來敬拜？",
       "scripture": "詩篇 100",
       "youtubeUrl": ""
     },
@@ -865,7 +801,7 @@
       "date": "2026-05-03",
       "service": "青年崇拜",
       "speaker": "蕭浩文傳道",
-      "title": "信仰超進步(3)聽完...就算係基督徒?",
+      "title": "信仰超進步(3)聽完……就算係基督徒？",
       "scripture": "雅各書 1：19-27",
       "youtubeUrl": ""
     },
@@ -929,7 +865,7 @@
       "date": "2026-04-05",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "人生死了四天,  還有救嗎?",
+      "title": "人生死了四天，還有救嗎？",
       "scripture": "約翰福音 11：25-26",
       "youtubeUrl": ""
     },
@@ -945,7 +881,7 @@
       "date": "2026-03-29",
       "service": "青年崇拜",
       "speaker": "廖坤儀傳道",
-      "title": "召命人生XX--認真咩?",
+      "title": "召命人生XX--認真咩？",
       "scripture": "以斯拉記",
       "youtubeUrl": ""
     },
@@ -961,7 +897,7 @@
       "date": "2026-03-22",
       "service": "青年崇拜",
       "speaker": "蕭浩文傳道",
-      "title": "信仰超進化(2)--  責任不在我方!!",
+      "title": "信仰超進化(2)--  責任不在我方！！",
       "scripture": "雅各書 1：12-18",
       "youtubeUrl": ""
     },
@@ -1009,7 +945,7 @@
       "date": "2026-03-01",
       "service": "青年崇拜",
       "speaker": "蕭浩文傳道",
-      "title": "信仰超進化(1)-  你頂得住考驗嗎?",
+      "title": "信仰超進化(1)-  你頂得住考驗嗎？",
       "scripture": "雅各書 1：1-8",
       "youtubeUrl": ""
     },
@@ -1137,7 +1073,7 @@
       "date": "2026-01-04",
       "service": "青年崇拜",
       "speaker": "蕭浩文傳道",
-      "title": "故事未完架!  你會寫落去嗎?",
+      "title": "故事未完架！  你會寫落去嗎？",
       "scripture": "使徒行傳 1：1-8",
       "youtubeUrl": ""
     },
@@ -1145,7 +1081,7 @@
       "date": "2025-12-28",
       "service": "主日崇拜",
       "speaker": "蕭浩文傳道",
-      "title": "下一站..應許之地?",
+      "title": "下一站..應許之地？",
       "scripture": "出埃及記 14：9-18",
       "youtubeUrl": ""
     },
@@ -1225,7 +1161,7 @@
       "date": "2025-11-23",
       "service": "主日崇拜",
       "speaker": "廖坤儀傳道",
-      "title": "簡樸生活,注目永恆",
+      "title": "簡樸生活，注目永恆",
       "scripture": "哥林多後書 8：9",
       "youtubeUrl": ""
     },
@@ -1305,7 +1241,7 @@
       "date": "2025-10-18",
       "service": "主日崇拜",
       "speaker": "梁柏堅先生",
-      "title": "年輕有罪?",
+      "title": "年輕有罪？",
       "scripture": "提摩太前書 4：12",
       "youtubeUrl": ""
     },
@@ -1401,7 +1337,7 @@
       "date": "2025-09-07",
       "service": "主日崇拜",
       "speaker": "鄭才之牧師",
-      "title": "主日午堂/你要痊愈嗎?",
+      "title": "主日午堂/你要痊愈嗎？",
       "scripture": "約翰福音 5：1-9",
       "youtubeUrl": ""
     },
@@ -1465,7 +1401,7 @@
       "date": "2025-08-10",
       "service": "主日崇拜",
       "speaker": "馮嘉茵傳道",
-      "title": "我是/不是穌粉?",
+      "title": "我是/不是穌粉？",
       "scripture": "馬太福音 7：13-23",
       "youtubeUrl": ""
     },
@@ -1505,7 +1441,7 @@
       "date": "2025-07-26",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "你的人生要像什麼?",
+      "title": "你的人生要像什麼？",
       "scripture": "詩篇 1",
       "youtubeUrl": ""
     },
@@ -1561,7 +1497,7 @@
       "date": "2025-06-29",
       "service": "主日崇拜",
       "speaker": "伍智聰傳道",
-      "title": "聖經開啟,生命改變  (讀經主日)",
+      "title": "聖經開啟，生命改變  (讀經主日)",
       "scripture": "使徒行傳 8：26-40",
       "youtubeUrl": ""
     },
@@ -1665,7 +1601,7 @@
       "date": "2025-05-18",
       "service": "青年崇拜",
       "speaker": "蔣如鳳傳道",
-      "title": "信得太遲鈍了!",
+      "title": "信得太遲鈍了！",
       "scripture": "路加福音 24：13-25, 36-38, 48",
       "youtubeUrl": ""
     },
@@ -1697,7 +1633,7 @@
       "date": "2025-05-04",
       "service": "青年崇拜",
       "speaker": "蕭浩文神學生",
-      "title": "活出你的信仰吧!",
+      "title": "活出你的信仰吧！",
       "scripture": "啟示錄 3：14-22",
       "youtubeUrl": ""
     },
@@ -1713,7 +1649,7 @@
       "date": "2025-04-27",
       "service": "青年崇拜",
       "speaker": "林治彬先生",
-      "title": "再遇....",
+      "title": "再遇……",
       "scripture": "約翰福音 21：1-23",
       "youtubeUrl": ""
     },
@@ -1729,7 +1665,7 @@
       "date": "2025-04-27",
       "service": "青年崇拜",
       "speaker": "蕭浩文神學生",
-      "title": "活出你的信仰吧!",
+      "title": "活出你的信仰吧！",
       "scripture": "啟示錄 3：14-22",
       "youtubeUrl": ""
     },
@@ -1849,7 +1785,7 @@
       "date": "2025-03-16",
       "service": "青年崇拜",
       "speaker": "李豪儀傳道",
-      "title": "總有出路!",
+      "title": "總有出路！",
       "scripture": "出埃及記 15：1-3, 11",
       "youtubeUrl": ""
     },
@@ -1857,7 +1793,7 @@
       "date": "2025-03-16",
       "service": "青年崇拜",
       "speaker": "李豪儀傳道",
-      "title": "總有出路!,,",
+      "title": "總有出路！,,",
       "scripture": "出埃及記 15：1-3, 11",
       "youtubeUrl": "https://youtu.be/nsFHSOrzbqQ"
     },
@@ -1889,7 +1825,7 @@
       "date": "2025-03-02",
       "service": "青年崇拜",
       "speaker": "蕭浩文神學生",
-      "title": "你有冇行錯信仰E條路?",
+      "title": "你有冇行錯信仰E條路？",
       "scripture": "馬可福音 10：17-22",
       "youtubeUrl": "https://youtu.be/JzrgxU3coyU"
     },
@@ -1993,7 +1929,7 @@
       "date": "2025-01-19",
       "service": "主日崇拜",
       "speaker": "蕭浩文神學生",
-      "title": "應承我,一齊行好嗎?",
+      "title": "應承我，一齊行好嗎？",
       "scripture": "傳道書 4：9-12",
       "youtubeUrl": ""
     },
@@ -2009,7 +1945,7 @@
       "date": "2025-01-19",
       "service": "青年崇拜",
       "speaker": "蕭浩文神學生",
-      "title": "應承我,一齊行好嗎?",
+      "title": "應承我，一齊行好嗎？",
       "scripture": "傳道書 4：9-12",
       "youtubeUrl": "https://youtu.be/btLSSecLmBA"
     },
@@ -2065,7 +2001,7 @@
       "date": "2024-12-29",
       "service": "主日崇拜",
       "speaker": "張天和牧師",
-      "title": "耶穌,祢要我作什麼?",
+      "title": "耶穌，祢要我作什麼？",
       "scripture": "約翰福音 12：26",
       "youtubeUrl": "https://youtu.be/ZZvYGvYlHbQ"
     },
@@ -2073,7 +2009,7 @@
       "date": "2024-12-29",
       "service": "青年崇拜",
       "speaker": "廖坤儀傳道",
-      "title": "召命人生VI-一代不如一代?",
+      "title": "召命人生VI-一代不如一代？",
       "scripture": "列王紀上 2：1-12",
       "youtubeUrl": "https://youtu.be/I5Oa0T5b4ns"
     },
@@ -2113,7 +2049,7 @@
       "date": "2024-12-08",
       "service": "主日崇拜",
       "speaker": "林泳鋒傳道",
-      "title": "逃避雖可恥但...",
+      "title": "逃避雖可恥但……",
       "scripture": "約拿書 1",
       "youtubeUrl": "https://youtu.be/ilrBL3HcJQ8"
     },
@@ -2161,7 +2097,7 @@
       "date": "2024-11-17",
       "service": "主日崇拜",
       "speaker": "任志強博士",
-      "title": "請看,這是多麼了不起的石頭!",
+      "title": "請看，這是多麼了不起的石頭！",
       "scripture": "馬可福音 13：1-13",
       "youtubeUrl": "https://youtu.be/PfCaDwyQflc"
     },
@@ -2185,7 +2121,7 @@
       "date": "2024-11-10",
       "service": "青年崇拜",
       "speaker": "林泳鋒傳道",
-      "title": "信者得救...點「信」先?",
+      "title": "信者得救……點「信」先？",
       "scripture": "路加福音 17：11-19",
       "youtubeUrl": "https://youtu.be/2x56u1OSpjI"
     },
@@ -2281,7 +2217,7 @@
       "date": "2024-09-29",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "「警醒」抑或「睡著」?",
+      "title": "「警醒」抑或「睡著」？",
       "scripture": "馬太福音 26：36-46",
       "youtubeUrl": "https://youtu.be/RHy1B2DlCnc"
     },
@@ -2329,7 +2265,7 @@
       "date": "2024-09-15",
       "service": "青年崇拜",
       "speaker": "蕭浩文神學生",
-      "title": "無啦啦整撻𤶸?",
+      "title": "無啦啦整撻𤶸？",
       "scripture": "創世記 32：22-32",
       "youtubeUrl": ""
     },
@@ -2377,7 +2313,7 @@
       "date": "2024-08-18",
       "service": "主日崇拜",
       "speaker": "趙崇明博士",
-      "title": "作門徒的真考驗─捨/唔捨得?",
+      "title": "作門徒的真考驗—捨/唔捨得？",
       "scripture": "馬可福音 10：35-45",
       "youtubeUrl": "https://youtu.be/HpyGsozPcBA"
     },
@@ -2385,7 +2321,7 @@
       "date": "2024-08-18",
       "service": "青年崇拜",
       "speaker": "彭向瑩傳道",
-      "title": "你知道憑信心是甚麼一回事?",
+      "title": "你知道憑信心是甚麼一回事？",
       "scripture": "約書亞記 13",
       "youtubeUrl": "https://youtu.be/UnH3gVdkzAY"
     },
@@ -2417,7 +2353,7 @@
       "date": "2024-08-04",
       "service": "青年崇拜",
       "speaker": "呂慧明神學生",
-      "title": "起來!去!",
+      "title": "起來！去！",
       "scripture": "使徒行傳 9：1-31",
       "youtubeUrl": "https://youtu.be/1giGqg2YO2Y"
     },
@@ -2433,7 +2369,7 @@
       "date": "2024-07-28",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "你去到幾盡?",
+      "title": "你去到幾盡？",
       "scripture": "馬太福音 26：6-13",
       "youtubeUrl": "https://youtu.be/rKevGERgWoY"
     },
@@ -2441,7 +2377,7 @@
       "date": "2024-07-21",
       "service": "主日崇拜",
       "speaker": "彭向瑩傳道",
-      "title": "我什麼時候逃避祢?",
+      "title": "我什麼時候逃避祢？",
       "scripture": "提摩太前書 4：1-5：16",
       "youtubeUrl": "https://youtu.be/WZ_jP93ZwMc"
     },
@@ -2449,7 +2385,7 @@
       "date": "2024-07-21",
       "service": "青年崇拜",
       "speaker": "楊寶琪傳道",
-      "title": "逃避是可恥?",
+      "title": "逃避是可恥？",
       "scripture": "馬可福音 14..27-31, 14..66-72, 16..7",
       "youtubeUrl": ""
     },
@@ -2529,7 +2465,7 @@
       "date": "2024-06-09",
       "service": "主日崇拜",
       "speaker": "楊寶琪傳道",
-      "title": "逃避是可恥?",
+      "title": "逃避是可恥？",
       "scripture": "馬可福音 14：27-31, 14：66-72",
       "youtubeUrl": "https://youtu.be/71Xmz7UekPQ"
     },
@@ -2625,7 +2561,7 @@
       "date": "2024-04-28",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "耶穌再來,我們該作什麼?",
+      "title": "耶穌再來，我們該作什麼？",
       "scripture": "馬太福音 24：36-51",
       "youtubeUrl": "https://youtu.be/aWdf71hLpSs"
     },
@@ -2673,7 +2609,7 @@
       "date": "2024-04-06",
       "service": "青年崇拜",
       "speaker": "蔣如鳳傳道",
-      "title": "復活 ‧ 起來!",
+      "title": "復活 ‧ 起來！",
       "scripture": "使徒行傳 9：36-42",
       "youtubeUrl": "https://youtu.be/6ZLZqFa8MEM"
     },
@@ -2745,7 +2681,7 @@
       "date": "2024-03-10",
       "service": "青年崇拜",
       "speaker": "廖坤儀傳道",
-      "title": "非常時代,非常任務",
+      "title": "非常時代，非常任務",
       "scripture": "以賽亞書 6：1-13",
       "youtubeUrl": "https://youtu.be/sZkKHYX6r7Q"
     },
@@ -2809,7 +2745,7 @@
       "date": "2024-02-04",
       "service": "主日崇拜",
       "speaker": "彭向瑩傳道",
-      "title": "我能看見甚麼?",
+      "title": "我能看見甚麼？",
       "scripture": "使徒行傳 9：7-9",
       "youtubeUrl": "https://youtu.be/o3qmdG21w0U"
     },
@@ -2881,7 +2817,7 @@
       "date": "2024-01-07",
       "service": "主日崇拜",
       "speaker": "鄭才之牧師",
-      "title": "徒「離開門徒的逃,踏上門徒的途,成為門徒的徒。」",
+      "title": "徒「離開門徒的逃，踏上門徒的途，成為門徒的徒。」",
       "scripture": "馬太福音 7：21, 啟示錄 三：10, 啟示錄 二十二：20",
       "youtubeUrl": "https://youtube.com/live/e7AtybNKUXE?feature=share"
     },
@@ -2889,7 +2825,7 @@
       "date": "2023-12-31",
       "service": "主日崇拜",
       "speaker": "張天和牧師",
-      "title": "有好的開始.....",
+      "title": "有好的開始……",
       "scripture": "撒母耳記上 15：1-26",
       "youtubeUrl": "https://youtu.be/MCcm_EowJlw"
     },
@@ -2897,7 +2833,7 @@
       "date": "2023-12-31",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "更新咗d咩?",
+      "title": "更新咗d咩？",
       "scripture": "哥林多後書 4：16-18",
       "youtubeUrl": "https://youtu.be/fW8ohOXnPjo"
     },
@@ -2921,7 +2857,7 @@
       "date": "2023-12-17",
       "service": "主日崇拜",
       "speaker": "鍾振華傳道",
-      "title": "基督再來前,我們當做什麼?",
+      "title": "基督再來前，我們當做什麼？",
       "scripture": "路加福音 3：1-14",
       "youtubeUrl": "https://youtu.be/pC7HB31S9fk"
     },
@@ -2929,7 +2865,7 @@
       "date": "2023-12-17",
       "service": "青年崇拜",
       "speaker": "鍾振華傳道",
-      "title": "基督再來前,我們當做什麼",
+      "title": "基督再來前，我們當做什麼",
       "scripture": "路加福音 3：1-14",
       "youtubeUrl": ""
     },
@@ -3017,7 +2953,7 @@
       "date": "2023-11-05",
       "service": "主日崇拜",
       "speaker": "羅合梅牧師",
-      "title": "保羅癲狂了!",
+      "title": "保羅癲狂了！",
       "scripture": "使徒行傳 26：24-25",
       "youtubeUrl": "https://youtu.be/0dMAAp2-8tg"
     },
@@ -3089,7 +3025,7 @@
       "date": "2023-10-15",
       "service": "主日崇拜",
       "speaker": "蕭浩文神學生",
-      "title": "祂到底是誰?",
+      "title": "祂到底是誰？",
       "scripture": "馬可福音 4：35-41",
       "youtubeUrl": "https://youtu.be/phdXDvQO6MY"
     },
@@ -3113,7 +3049,7 @@
       "date": "2023-10-08",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "你揀定未?",
+      "title": "你揀定未？",
       "scripture": "馬太福音 22：1-14",
       "youtubeUrl": ""
     },
@@ -3161,7 +3097,7 @@
       "date": "2023-09-17",
       "service": "青年崇拜",
       "speaker": "彭向瑩傳道",
-      "title": "是欺騙了?還是相信了?",
+      "title": "是欺騙了？還是相信了？",
       "scripture": "約書亞記 2",
       "youtubeUrl": ""
     },
@@ -3177,7 +3113,7 @@
       "date": "2023-09-10",
       "service": "主日崇拜",
       "speaker": "彭向瑩傳道",
-      "title": "我敢講,想你聽",
+      "title": "我敢講，想你聽",
       "scripture": "使徒行傳 18：1-11",
       "youtubeUrl": "https://youtu.be/qRTn5z_0U78"
     },
@@ -3225,7 +3161,7 @@
       "date": "2023-08-20",
       "service": "主日崇拜",
       "speaker": "李豪儀傳道",
-      "title": "弟兄姊妹,係愛啊!",
+      "title": "弟兄姊妹，係愛啊！",
       "scripture": "使徒行傳 2：37-47",
       "youtubeUrl": "https://youtu.be/Q7rLy_Qdyuk"
     },
@@ -3401,7 +3337,7 @@
       "date": "2023-06-18",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "聖殿?",
+      "title": "聖殿？",
       "scripture": "馬太福音 21：12-17",
       "youtubeUrl": "https://youtu.be/oYHcJ9NZ1X4"
     },
@@ -3489,7 +3425,7 @@
       "date": "2023-05-14",
       "service": "主日崇拜",
       "speaker": "楊寶琪傳道",
-      "title": "為母則強?",
+      "title": "為母則強？",
       "scripture": "列王紀下 4：1-7",
       "youtubeUrl": "https://youtu.be/DH50ifUCkBM"
     },
@@ -3497,7 +3433,7 @@
       "date": "2023-05-14",
       "service": "青年崇拜",
       "speaker": "鍾振華傳道",
-      "title": "看,妳的兒子",
+      "title": "看，妳的兒子",
       "scripture": "約翰福音 19：25-27",
       "youtubeUrl": "https://youtu.be/Z1FQqsNPJps"
     },
@@ -3529,7 +3465,7 @@
       "date": "2023-04-30",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "主的杯,能喝嗎?",
+      "title": "主的杯，能喝嗎？",
       "scripture": "馬太福音 20：20-28",
       "youtubeUrl": "https://youtu.be/pDDfxX2Alhs"
     },
@@ -3537,7 +3473,7 @@
       "date": "2023-04-29",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "主的杯,能喝嗎?",
+      "title": "主的杯，能喝嗎？",
       "scripture": "馬太福音 20：20-28",
       "youtubeUrl": ""
     },
@@ -3625,7 +3561,7 @@
       "date": "2023-03-26",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "呢個世界公平咩?",
+      "title": "呢個世界公平咩？",
       "scripture": "馬太福音 20：1-16",
       "youtubeUrl": "https://youtu.be/cTaPRuex9aQ"
     },
@@ -3633,7 +3569,7 @@
       "date": "2023-03-19",
       "service": "主日崇拜",
       "speaker": "鍾振華傳道",
-      "title": "活在過去,成為負累",
+      "title": "活在過去，成為負累",
       "scripture": "哈該書 2：1-9",
       "youtubeUrl": "https://youtu.be/RfKrA_Jx3R8"
     },
@@ -3657,7 +3593,7 @@
       "date": "2023-03-12",
       "service": "青年崇拜",
       "speaker": "鄭才之牧師",
-      "title": "還欠什麼呢?",
+      "title": "還欠什麼呢？",
       "scripture": "馬太福音 19：16-30",
       "youtubeUrl": "https://youtu.be/bPCcIUTTYSw"
     },

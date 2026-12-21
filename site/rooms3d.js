@@ -836,41 +836,56 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "giving", location: "奉獻方法" }
   });
 
-  // 3) Right: Refined Light-Oak Worship Reception Desk (Admin staff & laptop shifted to LEFT side so TV is 100% unobstructed!)
+  // 3) Right: Refined Light-Oak Worship Reception Desk (Admin staff & laptop on LEFT side so online check-in is immediately visible!)
   const recDesk = addOakTTable(1.68, 0.78, 0.71, mats.lightOak, 2.08, -3.45, root);
   // Small silver reception laptop on LEFT side of reception table in front of admin staff
-  box(0.32, 0.016, 0.22, mats.metalSilver, 1.56, 0.74, -3.45, root);
-  const laptopLid = box(0.32, 0.21, 0.014, mats.metalSilver, 1.56, 0.84, -3.55, root);
+  const laptopBase = box(0.32, 0.016, 0.22, mats.metalSilver, 1.48, 0.74, -3.45, root);
+  const laptopLid = box(0.32, 0.21, 0.014, mats.metalSilver, 1.48, 0.84, -3.55, root);
   laptopLid.rotation.x = -0.18;
   // Worship bulletins neatly on the right half of the reception table
-  const bulletinSheet1 = box(0.28, 0.018, 0.38, mats.whiteWall, 2.16, 0.74, -3.38, root);
-  const bulletinSheet2 = box(0.28, 0.018, 0.38, mats.sofaCream, 2.56, 0.74, -3.38, root);
+  const bulletinSheet1 = box(0.28, 0.018, 0.38, mats.whiteWall, 2.18, 0.74, -3.38, root);
+  const bulletinSheet2 = box(0.28, 0.018, 0.38, mats.sofaCream, 2.58, 0.74, -3.38, root);
   // Neat light-oak wooden chairs + friendly STATIC church admin staff figurine seated at the LEFT computer!
-  addDetailedChair(1.60, -4.05, 0, mats.sofaCream, mats.lightOak, root);
-  addDetailedChair(2.40, -4.05, 0, mats.sofaCream, mats.lightOak, root);
-  const adminStaff = buildStaticStaffFigurine(1.60, -3.92, mats, root);
+  addDetailedChair(1.52, -4.05, 0, mats.sofaCream, mats.lightOak, root);
+  addDetailedChair(2.42, -4.05, 0, mats.sofaCream, mats.lightOak, root);
+  const adminStaff = buildStaticStaffFigurine(1.52, -3.92, mats, root);
+
+  // Member Online Check-in System ("信徒網上點到") right in front of the church admin staff's laptop (default open-eye guide!)
+  registerHotspot({
+    id: "reception-checkin-laptop",
+    station: 1,
+    title: "信徒網上點到",
+    subtitle: "崇拜出席登記",
+    anchor: [1.48, 0.84, -3.32],
+    mobileAnchor: [1.38, 0.84, -3.32],
+    meshes: [laptopBase, laptopLid],
+    action: {
+      type: "external-url",
+      url: "https://script.google.com/macros/s/AKfycbw6cLWtaIJqiNjHEG-hNS8TJ-X-TeME7NGK891WGVjg0X9Gte4ZOMYfdW8cUxigBT8rFw/exec"
+    }
+  });
 
   registerHotspot({
     id: "reception-worship-desk",
     station: 1,
     title: "崇拜程序表",
     subtitle: "聚會時間 · 表格",
-    anchor: [2.36, 0.78, -3.38],
-    mobileAnchor: [2.36, 0.78, -3.38],
+    anchor: [2.40, 0.78, -3.38],
+    mobileAnchor: [2.40, 0.78, -3.38],
     camFocus: { pos: [0.7, 1.55, -1.85], look: [2.08, 0.8, -3.45] },
     meshes: [...recDesk.children, bulletinSheet1, bulletinSheet2],
     action: { type: "drawer", view: "bulletins", location: "崇拜程序表及聚會時間" }
   });
 
-  // Dedicated WhatsApp shortcut pin shifted LEFT alongside admin staff & laptop so TV is 100% clear!
+  // Dedicated WhatsApp shortcut pin placed cleanly beside admin staff's cap (above laptop so zero overlap with check-in bubble!)
   registerHotspot({
     id: "whatsapp-church-staff",
     station: 1,
     title: "教會幹事",
     subtitle: "",
     isWhatsApp: true,
-    anchor: [1.98, 1.05, -3.52],
-    mobileAnchor: [1.46, 1.18, -4.10],
+    anchor: [1.52, 1.38, -3.92],
+    mobileAnchor: [1.36, 1.38, -3.92],
     meshes: [...adminStaff.children],
     action: { type: "external-url", url: "https://wa.me/85296596227" }
   });

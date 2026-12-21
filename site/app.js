@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261220r63";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261221r65";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -109,7 +109,9 @@ function showToast(msg, durationMs = 2600) {
 }
 
 const BOOKING_SHEET_URL =
-  "https://docs.google.com/spreadsheets/d/1C282TlsbLnOA4T0SXpAUD3kigvZ3yhVg/edit?usp=sharing&ouid=114751789047077396863&rtpof=true&sd=true";
+  "https://script.google.com/macros/s/AKfycbzJ-hsMpRe0PLxQWaHqgputywIM3WKtwXcHlcjykT8_Vz8GU7y8azQvwU8ZZ9lRGIzy/exec";
+const MEMBER_CHECKIN_URL =
+  "https://script.google.com/macros/s/AKfycbw6cLWtaIJqiNjHEG-hNS8TJ-X-TeME7NGK891WGVjg0X9Gte4ZOMYfdW8cUxigBT8rFw/exec";
 const BOOKING_PASS_HASH = "2066";
 
 function isBookingUnlocked() {
@@ -252,18 +254,27 @@ async function loadData() {
       const seen = new Set(state.bulletins.map((b) => b.title + "|" + b.date));
       state.bulletins = live.extraBulletins.filter((b) => !seen.has(b.title + "|" + b.date)).concat(state.bulletins);
     }
-    // Enforce 2027+ & 1-month (31 days) retention client-side as well
+    // Enforce Dec 25, 2026 Christmas launch+ & 1-month (31 days) retention client-side as well
     const cutoffMs = Date.now() - 31 * 86400000;
     state.bulletins = state.bulletins.filter((b) => {
-      if (!b || !b.date || b.date < "2027-01-01") return false;
+      if (!b || !b.date || b.date < "2026-12-25") return false;
       const t = Date.parse(b.date + "T23:59:59+08:00");
       return !Number.isNaN(t) && t >= cutoffMs;
     });
+    const hkTodayStr = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong" }).format(new Date());
+    const withinWindow = (item) => {
+      if (!item) return false;
+      if (item.startDate && /^\d{4}-\d{2}-\d{2}$/.test(item.startDate) && hkTodayStr < item.startDate) return false;
+      if (item.endDate && /^\d{4}-\d{2}-\d{2}$/.test(item.endDate) && hkTodayStr > item.endDate) return false;
+      return true;
+    };
     if (Array.isArray(live.extraNews) && live.extraNews.length) {
-      state.core.news = live.extraNews.concat(state.core.news);
+      state.core.news = live.extraNews.filter(withinWindow).concat((state.core.news || []).filter(withinWindow));
+    } else {
+      state.core.news = (state.core.news || []).filter(withinWindow);
     }
     if (Array.isArray(live.extraCenterEvents) && live.extraCenterEvents.length) {
-      state.centerEvents = live.extraCenterEvents;
+      state.centerEvents = live.extraCenterEvents.filter(withinWindow);
     } else {
       state.centerEvents = DEFAULT_CENTER_EVENTS;
     }
@@ -452,6 +463,7 @@ async function renderDrawerContent() {
               <button type="button" class="sitemap-3d-link" data-sitemap-station="1">3D 查看 ↗</button>
             </div>
             <div class="sitemap-links">
+              <a href="${MEMBER_CHECKIN_URL}" target="_blank" rel="noopener noreferrer" class="sitemap-pill">信徒網上點到</a>
               <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="news" data-sitemap-loc="最新消息及活動報名">教會最新消息</button>
               <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="pdf" data-sitemap-loc="崇拜程序表及聚會時間">崇拜程序表</button>
               <button type="button" class="sitemap-pill" data-sitemap-station="1" data-sitemap-view="giving" data-sitemap-loc="奉獻方法">奉獻方法</button>
@@ -566,7 +578,7 @@ async function renderDrawerContent() {
               ${n.date ? `<div class="card__date tabular">${esc(n.date)}</div>` : ""}
               <h3 style="font-size:1.12rem;margin:0;">${esc(n.title)}</h3>
               ${showSum ? `<p style="font-size:0.9rem;color:var(--ink-secondary);margin:0;">${esc(cleanSum)}</p>` : ""}
-              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.35rem 0.85rem;font-size:0.88rem;margin-top:0.25rem;" data-ceid="${esc(n.id)}">查看海報及報名</button>
+              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.35rem 0.85rem;font-size:0.88rem;margin-top:auto;" data-ceid="${esc(n.id)}">查看海報及報名</button>
             </div>
           </article>`;
         }).join("")}
@@ -588,7 +600,7 @@ async function renderDrawerContent() {
           <div class="giving-card" style="text-align:center;padding:2rem 1.5rem;">
             <h3 style="margin-bottom:0.5rem;"><span class="nowrap">每週崇拜程序表</span><span class="nowrap">（保留最近一個月）</span></h3>
             <p style="color:var(--ink-secondary);max-width:460px;margin:0 auto 1.2rem;line-height:1.75;">
-              本堂將於 <strong>2027 年 1 月第一個主日</strong>起陸續上載最新主日崇拜程序表。為保障會眾私隱，網站只保留最近一個月之程序表並會到期自動下架。
+              本堂將於 <strong>2026 年 12 月 25 日聖誕感恩崇拜</strong>起上載最新崇拜程序表。為保障會眾私隱，網站只保留最近一個月之程序表並會到期自動下架。
             </p>
             <button type="button" class="btn btn--oak" data-btab="schedule">查看各堂崇拜時間</button>
           </div>`;
@@ -663,9 +675,9 @@ async function renderDrawerContent() {
     } else {
       content = `
         <div class="giving-card">
-          <h3>教友點到卡申請表格</h3>
-          <p style="color:var(--ink-secondary);">如需申請教會點到卡，請點擊下方按鈕填寫 Google Form：</p>
-          <a href="${esc(c.resources.attendanceCardFormUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">打開「點到卡申請表格」</a>
+          <h3>信徒網上點到系統</h3>
+          <p style="color:var(--ink-secondary);">歡迎粉嶺堂弟兄姊妹點擊下方按鈕進入網上崇拜點到系統登記出席：</p>
+          <a href="${esc(MEMBER_CHECKIN_URL)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">打開「信徒網上點到系統」</a>
         </div>`;
     }
 
@@ -675,7 +687,7 @@ async function renderDrawerContent() {
         <button type="button" class="chip ${sub === "pdf" ? "is-active" : ""}" data-btab="pdf">本週程序表</button>
         <button type="button" class="chip ${sub === "schedule" ? "is-active" : ""}" data-btab="schedule">各堂崇拜時間</button>
         <button type="button" class="chip ${sub === "weather" ? "is-active" : ""}" data-btab="weather">惡劣天氣指引</button>
-        <button type="button" class="chip ${sub === "forms" ? "is-active" : ""}" data-btab="forms">點到卡表格</button>
+        <button type="button" class="chip ${sub === "forms" ? "is-active" : ""}" data-btab="forms">信徒網上點到</button>
       </div>
       ${content}`;
     return;
@@ -690,7 +702,7 @@ async function renderDrawerContent() {
           <div class="worship-card__day">方法一 · 轉數快（FPS）</div>
           <div class="copy-box tabular">
             <span>FPS 電話號碼：${esc(g.fpsId)}</span>
-            <button type="button" class="copy-btn" onclick="copyTextValue('${esc(g.fpsId)}','轉數快號碼')">複製號碼</button>
+            <button type="button" class="copy-btn" onclick="copyTextValue('${esc((g.fpsId || "").replace(/\s+/g, ""))}','轉數快號碼')">複製號碼</button>
           </div>
           <p style="font-size:0.85rem;color:var(--ink-muted);margin:0;">${esc(g.fpsNote)}</p>
         </div>
@@ -737,6 +749,12 @@ async function renderDrawerContent() {
     }
     body.innerHTML = `
       <h2 id="drawer-title" style="margin-bottom:0.9rem;">最新消息及活動報名</h2>
+      ${!c.news.length ? `
+        <div class="giving-card" style="text-align:center;padding:1.8rem 1.4rem;">
+          <p style="color:var(--ink-secondary);margin-bottom:0.95rem;">目前暫無近期活動海報，歡迎留意崇拜報告或 WhatsApp 教會幹事查詢。</p>
+          <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 教會幹事（9659 6227）</a>
+        </div>
+      ` : `
       <div class="cards-grid">
         ${c.news.map((n) => {
           const cleanSum = (n.summary || "").trim();
@@ -745,14 +763,14 @@ async function renderDrawerContent() {
           <article class="card">
             ${n.cover ? `<div class="card__media" style="cursor:pointer;" data-nid="${esc(n.id)}"><img src="${esc(n.cover)}" alt="${esc(n.title)}" loading="lazy" /></div>` : ""}
             <div class="card__body">
-              <div class="card__date tabular">${esc(n.date)}</div>
+              ${n.date ? `<div class="card__date tabular">${esc(n.date)}</div>` : ""}
               <h3 style="font-size:1.12rem;margin:0;">${esc(n.title)}</h3>
               ${showSum ? `<p style="font-size:0.9rem;color:var(--ink-secondary);margin:0;">${esc(cleanSum)}</p>` : ""}
-              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.35rem 0.85rem;font-size:0.88rem;margin-top:0.25rem;" data-nid="${esc(n.id)}">查看海報及詳情</button>
+              <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.35rem 0.85rem;font-size:0.88rem;margin-top:auto;" data-nid="${esc(n.id)}">查看海報及詳情</button>
             </div>
           </article>`;
         }).join("")}
-      </div>`;
+      </div>`}`;
     return;
   }
 
@@ -779,7 +797,9 @@ async function renderDrawerContent() {
         </div>
         <div class="btn-row" style="margin-top:1rem;">
           <a href="${esc(c.church.youtubeChannelUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">進入粉嶺堂 YouTube 頻道（訂閱收看直播）</a>
-          <button type="button" class="btn btn--oak" data-open-view="bulletins" data-open-loc="崇拜接待桌">打開本週程序表 PDF</button>
+          ${state.bulletins.length
+            ? `<button type="button" class="btn btn--oak" data-open-view="bulletins" data-open-loc="崇拜程序表及聚會時間">打開本週程序表 PDF</button>`
+            : `<button type="button" class="btn btn--oak" data-sitemap-station="1" data-sitemap-view="bulletins" data-sitemap-subtab="schedule" data-sitemap-loc="崇拜程序表及聚會時間">查看各堂崇拜時間</button>`}
         </div>
       </div>`;
     return;
@@ -800,6 +820,7 @@ async function renderDrawerContent() {
             <div class="card__date tabular">${esc(item.date)}</div>
             <h2 id="drawer-title" style="margin-top:0.2rem;">${esc(item.title)}</h2>
             <div class="reader-content">${item.html}</div>
+            ${item.youtubeIds && item.youtubeIds.length ? `<div style="margin-top:1rem;"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(item.youtubeIds[0])}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:38px;padding:0.3rem 0.85rem;font-size:0.86rem;">在 YouTube 打開影片 ↗</a></div>` : ""}
           </div>`;
         enhanceWhatsAppLinks(body);
         return;
@@ -818,10 +839,10 @@ async function renderDrawerContent() {
           <button type="button" class="chip" data-ptab="devotionals">釋經靈修及文章</button>
         </div>
         <div class="toolbar">
-          <input id="sermon-search" type="search" class="search-input" placeholder="搜尋講題、牧者、經文或日期…" value="${esc(state.sermonQuery)}" />
+          <input id="sermon-search" type="search" class="search-input" placeholder="搜尋講題、講員、經文或日期…" value="${esc(state.sermonQuery)}" />
           <select id="sermon-sort" class="select-input" aria-label="講道排序">
-            <option value="newest" ${state.sermonSort === "newest" ? "selected" : ""}>最新 ➔ 最舊</option>
-            <option value="oldest" ${state.sermonSort === "oldest" ? "selected" : ""}>最舊 ➔ 最新</option>
+            <option value="newest" ${state.sermonSort === "newest" ? "selected" : ""}>最新至最舊</option>
+            <option value="oldest" ${state.sermonSort === "oldest" ? "selected" : ""}>最舊至最新</option>
           </select>
           <select id="sermon-year" class="select-input" aria-label="按年份篩選">
             <option value="all">全部年份</option>
@@ -839,7 +860,7 @@ async function renderDrawerContent() {
     } else {
       const dRes = buildDevotionalListHtml();
       const devItemsOnly = state.devotionals.items.filter((it) => it.kind !== "course");
-      const dYears = Array.from(new Set(devItemsOnly.map((it) => (it.date || "").slice(0, 4)).filter((y) => /^\d{4}$/.test(y)))).sort().reverse();
+      const dYears = Array.from(new Set(devItemsOnly.map((it) => getDevotionalEffectiveYear(it)).filter((y) => /^\d{4}$/.test(y)))).sort().reverse();
       const devOnlySeries = state.devotionals.series.filter((sr) => sr.kind !== "course");
       body.innerHTML = `${backBar}
         <h2 id="drawer-title">牧聲道 — 講道與靈修</h2>
@@ -852,10 +873,10 @@ async function renderDrawerContent() {
           ${DEVOTIONAL_CATEGORIES.map((cat) => `<button type="button" class="chip chip--oak ${state.devotionalCategory === cat ? "is-active" : ""}" data-dev-cat="${esc(cat)}">${esc(cat)}</button>`).join("")}
         </div>
         <div class="toolbar">
-          <input id="dev-search" type="search" class="search-input" placeholder="搜尋靈修標題或經文關鍵字…" value="${esc(state.devotionalQuery)}" />
+          <input id="dev-search" type="search" class="search-input" placeholder="搜尋靈修標題或經文…" value="${esc(state.devotionalQuery)}" />
           <select id="dev-sort" class="select-input" aria-label="靈修排序">
-            <option value="newest" ${state.devotionalSort === "newest" ? "selected" : ""}>最新 ➔ 最舊</option>
-            <option value="oldest" ${state.devotionalSort === "oldest" ? "selected" : ""}>最舊 ➔ 最新</option>
+            <option value="newest" ${state.devotionalSort === "newest" ? "selected" : ""}>最新至最舊</option>
+            <option value="oldest" ${state.devotionalSort === "oldest" ? "selected" : ""}>最舊至最新</option>
           </select>
           <select id="dev-year" class="select-input" aria-label="按年份篩選">
             <option value="all">全部年份</option>
@@ -875,13 +896,22 @@ async function renderDrawerContent() {
   if (v === "hymns") {
     body.innerHTML = `
       <h2 id="drawer-title">粉嶺堂原創詩歌</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:1.2rem;">本堂弟兄姊妹創作之原創敬拜詩歌（右上角黑膠唱片正播放《獻呈銘恩祭》2019 錄音室版；如欲試聽下方 YouTube 影片，可先點右上角唱片暫停背景音樂）：</p>
+      <p style="color:var(--ink-secondary);margin-bottom:1.2rem;">本堂弟兄姊妹創作之原創敬拜詩歌（點擊影片封面即可直接試聽，系統會自動暫停背景音樂）：</p>
       <div style="display:grid;gap:1.15rem;">
         ${c.hymns.map((h) => `
           <article class="giving-card">
             <h3 style="margin-bottom:0.65rem;">${esc(h.title)}</h3>
-            ${h.youtubeId ? `<div style="aspect-ratio:16/9;background:#181512;border-radius:10px;overflow:hidden;margin-bottom:0.85rem;"><iframe style="width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/${esc(h.youtubeId)}" title="${esc(h.title)}" loading="lazy" allowfullscreen></iframe></div>` : ""}
+            ${h.youtubeId ? `
+              <div class="course-card__thumb-wrap" style="border-radius:10px;overflow:hidden;margin-bottom:0.85rem;" data-play-yt="${esc(h.youtubeId)}" data-play-title="${esc(h.title)}" role="button" tabindex="0" aria-label="播放詩歌：${esc(h.title)}">
+                <img class="course-card__thumb" src="https://i.ytimg.com/vi/${esc(h.youtubeId)}/hqdefault.jpg" alt="${esc(h.title)}" loading="lazy" />
+                <div class="course-card__play">
+                  <span class="course-card__play-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+              </div>` : ""}
             <div class="btn-row" style="margin-bottom:0.75rem;">
+              ${h.youtubeId ? `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(h.youtubeId)}" target="_blank" rel="noopener noreferrer" class="btn btn--subtle" style="min-height:36px;padding:0.25rem 0.8rem;font-size:0.85rem;">YouTube 觀看 ↗</a>` : ""}
               ${(h.pdfs || []).map((p, i) => `<a href="${esc(p)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:36px;padding:0.25rem 0.8rem;font-size:0.85rem;">琴譜 PDF ${h.pdfs.length > 1 ? i + 1 : ""}</a>`).join("")}
               ${(h.images || []).map((im, i) => `<a href="${esc(im)}" target="_blank" rel="noopener noreferrer" class="btn btn--subtle" style="min-height:36px;padding:0.25rem 0.8rem;font-size:0.85rem;">歌譜圖 ${h.images.length > 1 ? i + 1 : ""}</a>`).join("")}
             </div>
@@ -971,10 +1001,30 @@ async function renderDrawerContent() {
         <button type="button" class="chip ${sub === "guide" ? "is-active" : ""}" data-ltab="guide">實體圖書館借閱方法</button>
       </div>
       ${sub === "guide" ? `
-        <div class="giving-card">
-          <h3>粉嶺堂圖書館借閱書藏指引</h3>
-          <p style="color:var(--ink-secondary);">活動室右牆設有開放式神學、釋經及信徒培育書架，歡迎弟兄姊妹按以下步驟借閱：</p>
-          ${c.resources.libraryGuideImage ? `<img src="${esc(c.resources.libraryGuideImage)}" alt="圖書館借閱方法" style="width:100%;border-radius:10px;border:1px solid var(--border-subtle);" />` : ""}
+        <div class="giving-card" style="margin-bottom:1.1rem;">
+          <h3>粉嶺堂圖書館借閱書藏方法</h3>
+          <p style="color:var(--ink-secondary);margin-bottom:0.9rem;">活動室右牆設有開放式神學、釋經及信徒培育書架，歡迎弟兄姊妹按以下步驟借閱及歸還：</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-bottom:1rem;">
+            <div style="background:var(--bg-linen);padding:1rem 1.1rem;border-radius:10px;border-left:4px solid var(--brand-navy);">
+              <h4 style="margin:0 0 0.55rem;color:var(--brand-navy);">借閱方法</h4>
+              <ol style="margin:0;padding-left:1.25rem;display:grid;gap:0.42rem;line-height:1.65;">
+                <li>會友選取借閱書籍（每次最多借 <strong>3 本書</strong>）</li>
+                <li>在<strong>借還格</strong>取借書記錄冊</li>
+                <li>在冊上填妥姓名、借書日期、索書號及書名等資料（每本借<strong>兩星期</strong>）</li>
+                <li>完成借閱</li>
+              </ol>
+            </div>
+            <div style="background:var(--bg-linen);padding:1rem 1.1rem;border-radius:10px;border-left:4px solid var(--oak-mid);">
+              <h4 style="margin:0 0 0.55rem;color:var(--oak-deep);">還書方法</h4>
+              <ol style="margin:0;padding-left:1.25rem;display:grid;gap:0.42rem;line-height:1.65;">
+                <li>將書籍放於<strong>借還格</strong></li>
+                <li>若有遲還罰款，自行放入罰款箱（遲還<strong>每日 1 元</strong>）</li>
+                <li>完成還書</li>
+              </ol>
+            </div>
+          </div>
+          <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:0.9rem;">如有疑問可聯絡鍾振華傳道。</p>
+          ${c.resources.libraryGuideImage ? `<img src="${esc(c.resources.libraryGuideImage)}" alt="教會圖書館借閱書藏方法海報" style="width:100%;border-radius:10px;border:1px solid var(--border-subtle);" loading="lazy" />` : ""}
         </div>
       ` : `
         <div style="display:flex;flex-wrap:wrap;gap:0.42rem;margin-bottom:0.45rem;">
@@ -992,6 +1042,7 @@ async function renderDrawerContent() {
               (it) => it.kind === "course" && (it.tags || []).includes(sr.name) && it.youtubeIds && it.youtubeIds.length
             );
             const ytId = firstLesson ? firstLesson.youtubeIds[0] : "";
+            const srTitleHtml = esc(sr.name).replace(/妥拉/g, '<span class="nowrap">妥拉</span>');
             return `
             <article class="course-card">
               ${ytId ? `
@@ -1002,13 +1053,17 @@ async function renderDrawerContent() {
                       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                     </span>
                   </div>
-                </div>` : ""}
+                </div>` : `
+                <div class="course-card__fallback" data-pick-series="${esc(sr.name)}" role="button" tabindex="0" aria-label="閱讀文字課程：${esc(sr.name)}">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <span>文字研讀課程</span>
+                </div>`}
               <div class="course-card__body">
                 <div class="worship-card__day">${esc(classifyCourseSeries(sr.name))}</div>
-                <h3 class="worship-card__name" style="margin-bottom:0.4rem;">${esc(sr.name)}</h3>
+                <h3 class="worship-card__name" style="margin-bottom:0.4rem;">${srTitleHtml}</h3>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:0.55rem;gap:0.5rem;">
                   <span class="tabular" style="font-size:0.84rem;color:var(--ink-secondary);">共 ${sr.count || 1} 課</span>
-                  <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.25rem 0.85rem;font-size:0.86rem;" data-pick-series="${esc(sr.name)}">進入觀看</button>
+                  <button type="button" class="btn btn--oak" style="min-height:38px;padding:0.25rem 0.85rem;font-size:0.86rem;" data-pick-series="${esc(sr.name)}">${ytId ? "進入觀看" : "進入閱讀"}</button>
                 </div>
               </div>
             </article>`;
@@ -1024,9 +1079,9 @@ async function renderDrawerContent() {
       <h2 id="drawer-title">會友預約場地</h2>
       <div class="giving-card" style="border-left:4px solid #1B874B;">
         <p style="font-weight:700;color:#146E3C;margin-bottom:0.6rem;">✓ 已完成會友密碼驗證</p>
-        <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">請點擊下方按鈕打開粉嶺堂網上場地預約表（Google Sheet 已開啟編輯權限，可直接填寫預約時段及房間）：</p>
+        <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">請點擊下方按鈕打開粉嶺堂網上場地預約系統：</p>
         <div class="btn-row" style="margin-bottom:1rem;">
-          <a href="${esc(BOOKING_SHEET_URL)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">打開「會友場地預約表」（Google Sheet）</a>
+          <a href="${esc(BOOKING_SHEET_URL)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">打開「會友場地預約系統」</a>
           <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 幹事查詢</a>
         </div>
         <button type="button" class="btn btn--subtle" id="booking-logout-btn" style="min-height:36px;padding:0.28rem 0.8rem;font-size:0.84rem;">登出預約系統</button>
@@ -1070,11 +1125,14 @@ async function renderDrawerContent() {
       <p style="color:var(--ink-secondary);margin-bottom:1.2rem;">基督教銘恩堂各姊妹堂會及合作主內機構網站：</p>
       <h3 class="welcome-section-title" style="margin-top:0.2rem;">各姊妹堂會</h3>
       <div class="article-list" style="margin-bottom:1.5rem;">
-        ${c.sisterChurches.map((s) => `
+        ${c.sisterChurches.map((s) => {
+          const isFb = /facebook\.com/i.test(s.url || "");
+          return `
           <div class="article-row">
             <strong>${esc(s.name)}</strong>
-            <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="btn btn--oak" style="min-height:38px;padding:0.3rem 0.85rem;">前往堂會網頁</a>
-          </div>`).join("")}
+            <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="btn ${isFb ? "btn--facebook" : "btn--oak"}" style="min-height:38px;padding:0.3rem 0.85rem;">${isFb ? FB_ICON_SVG + "前往 Facebook" : "前往堂會網頁"}</a>
+          </div>`;
+        }).join("")}
       </div>
       <h3 class="welcome-section-title">主內機構連結</h3>
       <div class="article-list">
@@ -1090,10 +1148,10 @@ async function renderDrawerContent() {
     return;
   }
 
-  // Default: "about" (認識粉嶺堂)
+  // Default: "about" (認識粉嶺堂 / 聚會地址及交通地圖)
   const asub = state.aboutSubtab === "map" ? "map" : "welcome";
   body.innerHTML = `
-    <h2 id="drawer-title">認識粉嶺堂 · 聯絡牧者及前往方法</h2>
+    <h2 id="drawer-title">${asub === "map" ? "聚會地址及交通地圖" : "認識粉嶺堂 · 牧者歡迎辭及同工團隊"}</h2>
     <div class="subtabs">
       <button type="button" class="chip ${asub === "welcome" ? "is-active" : ""}" data-atab="welcome">牧者歡迎辭及異象</button>
       <button type="button" class="chip ${asub === "map" ? "is-active" : ""}" data-atab="map">前往地圖及聯絡同工</button>
@@ -1223,6 +1281,14 @@ function buildSermonTableHtml() {
   };
 }
 
+function getDevotionalEffectiveYear(it) {
+  for (const tg of it.tags || []) {
+    const m = String(tg).match(/\b(20\d{2})|^(20\d{2})/);
+    if (m) return m[1] || m[2];
+  }
+  return (it.date || "").slice(0, 4);
+}
+
 function buildDevotionalListHtml() {
   const q = state.devotionalQuery.trim().toLowerCase();
   const sr = state.devotionalSeries;
@@ -1233,7 +1299,7 @@ function buildDevotionalListHtml() {
       (it) =>
         it.kind !== "course" &&
         (cat === "all" || classifyDevotionalItem(it) === cat) &&
-        (yr === "all" || (it.date || "").startsWith(yr)) &&
+        (yr === "all" || getDevotionalEffectiveYear(it) === yr) &&
         (sr === "all" || it.tags.includes(sr)) &&
         (!q || `${it.title} ${it.tags.join(" ")} ${it.excerpt}`.toLowerCase().includes(q))
     )
@@ -1580,7 +1646,12 @@ function activate2DFallback() {
   document.getElementById("preloader")?.classList.add("is-done");
   const container = document.getElementById("webgl-container");
   if (container) {
-    container.style.background = "linear-gradient(180deg, rgba(28,24,20,0.45) 0%, rgba(28,24,20,0.72) 100%), url('./assets/spaces/space-sanctuary.jpg') center/cover no-repeat";
+    container.style.background = "linear-gradient(180deg, rgba(28,24,20,0.38) 0%, rgba(28,24,20,0.68) 100%), url('./assets/spaces/space-entrance.jpg') center/cover no-repeat";
+  }
+  const hintLbl = document.getElementById("hud-hint");
+  if (hintLbl) {
+    hintLbl.textContent = "請點擊右上角「網站導覽」瀏覽各項教會資訊";
+    hintLbl.style.display = "";
   }
   if (!state.drawerOpen) {
     openDrawer("sitemap", "網站導覽");

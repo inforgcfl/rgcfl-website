@@ -1,12 +1,10 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261220r63";
-import { buildChurchWorld } from "./rooms3d.js?v=20261220r63";
+import { createMaterials } from "./materials3d.js?v=20261221r65";
+import { buildChurchWorld } from "./rooms3d.js?v=20261221r65";
 
-// One featured guide bubble auto-opens on arrival in each room to gently show visitors how the breathing dots work
+// Only the Member Online Check-in dot ("信徒網上點到") auto-opens its eye in Reception!
 const STATION_GUIDE_HOTSPOTS = {
-  1: "reception-worship-desk",
-  2: "sanctuary-pulpit-cross",
-  3: "library-courses-books"
+  1: "reception-checkin-laptop"
 };
 
 function isPortraitView() {
@@ -29,8 +27,8 @@ export const STATIONS = [
     hint: "左右輕移視角，點擊發光呼吸點查看並進入各項資訊，或點擊「進入禮堂」",
     pos: new THREE.Vector3(-0.28, 1.60, -0.36),
     look: new THREE.Vector3(-0.28, 1.48, -6.5),
-    mobilePos: new THREE.Vector3(-0.22, 1.62, -0.34),
-    mobileLook: new THREE.Vector3(-0.28, 1.48, -6.5)
+    mobilePos: new THREE.Vector3(0.06, 1.62, -0.32),
+    mobileLook: new THREE.Vector3(0.10, 1.48, -6.2)
   },
   {
     index: 2,

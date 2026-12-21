@@ -142,11 +142,12 @@ def main() -> int:
     extra_devotionals = []
     urgent_notice = {"enabled": False, "badge": "特別通告", "text": ""}
 
-    # 1. 每週程序表（由 2027-01-01 起生效，只保留最近一個月／31 日，到期自動下架並刪除 PDF）
+    # 1. 每週程序表（由 2026-12-25 聖誕感恩崇拜起生效，只保留最近一個月／31 日，到期自動下架並刪除 PDF）
     hk_today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
-    bulletin_min_date = datetime.date(2027, 1, 1)
+    bulletin_min_date = datetime.date(2026, 12, 25)
     bulletin_cutoff = hk_today - datetime.timedelta(days=31)
     active_bulletin_pdfs: set[str] = set()
+    active_poster_files: set[str] = set()
     try:
         for idx, row in enumerate(fetch_sheet_tab_csv(sheet_id, "每週程序表")):
             title = row.get("標題") or row.get("程序表名稱") or ""
@@ -160,7 +161,7 @@ def main() -> int:
                 print(f"[info] Bulletin skipped (invalid/missing date '{date_str}'): {title}")
                 continue
             if b_date < bulletin_min_date:
-                print(f"[info] Bulletin skipped (before 2027-01-01): {date_str} {title}")
+                print(f"[info] Bulletin skipped (before 2026-12-25 launch): {date_str} {title}")
                 continue
             if b_date < bulletin_cutoff:
                 print(f"[info] Bulletin auto-expired (>31 days old): {date_str} {title}")
@@ -189,11 +190,31 @@ def main() -> int:
                 pdf_file.unlink()
                 print(f"[cleanup] Removed expired bulletin PDF: {pdf_file.name}")
 
-    # 2. 最新消息
+    # Helper to check optional 上架日期 (start_date) & 下架日期 (end_date)
+    def is_within_publish_window(start_str: str, end_str: str, label: str) -> bool:
+        if start_str:
+            try:
+                if hk_today < datetime.date.fromisoformat(start_str):
+                    print(f"[info] Scheduled for future ({start_str}), not published yet: {label}")
+                    return False
+            except ValueError:
+                pass
+        if end_str:
+            try:
+                if hk_today > datetime.date.fromisoformat(end_str):
+                    print(f"[info] Auto-unpublished past end date ({end_str}): {label}")
+                    return False
+            except ValueError:
+                pass
+        return True
+
+    # 2. 最新消息（支援「上架日期」及「下架日期」自動上落架，亦兼容舊「日期」欄）
     try:
         for idx, row in enumerate(fetch_sheet_tab_csv(sheet_id, "最新消息")):
             title = row.get("活動標題") or row.get("標題") or ""
-            date_str = normalize_date_str(row.get("日期") or "")
+            start_str = normalize_date_str(row.get("上架日期") or "")
+            end_str = normalize_date_str(row.get("下架日期") or "")
+            date_str = normalize_date_str(row.get("日期") or start_str or "")
             summary = row.get("活動簡介") or row.get("內容") or ""
             poster_link = row.get("Google Drive 海報圖片連結") or row.get("海報連結") or ""
             form_url = (row.get("報名表格連結") or "").strip()
@@ -201,9 +222,13 @@ def main() -> int:
                 form_url = ""
             if not title and (summary or poster_link):
                 title = summary.splitlines()[0].strip()[:40] if summary else "教會最新消息"
-            if not title or "（範例" in title or "（範例" in date_str:
+            if not title or "（範例" in title or "（範例" in date_str or "（範例" in start_str:
+                continue
+            if not is_within_publish_window(start_str, end_str, title):
                 continue
             local_cover = download_drive_asset(poster_link, default_ext=".jpg") if poster_link else ""
+            if local_cover.startswith("./uploads/google-sync/"):
+                active_poster_files.add(Path(local_cover).name)
             paragraphs = "".join(f"<p>{html.escape(line)}</p>" for line in summary.splitlines() if line.strip())
             img_html = f'<p><img src="{html.escape(local_cover)}" alt="{html.escape(title)}" /></p>' if local_cover else ""
             extra_news.append(
@@ -211,6 +236,8 @@ def main() -> int:
                     "id": f"gs-news-{idx + 1}",
                     "title": title,
                     "date": date_str,
+                    "startDate": start_str,
+                    "endDate": end_str,
                     "cover": local_cover,
                     "summary": summary[:160],
                     "html": img_html + paragraphs,
@@ -220,7 +247,7 @@ def main() -> int:
     except Exception as exc:
         print(f"[warn] Tab 最新消息 skipped: {exc}")
 
-    # 2b. 中心活動（銘恩園服務中心專屬海報，獨立於教會最新消息並自動於接待處左牆 3D 報告板輪播）
+    # 2b. 中心活動（銘恩園服務中心專屬海報，同樣支援可選「上架日期／下架日期」）
     try:
         ce_rows = fetch_sheet_tab_csv(sheet_id, "中心活動")
         ce_keys = set(ce_rows[0].keys()) if ce_rows else set()
@@ -229,7 +256,9 @@ def main() -> int:
             if "Google Drive PDF 連結" not in ce_keys:
                 for idx, row in enumerate(ce_rows):
                     title = row.get("活動標題") or row.get("標題") or ""
-                    date_str = normalize_date_str(row.get("日期") or "")
+                    start_str = normalize_date_str(row.get("上架日期") or "")
+                    end_str = normalize_date_str(row.get("下架日期") or "")
+                    date_str = normalize_date_str(row.get("日期") or start_str or "")
                     summary = row.get("活動簡介") or row.get("內容") or ""
                     poster_link = row.get("Google Drive 海報圖片連結") or row.get("海報連結") or ""
                     form_url = (row.get("報名表格連結") or row.get("報名連結") or "").strip()
@@ -237,9 +266,13 @@ def main() -> int:
                         form_url = ""
                     if not title and (summary or poster_link):
                         title = summary.splitlines()[0].strip()[:40] if summary else "中心活動"
-                    if not title or "（範例" in title or "（範例" in date_str:
+                    if not title or "（範例" in title or "（範例" in date_str or "（範例" in start_str:
+                        continue
+                    if not is_within_publish_window(start_str, end_str, title):
                         continue
                     local_cover = download_drive_asset(poster_link, default_ext=".jpg") if poster_link else ""
+                    if local_cover.startswith("./uploads/google-sync/"):
+                        active_poster_files.add(Path(local_cover).name)
                     paragraphs = "".join(f"<p>{html.escape(line)}</p>" for line in summary.splitlines() if line.strip())
                     img_html = f'<p><img src="{html.escape(local_cover)}" alt="{html.escape(title)}" /></p>' if local_cover else ""
                     extra_center_events.append(
@@ -247,6 +280,8 @@ def main() -> int:
                             "id": f"gs-ce-{idx + 1}",
                             "title": title,
                             "date": date_str,
+                            "startDate": start_str,
+                            "endDate": end_str,
                             "cover": local_cover,
                             "summary": summary[:160],
                             "html": img_html + paragraphs,
@@ -257,6 +292,13 @@ def main() -> int:
             print("[info] Tab 中心活動 not created in Google Sheet yet; skipped safely.")
     except Exception as exc:
         print(f"[warn] Tab 中心活動 skipped: {exc}")
+
+    # Auto-delete expired/unreferenced synced poster images so repo stays slim
+    if SYNC_MEDIA_DIR.exists():
+        for img_file in SYNC_MEDIA_DIR.iterdir():
+            if img_file.is_file() and img_file.suffix.lower() != ".pdf" and img_file.name not in active_poster_files:
+                img_file.unlink()
+                print(f"[cleanup] Removed expired poster asset: {img_file.name}")
 
     # 3. 崇拜講題
     try:
