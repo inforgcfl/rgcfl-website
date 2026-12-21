@@ -389,20 +389,32 @@ p {
   gap: 1rem;
 }
 
+.ed-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(20, 17, 14, 0.54) 0%, rgba(20, 17, 14, 0.24) 44%, rgba(20, 17, 14, 0.62) 100%);
+  pointer-events: none;
+}
+
 .ed-hero__bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.26;
+  object-position: center 14%;
+  opacity: 0.58;
+  filter: brightness(1.08) contrast(1.04);
   pointer-events: none;
 }
 
 .ed-hero__content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   flex: 1 1 240px;
+  text-shadow: 0 2px 10px rgba(14, 11, 8, 0.7);
 }
 
 .ed-hero__theme {
@@ -416,12 +428,13 @@ p {
 
 .ed-hero__meta {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   border-left: 2px solid var(--accent-coral);
   padding-left: 0.9rem;
   font-size: 0.88rem;
-  color: #DAC1BA;
+  color: #F3E5DE;
   line-height: 1.55;
+  text-shadow: 0 1px 8px rgba(14, 11, 8, 0.72);
 }
 
 /* Member Quick-Access Shortcuts Grid (Matches Stitch 6-col Desktop / 2-col Mobile Quiet Minimal Tiles) */
