@@ -2055,24 +2055,25 @@ p {
   }
 }
 
-/* Game-style subtle floating Left/Right Pan Guide Arrows on Mobile Portrait 3D Rooms */
+/* Game-style subtle floating Left/Right Pan Guide Arrows on Mobile Portrait 3D Rooms — placed down on floor area so people/furniture are never covered! */
 @keyframes panNudgeLeft {
-  0%, 100% { transform: translateY(-50%) translateX(0); }
-  50% { transform: translateY(-50%) translateX(-4px); }
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-4px); }
 }
 
 @keyframes panNudgeRight {
-  0%, 100% { transform: translateY(-50%) translateX(0); }
-  50% { transform: translateY(-50%) translateX(4px); }
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
 }
 
 .pan-guide {
   position: fixed;
-  top: 52%;
+  top: auto;
+  bottom: 5.15rem;
   z-index: 28;
   width: 38px;
-  height: 54px;
-  border-radius: 18px;
+  height: 40px;
+  border-radius: 14px;
   border: 1.5px solid rgba(255, 250, 240, 0.72);
   background: rgba(30, 50, 126, 0.56);
   backdrop-filter: blur(8px);
