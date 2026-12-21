@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261221r65";
-import { buildChurchWorld } from "./rooms3d.js?v=20261221r65";
+import { createMaterials } from "./materials3d.js?v=20261221r66";
+import { buildChurchWorld } from "./rooms3d.js?v=20261221r66";
 
 // Only the Member Online Check-in dot ("信徒網上點到") auto-opens its eye in Reception!
 const STATION_GUIDE_HOTSPOTS = {
@@ -184,25 +184,35 @@ export class ChurchScene3D {
   }
 
   _initEngine() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    this._lastW = w;
+    this._lastH = h;
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0xEDE4D5);
     this.scene.fog = null;
 
-    this.camera = new THREE.PerspectiveCamera(54, w / h, 0.1, 60);
-    this._syncFovForAspect(w / h);
+    this.camera = new THREE.PerspectiveCamera(54, w / Math.max(1, h), 0.1, 60);
+    this._syncFovForAspect(w / Math.max(1, h));
 
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || Math.min(w, h) < 768;
     this.isMobileDevice = isMobile;
 
-    this.renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      powerPreference: isMobile ? "default" : "high-performance"
-    });
+    try {
+      this.renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: isMobile ? "default" : "high-performance"
+      });
+    } catch (firstErr) {
+      // Retry with antialias off for older Android / iPhone 8 WebGL drivers before falling back to 2D
+      this.renderer = new THREE.WebGLRenderer({
+        antialias: false,
+        powerPreference: "low-power"
+      });
+    }
     this.renderer.setSize(w, h);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.baseExposure = 0.98;
     this.gloryStart = 0;
@@ -590,43 +600,92 @@ export class ChurchScene3D {
     this.velYaw = 0;
   }
 
-  goToStation(targetIdx) {
+  syncViewport() {
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    if (w < 10 || h < 10) return;
+    if (w !== this._lastW || h !== this._lastH) {
+      this._lastW = w;
+      this._lastH = h;
+      this._syncFovForAspect(w / h);
+      this.renderer.setSize(w, h);
+    }
+  }
+
+  goToStation(targetIdx, opts = {}) {
     const clamped = Math.max(0, Math.min(STATIONS.length - 1, targetIdx));
+    const instant = Boolean(opts && opts.instant);
     this.focusOverride = null;
     this.closeAllPinOrbs();
-    if (clamped === this.currentStation && !this.isTransitioning) return;
-
-    const fromIdx = this.currentStation;
-    this.currentStation = clamped;
-    this.activeCurves = buildTransitionCurves(fromIdx, clamped);
-    // Unhurried cinematic POV walk when pushing open the front door (3.3s) so door opens first before cross light blooms
-    this.transitionDuration = (fromIdx === 0 && clamped === 1)
-      ? 3300
-      : (Math.abs(clamped - fromIdx) > 1 ? 1500 : 1950);
-    this.transitionStart = performance.now();
-    this.entranceDoorDelayUntil = (fromIdx === 0 && clamped === 1) ? this.transitionStart + 460 : 0;
-    this.isTransitioning = true;
+    this.activePointers.clear();
+    this.lastPinchDist = null;
+    this.isDragging = false;
     this.pointerYaw = 0;
     this.pointerPitch = 0;
     this.targetYaw = 0;
     this.targetPitch = 0;
     this.velYaw = 0;
     this.velPitch = 0;
+    this.zoomOffset = 0;
     this.targetZoomOffset = 0;
+    this.syncViewport();
+    this._syncFovForAspect((this._lastW || window.innerWidth) / Math.max(1, this._lastH || window.innerHeight));
+
+    const fromIdx = this.currentStation;
+    const sameStation = clamped === fromIdx;
+    this.currentStation = clamped;
 
     // Update target door openings along the journey
-    this.doorState.entrance = clamped >= 1 || fromIdx >= 1 ? 1 : 0;
-    this.doorState.frosted = clamped >= 2 || fromIdx >= 2 ? 1 : 0;
-    this.doorState.partition = clamped >= 3 || fromIdx >= 3 ? 1 : 0;
+    this.doorState.entrance = clamped >= 1 || (!instant && fromIdx >= 1) ? 1 : 0;
+    this.doorState.frosted = clamped >= 2 || (!instant && fromIdx >= 2) ? 1 : 0;
+    this.doorState.partition = clamped >= 3 || (!instant && fromIdx >= 3) ? 1 : 0;
 
-    // Cinematic 3D POV camera exposure surge + synced eye-adaptation bloom originating from Sanctuary door cross
-    if (fromIdx === 0 && clamped === 1) {
-      this.gloryStart = performance.now();
-    } else {
+    // Instant clean teleport (used from Sitemap "3D 查看" or re-centering same station — prevents wall-clipping & NaN curve glitches!)
+    if (instant || sameStation) {
+      this.isTransitioning = false;
+      this.activeCurves = null;
       this.gloryStart = 0;
       if (this.crossDoorGloryLight) this.crossDoorGloryLight.intensity = 0;
       const gEl = document.getElementById("glory-shine");
       if (gEl) gEl.style.opacity = "0";
+      this.camPos.copy(getStationPos(STATIONS[clamped]));
+      this.camLook.copy(getStationLook(STATIONS[clamped]));
+      // Snap physical doors immediately to match destination room
+      this.doors.entrancePivot.rotation.y = clamped >= 1 ? 1.32 : 0;
+      this.doors.frostedLeftPivot.rotation.y = clamped >= 2 ? 1.36 : 0;
+      this.doors.frostedRightPivot.rotation.y = clamped >= 2 ? -1.36 : 0;
+      this.doors.partitionSlider.position.z = clamped >= 3 ? -9.85 : -11.35;
+      const guideId = STATION_GUIDE_HOTSPOTS[clamped];
+      if (guideId) this.openPinOrb(guideId);
+    } else {
+      const curves = buildTransitionCurves(fromIdx, clamped);
+      const fromPos = getStationPos(STATIONS[fromIdx]);
+      const toPos = getStationPos(STATIONS[clamped]);
+      if (fromPos.distanceTo(toPos) < 0.05) {
+        this.isTransitioning = false;
+        this.activeCurves = null;
+        this.camPos.copy(toPos);
+        this.camLook.copy(getStationLook(STATIONS[clamped]));
+      } else {
+        this.activeCurves = curves;
+        // Unhurried cinematic POV walk when pushing open the front door (3.3s) so door opens first before cross light blooms
+        this.transitionDuration = (fromIdx === 0 && clamped === 1)
+          ? 3300
+          : (Math.abs(clamped - fromIdx) > 1 ? 1500 : 1950);
+        this.transitionStart = performance.now();
+        this.entranceDoorDelayUntil = (fromIdx === 0 && clamped === 1) ? this.transitionStart + 460 : 0;
+        this.isTransitioning = true;
+      }
+
+      // Cinematic 3D POV camera exposure surge + synced eye-adaptation bloom originating from Sanctuary door cross
+      if (fromIdx === 0 && clamped === 1) {
+        this.gloryStart = performance.now();
+      } else {
+        this.gloryStart = 0;
+        if (this.crossDoorGloryLight) this.crossDoorGloryLight.intensity = 0;
+        const gEl = document.getElementById("glory-shine");
+        if (gEl) gEl.style.opacity = "0";
+      }
     }
 
     // Entering Reception always starts the right-hand TV on Slide 0 (2027 Annual Theme) first
@@ -809,8 +868,8 @@ export class ChurchScene3D {
   }
 
   _updateProjectedPins() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = this._lastW || this.container.clientWidth || window.innerWidth;
+    const h = this._lastH || this.container.clientHeight || window.innerHeight;
     const portrait = isPortraitView();
     const tempV = new THREE.Vector3();
 
@@ -852,6 +911,7 @@ export class ChurchScene3D {
 
   _animate(now) {
     requestAnimationFrame(this._animate);
+    this.syncViewport();
 
     if (this.isTransitioning && this.activeCurves) {
       const rawT = Math.min(1, (now - this.transitionStart) / this.transitionDuration);
@@ -876,6 +936,14 @@ export class ChurchScene3D {
       const st = STATIONS[this.currentStation];
       this.camPos.lerp(getStationPos(st), 0.07);
       this.camLook.lerp(getStationLook(st), 0.07);
+    }
+
+    // Self-heal guard: if camera vectors ever become non-finite on mobile, snap cleanly back to current station!
+    if (!Number.isFinite(this.camPos.x) || !Number.isFinite(this.camLook.x)) {
+      const st = STATIONS[this.currentStation];
+      this.camPos.copy(getStationPos(st));
+      this.camLook.copy(getStationLook(st));
+      this.isTransitioning = false;
     }
 
     // Apply smooth photo-gallery inertia on touch release + damped micro-look & pinch-zoom

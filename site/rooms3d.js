@@ -877,15 +877,15 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "drawer", view: "bulletins", location: "崇拜程序表及聚會時間" }
   });
 
-  // Dedicated WhatsApp shortcut pin placed cleanly beside admin staff's cap (above laptop so zero overlap with check-in bubble!)
+  // Dedicated WhatsApp shortcut pin placed cleanly ABOVE admin staff's cap (zero overlap with face, cap, laptop check-in, or TV!)
   registerHotspot({
     id: "whatsapp-church-staff",
     station: 1,
     title: "教會幹事",
     subtitle: "",
     isWhatsApp: true,
-    anchor: [1.52, 1.38, -3.92],
-    mobileAnchor: [1.36, 1.38, -3.92],
+    anchor: [1.52, 1.78, -3.92],
+    mobileAnchor: [1.52, 1.78, -3.92],
     meshes: [...adminStaff.children],
     action: { type: "external-url", url: "https://wa.me/85296596227" }
   });
@@ -1206,17 +1206,20 @@ export function buildChurchWorld(scene, mats) {
   tapCurve.rotation.y = Math.PI / 2;
   root.add(tapCurve);
 
-  // "會友預約場地" resting neatly right on the lower-left Bible on the long tabletop (clearly above bottom bar!)
+  // "會友預約場地" resting neatly right on the lower-left Bible on the long tabletop (opens booking web app directly, no password needed!)
   registerHotspot({
     id: "activity-room-booking",
     station: 3,
     title: "會友預約場地",
-    subtitle: "密碼登入 · 場地借用",
+    subtitle: "網上場地借用申請",
     anchor: [16.15, 0.82, -11.72],
     mobileAnchor: [16.15, 0.82, -11.72],
     camFocus: { pos: [13.2, 1.65, -11.8], look: [15.6, 1.0, -11.35] },
     meshes: [sinkRim, sinkBasin, tapBase, tapCurve],
-    action: { type: "drawer", view: "booking", location: "會友預約場地" }
+    action: {
+      type: "external-url",
+      url: "https://script.google.com/macros/s/AKfycbzJ-hsMpRe0PLxQWaHqgputywIM3WKtwXcHlcjykT8_Vz8GU7y8azQvwU8ZZ9lRGIzy/exec"
+    }
   });
 
   // Upper walnut pantry cabinets (ends cleanly at x = 16.15 so "CRYSTALLIZATION 凝點" is 100% unobstructed!)

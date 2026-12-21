@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261221r65";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261221r66";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -261,7 +261,12 @@ async function loadData() {
       const t = Date.parse(b.date + "T23:59:59+08:00");
       return !Number.isNaN(t) && t >= cutoffMs;
     });
-    const hkTodayStr = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong" }).format(new Date());
+    let hkTodayStr = "";
+    try {
+      hkTodayStr = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong" }).format(new Date());
+    } catch (e) {
+      hkTodayStr = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+    }
     const withinWindow = (item) => {
       if (!item) return false;
       if (item.startDate && /^\d{4}-\d{2}-\d{2}$/.test(item.startDate) && hkTodayStr < item.startDate) return false;
@@ -498,7 +503,7 @@ async function renderDrawerContent() {
             <div class="sitemap-links">
               <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="courses" data-sitemap-loc="學習資源">學習資源</button>
               <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="fellowships" data-sitemap-loc="各團契及小組">各團契及小組</button>
-              <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="booking" data-sitemap-loc="會友預約場地">會友預約場地</button>
+              <a href="${BOOKING_SHEET_URL}" target="_blank" rel="noopener noreferrer" class="sitemap-pill">會友預約場地</a>
               <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="links" data-sitemap-loc="主內連結">主內連結</button>
               <button type="button" class="sitemap-pill" data-sitemap-station="3" data-sitemap-view="about" data-sitemap-subtab="welcome" data-sitemap-loc="認識教會及聯絡牧者">認識教會及牧者</button>
             </div>
@@ -1074,32 +1079,16 @@ async function renderDrawerContent() {
   }
 
   if (v === "booking") {
-    const unlocked = isBookingUnlocked();
-    body.innerHTML = unlocked ? `
+    body.innerHTML = `
       <h2 id="drawer-title">會友預約場地</h2>
-      <div class="giving-card" style="border-left:4px solid #1B874B;">
-        <p style="font-weight:700;color:#146E3C;margin-bottom:0.6rem;">✓ 已完成會友密碼驗證</p>
-        <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">請點擊下方按鈕打開粉嶺堂網上場地預約系統：</p>
-        <div class="btn-row" style="margin-bottom:1rem;">
+      <div class="giving-card" style="border-left:4px solid var(--brand-navy);">
+        <p style="color:var(--ink-secondary);margin-bottom:1.1rem;">本系統供已註冊及批核之粉嶺堂弟兄姊妹及同工網上預約教會房間／場地，請點擊下方按鈕前往登入使用：</p>
+        <div class="btn-row" style="margin-bottom:0.85rem;">
           <a href="${esc(BOOKING_SHEET_URL)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">打開「會友場地預約系統」</a>
           <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 幹事查詢</a>
         </div>
-        <button type="button" class="btn btn--subtle" id="booking-logout-btn" style="min-height:36px;padding:0.28rem 0.8rem;font-size:0.84rem;">登出預約系統</button>
-      </div>
-    ` : `
-      <h2 id="drawer-title">會友預約場地 · 密碼登入</h2>
-      <div class="giving-card">
-        <p style="color:var(--ink-secondary);margin-bottom:1rem;">本功能供粉嶺堂弟兄姊妹及同工網上預約教會房間／場地。無須輸入帳號，請直接輸入預約密碼：</p>
-        <form id="booking-login-form" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:0.85rem;">
-          <input id="booking-pass-input" type="password" inputmode="numeric" autocomplete="off" class="search-input" style="max-width:260px;" placeholder="請輸入預約密碼" required />
-          <button type="submit" class="btn btn--primary">登入並前往預約表</button>
-        </form>
-        <div id="booking-error-msg" style="color:var(--brand-crimson);font-weight:600;font-size:0.9rem;min-height:1.4em;"></div>
-        <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.75rem 0 0;">如忘記密碼或需查詢特別場地安排，歡迎 <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp 聯絡教會幹事（9659 6227）</a>。</p>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;">如未註冊或需查詢特別場地安排，歡迎聯絡教會幹事（9659 6227）。</p>
       </div>`;
-    if (!unlocked) {
-      setTimeout(() => document.getElementById("booking-pass-input")?.focus(), 120);
-    }
     return;
   }
 
@@ -1459,8 +1448,8 @@ function bindUiEvents() {
       const targetLoc = smBtn.dataset.sitemapLoc;
       const targetSub = smBtn.dataset.sitemapSubtab;
       if (stIdx >= 1 && !state.musicStartedOnce) window.startEntranceMusic?.();
-      state.scene3d?.goToStation(stIdx);
       if (targetView) {
+        state.scene3d?.goToStation(stIdx, { instant: true });
         if (targetView === "bulletins" && targetSub) state.bulletinSubtab = targetSub;
         if (targetView === "pastoral" && targetSub) state.pastoralSubtab = targetSub;
         if (targetView === "about" && targetSub) state.aboutSubtab = targetSub;
@@ -1469,6 +1458,8 @@ function bindUiEvents() {
         openDrawer(targetView, targetLoc);
       } else {
         closeDrawer();
+        state.scene3d?.goToStation(stIdx, { instant: true });
+        setTimeout(() => state.scene3d?.syncViewport(), 320);
       }
       return;
     }
