@@ -617,7 +617,7 @@ export function buildChurchWorld(scene, mats) {
   const clickableMeshes = [];
   const hotspots = [];
 
-  function registerHotspot({ id, station, title, subtitle = "", isCta = false, isWhatsApp = false, hiddenPin = false, anchor, mobileAnchor = null, camFocus, meshes, action }) {
+  function registerHotspot({ id, station, title, subtitle = "", isCta = false, isWhatsApp = false, isFloorArrow = false, hiddenPin = false, anchor, mobileAnchor = null, camFocus, meshes, action }) {
     for (const m of meshes) {
       m.userData.hotspotId = id;
       clickableMeshes.push(m);
@@ -629,6 +629,7 @@ export function buildChurchWorld(scene, mats) {
       subtitle,
       isCta,
       isWhatsApp,
+      isFloorArrow,
       hiddenPin,
       anchor: new THREE.Vector3(...anchor),
       mobileAnchor: mobileAnchor ? new THREE.Vector3(...mobileAnchor) : null,
