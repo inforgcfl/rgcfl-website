@@ -694,15 +694,15 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "enter-church" }
   });
 
-  // Front-door walking directions shortcut button beside the entrance red poinsettias
+  // Front-door breathing diagonal floor wayfinding arrow on the mall floor tiles pointing up-right toward the entrance door!
   registerHotspot({
     id: "entrance-walking-guide",
     station: 0,
-    title: "粉嶺站3分鐘路程",
-    subtitle: "",
-    isPill: true,
-    anchor: [-2.78, 0.96, 0.44],
-    mobileAnchor: [-1.52, 0.86, 0.44],
+    title: "粉嶺站",
+    subtitle: "3分鐘路程",
+    isFloorArrow: true,
+    anchor: [-2.75, 0.16, 1.35],
+    mobileAnchor: [-1.18, 0.18, 2.05],
     meshes: [],
     action: { type: "drawer", view: "about", subtab: "map", location: "地址及交通地圖" }
   });

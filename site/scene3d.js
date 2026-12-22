@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261222r73";
-import { buildChurchWorld } from "./rooms3d.js?v=20261222r73";
+import { createMaterials } from "./materials3d.js?v=20261222r74";
+import { buildChurchWorld } from "./rooms3d.js?v=20261222r74";
 
 // Only the Member Online Check-in dot ("信徒網上點到") auto-opens its eye in Reception!
 const STATION_GUIDE_HOTSPOTS = {
@@ -277,7 +277,34 @@ export class ChurchScene3D {
     for (const hs of this.hotspots) {
       if (hs.hiddenPin) continue;
 
-      // Keep main doorway CTAs ("推門進入" / "進入禮堂") as clear navy pills, and subtle direct pill ("粉嶺站3分鐘路程")
+      // Breathing diagonal floor wayfinding arrow (e.g. "粉嶺站 / 3分鐘路程" pointing up-right toward entrance door!)
+      if (hs.isFloorArrow) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hotspot-floor-arrow";
+        btn.dataset.hotspotId = hs.id;
+        btn.setAttribute("aria-label", `${hs.title}${hs.subtitle} — 查看步行路線圖`);
+        btn.innerHTML = `
+          <span class="floor-arrow__inner">
+            <svg class="floor-arrow__svg" viewBox="0 0 184 82" aria-hidden="true">
+              <path class="floor-arrow__shape" d="M16 17 H118 V5 L178 41 L118 77 V65 H16 Q5 65 5 54 V28 Q5 17 16 17 Z" />
+            </svg>
+            <span class="floor-arrow__text">
+              <span class="floor-arrow__line1">${hs.title}</span>
+              <span class="floor-arrow__line2">${hs.subtitle}</span>
+            </span>
+          </span>`;
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.closeAllPinOrbs();
+          this.triggerHotspot(hs.id);
+        });
+        this.hotspotsLayer.appendChild(btn);
+        this.pinElements.set(hs.id, btn);
+        continue;
+      }
+
+      // Keep main doorway CTAs ("推門進入" / "進入禮堂") as clear navy pills
       if (hs.isCta || hs.isPill) {
         const btn = document.createElement("button");
         btn.type = "button";
