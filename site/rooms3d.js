@@ -694,6 +694,19 @@ export function buildChurchWorld(scene, mats) {
     action: { type: "enter-church" }
   });
 
+  // Front-door walking directions shortcut button beside the entrance red poinsettias
+  registerHotspot({
+    id: "entrance-walking-guide",
+    station: 0,
+    title: "粉嶺站3分鐘路程",
+    subtitle: "",
+    isPill: true,
+    anchor: [-2.78, 0.96, 0.44],
+    mobileAnchor: [-1.52, 0.86, 0.44],
+    meshes: [],
+    action: { type: "drawer", view: "about", subtab: "map", location: "地址及交通地圖" }
+  });
+
   // Right Storefront Large Glass Window (-1.28 to +5.28, mullions centered at z=0 with depth 0.062 so ZERO coplanar faces!)
   box(6.54, 2.42, 0.024, mats.clearGlass, 2.0, 1.21, 0.0, root);
   for (const mx of [-3.30, -1.29, 0.92, 3.12, 5.29]) {

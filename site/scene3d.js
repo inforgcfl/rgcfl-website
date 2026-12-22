@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261221r66";
-import { buildChurchWorld } from "./rooms3d.js?v=20261221r66";
+import { createMaterials } from "./materials3d.js?v=20261222r73";
+import { buildChurchWorld } from "./rooms3d.js?v=20261222r73";
 
 // Only the Member Online Check-in dot ("信徒網上點到") auto-opens its eye in Reception!
 const STATION_GUIDE_HOTSPOTS = {
@@ -277,14 +277,17 @@ export class ChurchScene3D {
     for (const hs of this.hotspots) {
       if (hs.hiddenPin) continue;
 
-      // Keep main doorway CTAs ("推門進入" / "進入禮堂") as clear navy pills
-      if (hs.isCta) {
+      // Keep main doorway CTAs ("推門進入" / "進入禮堂") as clear navy pills, and subtle direct pill ("粉嶺站3分鐘路程")
+      if (hs.isCta || hs.isPill) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "hotspot-pin hotspot-pin--cta";
+        btn.className = hs.isCta ? "hotspot-pin hotspot-pin--cta" : "hotspot-pin hotspot-pin--map";
         btn.dataset.hotspotId = hs.id;
         const subHtml = hs.subtitle ? `<span class="hotspot-sub">${hs.subtitle}</span>` : "";
-        btn.innerHTML = `<span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-text"><span class="hotspot-main">${hs.title}</span>${subHtml}</span>`;
+        const iconHtml = hs.isPill
+          ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:var(--oak-deep);"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`
+          : `<span class="hotspot-dot" aria-hidden="true"></span>`;
+        btn.innerHTML = `${iconHtml}<span class="hotspot-text"><span class="hotspot-main">${hs.title}</span>${subHtml}</span>`;
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           this.closeAllPinOrbs();

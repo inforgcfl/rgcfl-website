@@ -875,6 +875,29 @@ p {
   background: var(--brand-navy-hover);
 }
 
+.hotspot-pin--map {
+  background: rgba(252, 249, 244, 0.94);
+  border: 1.5px solid var(--oak-mid);
+  color: var(--ink-primary);
+  padding: 0.36rem 0.82rem 0.38rem 0.65rem;
+  box-shadow: 0 8px 22px rgba(42, 22, 12, 0.22);
+  gap: 0.36rem;
+}
+
+.hotspot-pin--map .hotspot-main {
+  font-size: 0.92rem;
+}
+
+.hotspot-pin--map:hover {
+  background: var(--oak-deep);
+  border-color: var(--oak-deep);
+  color: #FFFFFF;
+}
+
+.hotspot-pin--map:hover svg {
+  color: #FFFFFF !important;
+}
+
 /* ==========================================================================
    Breathing Glowing Dot -> Open Eye + Glide Bubble Hotspots (Desktop & Mobile)
    ========================================================================== */
