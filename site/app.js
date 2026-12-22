@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261222r78";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261222r79";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1710,10 +1710,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         } else if (hs.action.type === "drawer") {
           state.selectedNewsId = null;
           state.selectedCenterEventId = null;
-          if (hs.action.view === "center-events" && state.centerEvents.length > 0 && hs.id === "reception-center-events-board") {
-            const curEv = state.centerEvents[state.scene3d.currentCenterIdx];
-            if (curEv) state.selectedCenterEventId = curEv.id;
-          }
           if (hs.action.view === "pastoral") {
             state.pastoralSubtab = "sermons";
             state.devotionalSeries = "all";
