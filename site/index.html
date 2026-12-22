@@ -9,8 +9,9 @@
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=LXGW+WenKai+TC:wght@700&family=Lato:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261222r78" />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Lato:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Lato:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="./styles.css?v=20261222r80" />
   <script>
     (function () {
       try {
@@ -29,7 +30,23 @@
     <div class="preloader__title">基督教銘恩堂粉嶺堂</div>
     <div style="font-size:0.86rem;color:var(--ink-secondary);">預備 L304 禮堂空間中…</div>
     <div class="preloader__bar"><div class="preloader__fill"></div></div>
+    <button type="button" id="preloader-lite-btn" class="btn btn--subtle" style="margin-top:0.35rem;font-size:0.86rem;min-height:38px;padding:0.35rem 0.95rem;" hidden>訊號較弱？改用輕量文字導覽</button>
   </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("preloader-lite-btn");
+      var pre = document.getElementById("preloader");
+      if (!btn || !pre) return;
+      btn.addEventListener("click", function () {
+        window.__rgcflForce2D = true;
+        btn.textContent = "正在開啟輕量文字導覽…";
+        btn.disabled = true;
+      });
+      setTimeout(function () {
+        if (!pre.classList.contains("is-done")) btn.hidden = false;
+      }, 3200);
+    })();
+  </script>
 
   <!-- Three.js 3D 空間畫布 -->
   <div id="webgl-container" aria-label="基督教銘恩堂粉嶺堂 3D 空間互動場景"></div>
@@ -117,13 +134,13 @@
     </div>
   </div>
 
-  <!-- 背景原創詩歌音檔 -->
-  <audio id="bgm-audio" src="./assets/audio/grace-offering.mp3" preload="auto" loop></audio>
+  <!-- 背景原創詩歌音檔（按需載入，避免弱訊號開頁時搶佔頻寬） -->
+  <audio id="bgm-audio" src="./assets/audio/grace-offering.mp3?v=20261222r80" preload="none" loop></audio>
 
   <div id="fridge-egg-bubble" class="fridge-egg-bubble" aria-live="polite" hidden></div>
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast-live" aria-live="polite" style="position:fixed; bottom:84px; right:20px; z-index:999; pointer-events:none;"></div>
 
-  <script type="module" src="./app.js?v=20261222r79"></script>
+  <script type="module" src="./app.js?v=20261222r80"></script>
 </body>
 </html>

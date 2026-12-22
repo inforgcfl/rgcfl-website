@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261222r79";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261222r80";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -239,11 +239,23 @@ function initFontSwitcher() {
 /* ==========================================================================
    Data Loader + Google Sheet Live Overlay
    ========================================================================== */
+async function fetchJsonWithTimeout(url, timeoutMs = 12000) {
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const t = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+  try {
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    if (t) clearTimeout(t);
+  }
+}
+
 async function loadData() {
   const [core, bulletins, live] = await Promise.all([
-    fetch("./data/core.json").then((r) => r.json()),
-    fetch("./data/bulletins.json").then((r) => r.json()),
-    fetch("./data/live_updates.json?t=" + Date.now()).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    fetchJsonWithTimeout("./data/core.json", 15000),
+    fetchJsonWithTimeout("./data/bulletins.json", 8000).catch(() => []),
+    fetchJsonWithTimeout("./data/live_updates.json?t=" + Date.now(), 4500).catch(() => null)
   ]);
   state.core = core;
   state.bulletins = bulletins || [];
@@ -300,29 +312,37 @@ async function loadData() {
 
 async function ensureDevotionals() {
   if (state.devotionals) return state.devotionals;
-  const data = await fetch("./data/devotionals.json").then((r) => r.json());
-  const extras = state.live?.extraDevotionals;
-  if (Array.isArray(extras) && extras.length) {
-    const seen = new Set(data.items.map((it) => `${it.title}|${it.date}`));
-    const fresh = extras.filter((it) => !seen.has(`${it.title}|${it.date}`));
-    if (fresh.length) {
-      data.items = fresh.concat(data.items).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-      const seriesMap = new Map(data.series.map((s) => [s.name, s]));
-      for (const it of fresh) {
-        for (const tag of it.tags || []) {
-          if (seriesMap.has(tag)) {
-            seriesMap.get(tag).count += 1;
-          } else {
-            const newSr = { name: tag, count: 1, kind: it.kind || "devotional" };
-            data.series.unshift(newSr);
-            seriesMap.set(tag, newSr);
+  if (state._devotionalsPromise) return state._devotionalsPromise;
+  state._devotionalsPromise = (async () => {
+    try {
+      const data = await fetchJsonWithTimeout("./data/devotionals.json", 18000);
+      const extras = state.live?.extraDevotionals;
+      if (Array.isArray(extras) && extras.length) {
+        const seen = new Set(data.items.map((it) => `${it.title}|${it.date}`));
+        const fresh = extras.filter((it) => !seen.has(`${it.title}|${it.date}`));
+        if (fresh.length) {
+          data.items = fresh.concat(data.items).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+          const seriesMap = new Map(data.series.map((s) => [s.name, s]));
+          for (const it of fresh) {
+            for (const tag of it.tags || []) {
+              if (seriesMap.has(tag)) {
+                seriesMap.get(tag).count += 1;
+              } else {
+                const newSr = { name: tag, count: 1, kind: it.kind || "devotional" };
+                data.series.unshift(newSr);
+                seriesMap.set(tag, newSr);
+              }
+            }
           }
         }
       }
+      state.devotionals = data;
+      return state.devotionals;
+    } finally {
+      state._devotionalsPromise = null;
     }
-  }
-  state.devotionals = data;
-  return state.devotionals;
+  })();
+  return state._devotionalsPromise;
 }
 
 /* ==========================================================================
@@ -391,7 +411,19 @@ function closeDrawer() {
 
 async function renderDrawerContent() {
   const body = document.getElementById("drawer-body");
-  if (!body || !state.core) return;
+  if (!body) return;
+  if (!state.core) {
+    body.innerHTML = `<div class="giving-card" style="text-align:center;padding:2rem 1.4rem;"><p style="color:var(--ink-secondary);margin-bottom:0.8rem;">正在載入教會資料，請稍候…</p></div>`;
+    if (state._dataPromise) {
+      try {
+        await state._dataPromise;
+      } catch (e) {
+        body.innerHTML = `<div class="giving-card" style="text-align:center;padding:2rem 1.4rem;"><p style="color:var(--ink-secondary);margin-bottom:1rem;">網絡訊號較弱，暫時未能讀取教會資料。</p><button type="button" class="btn btn--primary" onclick="location.reload()">重新載入</button></div>`;
+        return;
+      }
+    }
+    if (!state.core) return;
+  }
   body.scrollTop = 0;
   requestAnimationFrame(() => { body.scrollTop = 0; });
   const c = state.core;
@@ -817,8 +849,19 @@ async function renderDrawerContent() {
   }
 
   if (v === "pastoral") {
-    await ensureDevotionals();
-    if (state.pastoralSubtab === "article" && state.selectedArticleId) {
+    const needDevotionals = state.pastoralSubtab === "devotionals" || (state.pastoralSubtab === "article" && Boolean(state.selectedArticleId));
+    if (needDevotionals) {
+      if (!state.devotionals) {
+        body.innerHTML = `${backBar}<h2 id="drawer-title">牧聲道 — 講道與靈修</h2><div class="giving-card" style="text-align:center;padding:2rem 1.4rem;color:var(--ink-secondary);">正在載入釋經靈修資料庫，請稍候…</div>`;
+      }
+      try {
+        await ensureDevotionals();
+      } catch (e) {
+        body.innerHTML = `${backBar}<h2 id="drawer-title">牧聲道 — 講道與靈修</h2><div class="giving-card" style="text-align:center;padding:2rem 1.4rem;"><p style="color:var(--ink-secondary);margin-bottom:1rem;">訊號較弱，暫時未能載入靈修資料庫。</p><button type="button" class="btn btn--primary" data-ptab="devotionals">再試一次</button></div>`;
+        return;
+      }
+    }
+    if (state.pastoralSubtab === "article" && state.selectedArticleId && state.devotionals) {
       const idx = state.devotionals.items.findIndex((i) => String(i.id) === String(state.selectedArticleId));
       const item = state.devotionals.items[idx];
       if (item) {
@@ -936,7 +979,15 @@ async function renderDrawerContent() {
   }
 
   if (v === "courses") {
-    await ensureDevotionals();
+    if (!state.devotionals) {
+      body.innerHTML = `${backBar}<h2 id="drawer-title">學習資源</h2><div class="giving-card" style="text-align:center;padding:2rem 1.4rem;color:var(--ink-secondary);">正在載入學習資源資料庫，請稍候…</div>`;
+    }
+    try {
+      await ensureDevotionals();
+    } catch (e) {
+      body.innerHTML = `${backBar}<h2 id="drawer-title">學習資源</h2><div class="giving-card" style="text-align:center;padding:2rem 1.4rem;"><p style="color:var(--ink-secondary);margin-bottom:1rem;">訊號較弱，暫時未能載入學習資源資料庫。</p><button type="button" class="btn btn--primary" data-open-view="courses" data-open-loc="學習資源">再試一次</button></div>`;
+      return;
+    }
     const sub = state.librarySubtab;
     const courseSeries = state.devotionals.series.filter((sr) => sr.kind === "course");
 
@@ -1661,14 +1712,46 @@ function activate2DFallback() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  // Hard safety timer so preloader can NEVER freeze on older phones
-  setTimeout(() => document.getElementById("preloader")?.classList.add("is-done"), 3200);
+document.addEventListener("DOMContentLoaded", () => {
+  const preloader = document.getElementById("preloader");
+  const liteBtn = document.getElementById("preloader-lite-btn");
+  if (liteBtn) {
+    liteBtn.addEventListener("click", () => activate2DFallback());
+  }
+  // On slow/weak mobile connections, reveal a friendly one-tap 2D fallback button after 2.8s
+  const slowNetTimer = setTimeout(() => {
+    if (preloader && !preloader.classList.contains("is-done") && liteBtn) {
+      liteBtn.hidden = false;
+    }
+  }, 2800);
 
   initFontSwitcher();
-  await loadData();
   initAudioController();
   bindUiEvents();
+
+  // Fetch core JSON in parallel with 3D scene setup so the storefront renders immediately!
+  state._dataPromise = loadData().then(() => {
+    if (state.scene3d) {
+      state.scene3d.setCenterEvents(state.centerEvents);
+      state.scene3d.setNewsTvSlides(state.core.news);
+    }
+    // Deep-link support for QR code on Worship Flyer PDF (e.g., https://rgcfl.com/?open=map or #map)
+    const params = new URLSearchParams(window.location.search);
+    const openTarget = (params.get("open") || window.location.hash.replace("#", "")).toLowerCase();
+    if (openTarget === "map") {
+      state.aboutSubtab = "map";
+      state.scene3d?.goToStation(3, { instant: true });
+      openDrawer("about", "地址及交通地圖");
+    }
+  }).catch((err) => {
+    console.warn("Initial data load slow or offline:", err);
+  });
+
+  if (window.__rgcflForce2D) {
+    clearTimeout(slowNetTimer);
+    activate2DFallback();
+    return;
+  }
 
   try {
     state.scene3d = new ChurchScene3D({
@@ -1725,25 +1808,23 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
-    state.scene3d.setCenterEvents(state.centerEvents);
-    state.scene3d.setNewsTvSlides(state.core.news);
+    if (state.core) {
+      state.scene3d.setCenterEvents(state.centerEvents);
+      state.scene3d.setNewsTvSlides(state.core.news);
+    }
     state.scene3d.onFrameTick = () => positionFridgeBubble();
   } catch (err) {
     console.warn("3D WebGL unavailable on this device; switching to 2D navigation:", err);
+    clearTimeout(slowNetTimer);
     activate2DFallback();
+    return;
   }
 
-  setTimeout(() => {
-    document.getElementById("preloader")?.classList.add("is-done");
-    ensureDevotionals().catch(() => {});
-
-    // Deep-link support for QR code on Worship Flyer PDF (e.g., https://rgcfl.com/?open=map or #map)
-    const params = new URLSearchParams(window.location.search);
-    const openTarget = (params.get("open") || window.location.hash.replace("#", "")).toLowerCase();
-    if (openTarget === "map") {
-      state.aboutSubtab = "map";
-      state.scene3d.goToStation(3);
-      openDrawer("about", "地址及交通地圖");
-    }
-  }, 450);
+  // Reveal the 3D storefront smoothly as soon as it mounts (without waiting for slow JSON or audio!)
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      clearTimeout(slowNetTimer);
+      preloader?.classList.add("is-done");
+    }, 280);
+  });
 });

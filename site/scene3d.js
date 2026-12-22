@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261222r78";
-import { buildChurchWorld } from "./rooms3d.js?v=20261222r78";
+import { createMaterials } from "./materials3d.js?v=20261222r80";
+import { buildChurchWorld } from "./rooms3d.js?v=20261222r80";
 
 // Only the Member Online Check-in dot ("信徒網上點到") auto-opens its eye in Reception!
 const STATION_GUIDE_HOTSPOTS = {
@@ -242,6 +242,7 @@ export class ChurchScene3D {
     this.centerBoard = built.centerBoard;
     this.centerEvents = [];
     this.centerEventImages = new Map();
+    this._loadingImages = new Set();
     this.currentCenterIdx = 0;
     this.lastCenterSlideAt = 0;
     this.receptionTv = built.receptionTv;
@@ -415,21 +416,26 @@ export class ChurchScene3D {
     return this.fridgeOpen;
   }
 
+  _loadBoardImage(map, src, onReady) {
+    if (!src || map.has(src) || this._loadingImages.has(src)) return;
+    this._loadingImages.add(src);
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      this._loadingImages.delete(src);
+      map.set(src, img);
+      onReady();
+    };
+    img.onerror = () => {
+      this._loadingImages.delete(src);
+    };
+    img.src = src;
+  }
+
   setCenterEvents(events) {
     this.centerEvents = Array.isArray(events) ? events : [];
     this.currentCenterIdx = 0;
     this.lastCenterSlideAt = performance.now();
-    this.centerEvents.forEach((ev) => {
-      if (ev.cover && !this.centerEventImages.has(ev.cover)) {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          this.centerEventImages.set(ev.cover, img);
-          this._renderCenterBoardSlide();
-        };
-        img.src = ev.cover;
-      }
-    });
     this._renderCenterBoardSlide();
   }
 
@@ -446,17 +452,8 @@ export class ChurchScene3D {
     this.newsTvSlides = slides;
     this.currentNewsTvIdx = 0;
     this.lastNewsTvSlideAt = performance.now();
-    this.newsTvSlides.forEach((sl) => {
-      if (sl.cover && !this.newsTvImages.has(sl.cover)) {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          this.newsTvImages.set(sl.cover, img);
-          this._renderNewsTvSlide();
-        };
-        img.src = sl.cover;
-      }
-    });
+    // Only preload the 2027 Annual Theme slide at startup; defer heavy news posters until entering Reception!
+    this._loadBoardImage(this.newsTvImages, slides[0].cover, () => this._renderNewsTvSlide());
     this._renderNewsTvSlide();
   }
 
@@ -466,6 +463,15 @@ export class ChurchScene3D {
     const w = canvas.width;
     const h = canvas.height;
     const sl = this.newsTvSlides[this.currentNewsTvIdx] || this.newsTvSlides[0];
+    if (sl && sl.cover && (sl.isTheme || this.currentStation === 1)) {
+      this._loadBoardImage(this.newsTvImages, sl.cover, () => this._renderNewsTvSlide());
+    }
+    if (this.currentStation === 1 && this.newsTvSlides.length > 1) {
+      const nextSl = this.newsTvSlides[(this.currentNewsTvIdx + 1) % this.newsTvSlides.length];
+      if (nextSl && nextSl.cover) {
+        this._loadBoardImage(this.newsTvImages, nextSl.cover, () => {});
+      }
+    }
     const loadedImg = sl && sl.cover ? this.newsTvImages.get(sl.cover) : null;
 
     // Seamless paper-white mat for 4:3 Annual Theme artwork; sleek dark TV mat for news posters
@@ -506,6 +512,18 @@ export class ChurchScene3D {
       ctx.fillText("點擊查看最新海報及報名詳情", w / 2, h / 2 + 34);
       tex.needsUpdate = true;
       return;
+    }
+
+    if (this.currentStation === 1) {
+      if (ev.cover) {
+        this._loadBoardImage(this.centerEventImages, ev.cover, () => this._renderCenterBoardSlide());
+      }
+      if (this.centerEvents.length > 1) {
+        const nextEv = this.centerEvents[(this.currentCenterIdx + 1) % this.centerEvents.length];
+        if (nextEv && nextEv.cover) {
+          this._loadBoardImage(this.centerEventImages, nextEv.cover, () => {});
+        }
+      }
     }
 
     const loadedImg = ev.cover ? this.centerEventImages.get(ev.cover) : null;
@@ -667,6 +685,10 @@ export class ChurchScene3D {
     const fromIdx = this.currentStation;
     const sameStation = clamped === fromIdx;
     this.currentStation = clamped;
+    if (clamped === 1) {
+      this._renderCenterBoardSlide();
+      this._renderNewsTvSlide();
+    }
 
     // Update target door openings along the journey
     this.doorState.entrance = clamped >= 1 || (!instant && fromIdx >= 1) ? 1 : 0;
@@ -1009,13 +1031,13 @@ export class ChurchScene3D {
 
     this._updateDoors(now);
     this._updateConfetti(0.016);
-    if (this.centerEvents.length > 1 && now - this.lastCenterSlideAt > 4000) {
+    if (this.currentStation === 1 && this.centerEvents.length > 1 && now - this.lastCenterSlideAt > 4000) {
       this.lastCenterSlideAt = now;
       this.currentCenterIdx = (this.currentCenterIdx + 1) % this.centerEvents.length;
       this._renderCenterBoardSlide();
     }
     const newsTvDelay = this.currentNewsTvIdx === 0 ? 5000 : 4200;
-    if (this.newsTvSlides.length > 1 && now - this.lastNewsTvSlideAt > newsTvDelay) {
+    if (this.currentStation === 1 && this.newsTvSlides.length > 1 && now - this.lastNewsTvSlideAt > newsTvDelay) {
       this.lastNewsTvSlideAt = now;
       this.currentNewsTvIdx = (this.currentNewsTvIdx + 1) % this.newsTvSlides.length;
       this._renderNewsTvSlide();
