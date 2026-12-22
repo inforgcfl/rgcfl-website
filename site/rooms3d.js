@@ -703,7 +703,7 @@ export function buildChurchWorld(scene, mats) {
     subtitle: "3分鐘路程",
     isFloorArrow: true,
     anchor: [-2.75, 0.16, 1.35],
-    mobileAnchor: [-1.18, 0.18, 2.05],
+    mobileAnchor: [-0.25, 0.14, 1.85],
     meshes: [],
     action: { type: "drawer", view: "about", subtab: "map", location: "地址及交通地圖" }
   });
