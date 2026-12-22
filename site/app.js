@@ -545,6 +545,12 @@ async function renderDrawerContent() {
           <a href="https://wa.me/85254043245" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}<span class="nowrap">WhatsApp 中心社工</span><span class="nowrap">（5404 3245）</span></a>
           <button type="button" class="btn btn--oak" data-open-view="center-events" data-open-loc="銘恩園服務中心 · 中心活動">查看「銘恩園服務中心」活動海報</button>
         </div>
+      </div>
+      <div class="giving-card">
+        <h3 style="margin-bottom:0.55rem;">粉嶺站步行前往路線圖（檸檬小館旁）</h3>
+        <a href="./assets/walking-guide-l304.jpg" target="_blank" rel="noopener noreferrer" title="點擊放大路線圖">
+          <img src="./assets/walking-guide-l304.jpg" alt="由港鐵粉嶺站步行前往祥華商場三樓 L304 室路線圖" style="width:100%;max-width:520px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--border-subtle);" loading="lazy" />
+        </a>
       </div>`;
     return;
   }
@@ -1223,6 +1229,12 @@ async function renderDrawerContent() {
           <a href="${esc(c.church.googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Google 地圖導航</a>
           <a href="${esc(c.church.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">${WA_ICON_SVG}WhatsApp 查詢（9659 6227）</a>
         </div>
+      </div>
+      <div class="giving-card" style="margin-bottom:1rem;">
+        <h3 style="margin-bottom:0.55rem;">粉嶺站步行前往路線圖（祥華商場三樓 L304 室，檸檬小館旁）</h3>
+        <a href="./assets/walking-guide-l304.jpg" target="_blank" rel="noopener noreferrer" title="點擊放大路線圖">
+          <img src="./assets/walking-guide-l304.jpg" alt="由港鐵粉嶺站步行前往祥華商場三樓 L304 室路線圖" style="width:100%;max-width:520px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--border-subtle);" loading="lazy" />
+        </a>
       </div>
       <iframe title="粉嶺祥華商場地圖" src="https://maps.google.com/maps?q=%E7%B2%89%E5%B6%BA%E7%A5%A5%E8%8F%AF%E5%95%86%E5%A0%B4&t=&z=16&ie=UTF8&iwloc=&output=embed" style="width:100%;height:340px;border:0;border-radius:12px;" loading="lazy"></iframe>
     `}`;
