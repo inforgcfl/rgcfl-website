@@ -190,6 +190,19 @@ def main() -> int:
                 pdf_file.unlink()
                 print(f"[cleanup] Removed expired bulletin PDF: {pdf_file.name}")
 
+    # Flexible header getter: matches exact key or headers with helpful notes like "活動標題（可留空）" / "活動詳細介紹（可留空）"
+    def get_col(row: dict[str, str], *prefixes: str) -> str:
+        for p in prefixes:
+            if p in row and row[p]:
+                return row[p]
+        for k, v in row.items():
+            if not v:
+                continue
+            for p in prefixes:
+                if k.startswith(p):
+                    return v
+        return ""
+
     # Helper to check optional 上架日期 (start_date) & 下架日期 (end_date)
     def is_within_publish_window(start_str: str, end_str: str, label: str) -> bool:
         if start_str:
@@ -208,16 +221,16 @@ def main() -> int:
                 pass
         return True
 
-    # 2. 最新消息（支援「上架日期」及「下架日期」自動上落架，亦兼容舊「日期」欄）
+    # 2. 最新消息（支援「上架日期」及「下架日期」自動上落架，並容許標題欄附括號備註如「（可留空）」）
     try:
         for idx, row in enumerate(fetch_sheet_tab_csv(sheet_id, "最新消息")):
-            title = row.get("活動標題") or row.get("標題") or ""
-            start_str = normalize_date_str(row.get("上架日期") or "")
-            end_str = normalize_date_str(row.get("下架日期") or "")
-            date_str = normalize_date_str(row.get("日期") or start_str or "")
-            summary = row.get("活動簡介") or row.get("內容") or ""
-            poster_link = row.get("Google Drive 海報圖片連結") or row.get("海報連結") or ""
-            form_url = (row.get("報名表格連結") or "").strip()
+            title = get_col(row, "活動標題", "標題")
+            start_str = normalize_date_str(get_col(row, "上架日期"))
+            end_str = normalize_date_str(get_col(row, "下架日期"))
+            date_str = normalize_date_str(get_col(row, "日期") or start_str)
+            summary = get_col(row, "活動詳細介紹", "活動簡介", "內容")
+            poster_link = get_col(row, "Google Drive 海報圖片連結", "海報連結", "海報圖片")
+            form_url = get_col(row, "報名表格連結", "報名連結").strip()
             if not form_url.startswith(("http://", "https://")):
                 form_url = ""
             if not title and (summary or poster_link):
@@ -247,47 +260,47 @@ def main() -> int:
     except Exception as exc:
         print(f"[warn] Tab 最新消息 skipped: {exc}")
 
-    # 2b. 中心活動（銘恩園服務中心專屬海報，同樣支援可選「上架日期／下架日期」）
+    # 2b. 中心活動（銘恩園服務中心專屬海報，同樣支援可選「上架日期／下架日期」與括號備註標題）
     try:
         ce_rows = fetch_sheet_tab_csv(sheet_id, "中心活動")
         ce_keys = set(ce_rows[0].keys()) if ce_rows else set()
-        if ce_keys & {"活動標題", "海報連結", "Google Drive 海報圖片連結", "活動簡介"}:
-            # Verify this isn't falling back to Tab 1 (每週程序表)
-            if "Google Drive PDF 連結" not in ce_keys:
-                for idx, row in enumerate(ce_rows):
-                    title = row.get("活動標題") or row.get("標題") or ""
-                    start_str = normalize_date_str(row.get("上架日期") or "")
-                    end_str = normalize_date_str(row.get("下架日期") or "")
-                    date_str = normalize_date_str(row.get("日期") or start_str or "")
-                    summary = row.get("活動簡介") or row.get("內容") or ""
-                    poster_link = row.get("Google Drive 海報圖片連結") or row.get("海報連結") or ""
-                    form_url = (row.get("報名表格連結") or row.get("報名連結") or "").strip()
-                    if not form_url.startswith(("http://", "https://")):
-                        form_url = ""
-                    if not title and (summary or poster_link):
-                        title = summary.splitlines()[0].strip()[:40] if summary else "中心活動"
-                    if not title or "（範例" in title or "（範例" in date_str or "（範例" in start_str:
-                        continue
-                    if not is_within_publish_window(start_str, end_str, title):
-                        continue
-                    local_cover = download_drive_asset(poster_link, default_ext=".jpg") if poster_link else ""
-                    if local_cover.startswith("./uploads/google-sync/"):
-                        active_poster_files.add(Path(local_cover).name)
-                    paragraphs = "".join(f"<p>{html.escape(line)}</p>" for line in summary.splitlines() if line.strip())
-                    img_html = f'<p><img src="{html.escape(local_cover)}" alt="{html.escape(title)}" /></p>' if local_cover else ""
-                    extra_center_events.append(
-                        {
-                            "id": f"gs-ce-{idx + 1}",
-                            "title": title,
-                            "date": date_str,
-                            "startDate": start_str,
-                            "endDate": end_str,
-                            "cover": local_cover,
-                            "summary": summary[:160],
-                            "html": img_html + paragraphs,
-                            "formUrl": form_url,
-                        }
-                    )
+        has_ce_hdr = any(k.startswith(("活動標題", "海報", "Google Drive 海報", "活動簡介", "活動詳細介紹")) for k in ce_keys)
+        has_pdf_hdr = any("PDF" in k for k in ce_keys)
+        if has_ce_hdr and not has_pdf_hdr:
+            for idx, row in enumerate(ce_rows):
+                title = get_col(row, "活動標題", "標題")
+                start_str = normalize_date_str(get_col(row, "上架日期"))
+                end_str = normalize_date_str(get_col(row, "下架日期"))
+                date_str = normalize_date_str(get_col(row, "日期") or start_str)
+                summary = get_col(row, "活動詳細介紹", "活動簡介", "內容")
+                poster_link = get_col(row, "Google Drive 海報圖片連結", "海報連結", "海報圖片")
+                form_url = get_col(row, "報名表格連結", "報名連結").strip()
+                if not form_url.startswith(("http://", "https://")):
+                    form_url = ""
+                if not title and (summary or poster_link):
+                    title = summary.splitlines()[0].strip()[:40] if summary else "中心活動"
+                if not title or "（範例" in title or "（範例" in date_str or "（範例" in start_str:
+                    continue
+                if not is_within_publish_window(start_str, end_str, title):
+                    continue
+                local_cover = download_drive_asset(poster_link, default_ext=".jpg") if poster_link else ""
+                if local_cover.startswith("./uploads/google-sync/"):
+                    active_poster_files.add(Path(local_cover).name)
+                paragraphs = "".join(f"<p>{html.escape(line)}</p>" for line in summary.splitlines() if line.strip())
+                img_html = f'<p><img src="{html.escape(local_cover)}" alt="{html.escape(title)}" /></p>' if local_cover else ""
+                extra_center_events.append(
+                    {
+                        "id": f"gs-ce-{idx + 1}",
+                        "title": title,
+                        "date": date_str,
+                        "startDate": start_str,
+                        "endDate": end_str,
+                        "cover": local_cover,
+                        "summary": summary[:160],
+                        "html": img_html + paragraphs,
+                        "formUrl": form_url,
+                    }
+                )
         else:
             print("[info] Tab 中心活動 not created in Google Sheet yet; skipped safely.")
     except Exception as exc:
