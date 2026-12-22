@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261222r77";
-import { buildChurchWorld } from "./rooms3d.js?v=20261222r77";
+import { createMaterials } from "./materials3d.js?v=20261222r78";
+import { buildChurchWorld } from "./rooms3d.js?v=20261222r78";
 
 // Only the Member Online Check-in dot ("信徒網上點到") auto-opens its eye in Reception!
 const STATION_GUIDE_HOTSPOTS = {
@@ -391,6 +391,9 @@ export class ChurchScene3D {
     if (target && target.classList.contains("hotspot-orb-wrap")) {
       clearTimeout(target._blinkT);
       target.classList.remove("is-blinking");
+      if (hotspotId === "reception-checkin-laptop") {
+        target.classList.add("align-left");
+      }
       target.classList.add("is-open");
       target.querySelector(".hotspot-orb")?.setAttribute("aria-expanded", "true");
     }
@@ -929,8 +932,8 @@ export class ChurchScene3D {
         const pad = el.classList.contains("hotspot-orb-wrap") ? 24 : (el.offsetWidth || 92) / 2 + 6;
         sx = Math.max(pad, Math.min(w - pad, sx));
       }
-      if (el.classList.contains("hotspot-orb-wrap")) {
-        el.classList.toggle("align-left", sx > w * 0.54);
+      if (el.classList.contains("hotspot-orb-wrap") && !el.classList.contains("is-open")) {
+        el.classList.toggle("align-left", hs.id === "reception-checkin-laptop" || sx > w * 0.54);
       }
       el.style.left = `${sx.toFixed(1)}px`;
       el.style.top = `${sy.toFixed(1)}px`;
