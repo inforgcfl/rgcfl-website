@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261223r85";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261223r86";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1713,13 +1713,15 @@ function activate2DFallback() {
 }
 window.__rgcflOpen2DNow = activate2DFallback;
 
-document.addEventListener("DOMContentLoaded", () => {
+function bootApp() {
+  if (bootApp._started) return;
+  bootApp._started = true;
   const preloader = document.getElementById("preloader");
   const liteBtn = document.getElementById("preloader-lite-btn");
   if (liteBtn) {
     liteBtn.addEventListener("click", () => activate2DFallback());
   }
-  // On slow/weak mobile connections, reveal a friendly one-tap 2D fallback button after 2.8s
+  // On slow/weak connections, reveal a friendly one-tap 2D fallback button after 2.8s
   const slowNetTimer = setTimeout(() => {
     if (preloader && !preloader.classList.contains("is-done") && liteBtn) {
       liteBtn.hidden = false;
@@ -1857,4 +1859,12 @@ document.addEventListener("DOMContentLoaded", () => {
       preloader?.classList.add("is-done");
     }, 280);
   });
-});
+}
+
+// ES modules can finish downloading AFTER DOMContentLoaded has already fired!
+// Always boot immediately when document.readyState !== "loading" so preloader can NEVER spin forever.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootApp);
+} else {
+  bootApp();
+}

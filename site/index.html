@@ -93,16 +93,16 @@
   <div id="preloader" class="preloader" aria-live="polite">
     <img src="./assets/logo.png" alt="基督教銘恩堂粉嶺堂會徽" class="preloader__logo" width="64" height="64" />
     <div class="preloader__title">基督教銘恩堂粉嶺堂</div>
-    <div style="font-size:0.86rem;color:var(--ink-secondary);">預備 L304 禮堂空間中…</div>
-    <div class="preloader__bar"><div class="preloader__fill"></div></div>
+    <div id="preloader-msg" style="font-size:0.86rem;color:var(--ink-secondary);text-align:center;padding:0 1rem;">預備 L304 禮堂空間中…</div>
+    <div id="preloader-bar" class="preloader__bar"><div class="preloader__fill"></div></div>
     <button type="button" id="preloader-lite-btn" class="btn btn--subtle" style="margin-top:0.35rem;font-size:0.86rem;min-height:38px;padding:0.35rem 0.95rem;" hidden>載入較慢？改用輕量文字導覽</button>
-    <div id="preloader-direct-links" style="margin-top:0.45rem;display:none;flex-wrap:wrap;justify-content:center;gap:0.45rem;max-width:340px;font-size:0.84rem;">
-      <a href="/worship/" style="color:#1E327E;text-decoration:underline;">崇拜時間及程序表</a>
-      <a href="/pastoral/" style="color:#1E327E;text-decoration:underline;">講道與靈修</a>
-      <a href="/courses/" style="color:#1E327E;text-decoration:underline;">學習資源</a>
-      <a href="/giving/" style="color:#1E327E;text-decoration:underline;">奉獻方法</a>
-      <a href="/center/" style="color:#1E327E;text-decoration:underline;">銘恩園</a>
-      <a href="/map/" style="color:#1E327E;text-decoration:underline;">地址地圖</a>
+    <div id="preloader-direct-links" style="margin-top:0.45rem;display:none;flex-wrap:wrap;justify-content:center;gap:0.55rem;max-width:360px;font-size:0.88rem;">
+      <a href="/worship/" style="color:#1E327E;text-decoration:underline;font-weight:600;">崇拜時間及程序表</a>
+      <a href="/pastoral/" style="color:#1E327E;text-decoration:underline;font-weight:600;">講道與靈修</a>
+      <a href="/courses/" style="color:#1E327E;text-decoration:underline;font-weight:600;">學習資源</a>
+      <a href="/giving/" style="color:#1E327E;text-decoration:underline;font-weight:600;">奉獻方法</a>
+      <a href="/center/" style="color:#1E327E;text-decoration:underline;font-weight:600;">銘恩園</a>
+      <a href="/map/" style="color:#1E327E;text-decoration:underline;font-weight:600;">地址地圖</a>
     </div>
   </div>
   <script>
@@ -110,6 +110,8 @@
       var btn = document.getElementById("preloader-lite-btn");
       var links = document.getElementById("preloader-direct-links");
       var pre = document.getElementById("preloader");
+      var msg = document.getElementById("preloader-msg");
+      var bar = document.getElementById("preloader-bar");
       if (!btn || !pre) return;
       btn.addEventListener("click", function () {
         window.__rgcflForce2D = true;
@@ -121,10 +123,21 @@
       });
       setTimeout(function () {
         if (!pre.classList.contains("is-done")) {
-          btn.hidden = false;
+          if (typeof window.__rgcflOpen2DNow === "function") btn.hidden = false;
           if (links) links.style.display = "flex";
         }
-      }, 3200);
+      }, 3000);
+      setTimeout(function () {
+        if (!pre.classList.contains("is-done")) {
+          if (typeof window.__rgcflOpen2DNow === "function") {
+            window.__rgcflOpen2DNow();
+          } else {
+            if (bar) bar.style.display = "none";
+            if (msg) msg.textContent = "您的電腦瀏覽器版本較舊，未能顯示 3D 空間，請直接點擊下方連結瀏覽：";
+            if (links) links.style.display = "flex";
+          }
+        }
+      }, 6500);
     })();
   </script>
 
@@ -233,6 +246,6 @@
   <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
   <div id="toast-live" aria-live="polite" style="position:fixed; bottom:84px; right:20px; z-index:999; pointer-events:none;"></div>
 
-  <script type="module" src="./app.js?v=20261223r85"></script>
+  <script type="module" src="./app.js?v=20261223r86"></script>
 </body>
 </html>

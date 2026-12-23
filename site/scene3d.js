@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261223r85";
-import { buildChurchWorld } from "./rooms3d.js?v=20261223r85";
+import { createMaterials } from "./materials3d.js?v=20261223r86";
+import { buildChurchWorld } from "./rooms3d.js?v=20261223r86";
 
 // Only the Member Online Check-in dot ("信徒網上點到") auto-opens its eye in Reception!
 const STATION_GUIDE_HOTSPOTS = {
@@ -215,9 +215,12 @@ export class ChurchScene3D {
     // Detect CPU software WebGL on older office desktops (e.g. SwiftShader / Microsoft Basic Render Driver)
     // and automatically switch to lightweight rendering so office PCs never freeze or hang!
     let isSoftwareGpu = false;
+    const gl = this.renderer.getContext();
+    if (!gl) {
+      throw new Error("WebGL context unavailable");
+    }
     try {
-      const gl = this.renderer.getContext();
-      const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
       const gpuName = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
       isSoftwareGpu = /SwiftShader|llvmpipe|Software|Basic Render Driver/i.test(gpuName);
     } catch (e) {}
