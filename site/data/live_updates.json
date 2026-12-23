@@ -1,11 +1,20 @@
 {
-  "lastSyncedAt": "2026-12-23T07:57:45+00:00",
+  "lastSyncedAt": "2026-12-23T08:51:01+00:00",
   "urgentNotice": {
     "enabled": false,
     "badge": "特別通告",
     "text": ""
   },
-  "extraBulletins": [],
+  "extraBulletins": [
+    {
+      "id": "gs-bul-2-2026-12-25",
+      "title": "12月第四週",
+      "date": "2026-12-25",
+      "year": "2026",
+      "pdf": "./uploads/google-sync/1O9zqvrhBP02K-8Vv-rhg17bVP2R3kSAf.pdf",
+      "images": []
+    }
+  ],
   "extraNews": [
     {
       "id": "gs-news-1",
