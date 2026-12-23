@@ -513,9 +513,22 @@ function buildCommunionFloralArrangement(x, y, z, mats, parent) {
   g.rotation.y = Math.PI / 2;
   g.scale.setScalar(1.12);
 
-  // 1. Matte Antique Gold Square Pedestal Base + Beveled Rim
-  const goldBaseMat = new THREE.MeshStandardMaterial({ color: 0xB8922F, roughness: 0.36, metalness: 0.72 });
-  const goldHoopMat = new THREE.MeshStandardMaterial({ color: 0xCFA83E, roughness: 0.24, metalness: 0.84 });
+  // 1. Luminous Brushed Gold Square Pedestal Base + Beveled Rim
+  // (Low metalness + warm gold emissive keeps it unmistakably bright gold in PBR without an envMap!)
+  const goldBaseMat = new THREE.MeshStandardMaterial({
+    color: 0xE2BA4B,
+    emissive: 0x6E5110,
+    emissiveIntensity: 0.38,
+    roughness: 0.34,
+    metalness: 0.24
+  });
+  const goldHoopMat = new THREE.MeshStandardMaterial({
+    color: 0xF5CF5F,
+    emissive: 0x8F6B18,
+    emissiveIntensity: 0.48,
+    roughness: 0.26,
+    metalness: 0.30
+  });
 
   const baseBox = new THREE.Mesh(new THREE.BoxGeometry(0.185, 0.068, 0.165), goldBaseMat);
   baseBox.position.set(0.02, 0.034, 0);
@@ -527,10 +540,10 @@ function buildCommunionFloralArrangement(x, y, z, mats, parent) {
   baseRim.position.set(0.02, 0.070, 0);
   g.add(baseRim);
 
-  // Subtle floral moss foam inside the pedestal
-  const foamMat = new THREE.MeshStandardMaterial({ color: 0x5E6E52, roughness: 0.9 });
-  const foam = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.048, 0.105), foamMat);
-  foam.position.set(0.02, 0.092, 0);
+  // Subtle floral moss foam tucked neatly inside the gold pedestal (hidden below blooms)
+  const foamMat = new THREE.MeshStandardMaterial({ color: 0x4E5C45, roughness: 0.92 });
+  const foam = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.026, 0.095), foamMat);
+  foam.position.set(0.02, 0.078, 0);
   g.add(foam);
 
   // 2. Double Parallel Slender Gold Metal Hoops rising upright from the base
@@ -734,8 +747,10 @@ function buildCommunionFloralArrangement(x, y, z, mats, parent) {
   floralGeo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   const floralMat = new THREE.MeshStandardMaterial({
     vertexColors: true,
-    roughness: 0.64,
-    metalness: 0.02,
+    emissive: 0x3B3228,
+    emissiveIntensity: 0.22,
+    roughness: 0.54,
+    metalness: 0.0,
     side: THREE.DoubleSide
   });
   const floralMesh = new THREE.Mesh(floralGeo, floralMat);
@@ -785,9 +800,11 @@ function buildCommunionFloralArrangement(x, y, z, mats, parent) {
     new THREE.PlaneGeometry(0.052, 0.205),
     new THREE.MeshStandardMaterial({
       map: tagTex,
+      emissive: 0x5E1216,
+      emissiveIntensity: 0.36,
       transparent: true,
       alphaTest: 0.15,
-      roughness: 0.45,
+      roughness: 0.42,
       side: THREE.DoubleSide
     })
   );

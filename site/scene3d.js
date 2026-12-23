@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261223r83";
-import { buildChurchWorld } from "./rooms3d.js?v=20261223r83";
+import { createMaterials } from "./materials3d.js?v=20261223r84";
+import { buildChurchWorld } from "./rooms3d.js?v=20261223r84";
 
 // Only the Member Online Check-in dot ("信徒網上點到") auto-opens its eye in Reception!
 const STATION_GUIDE_HOTSPOTS = {
