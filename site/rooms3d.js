@@ -501,62 +501,298 @@ function buildDetailedDigitalPiano(x, z, rotY, mats, parent) {
   return meshes;
 }
 
-/* Detailed Sanctuary Communion Floral Basket (woven planter, handle, lush eucalyptus foliage, blush/ivory/peach roses & offering bags) */
+/* Authentic Sanctuary Communion Gold-Hoop Floral Arrangement
+   Matches real L304 Sanctuary centerpiece: matte antique-gold square base, double parallel gold hoops,
+   sculpted ivory dahlias, apricot/cream pom-pom mums, cream-blush hydrangeas, burgundy willow leaves,
+   bleached ivory & bronze fern fronds, and hanging 2027 "信仰突破" red diamond tag string.
+   All petals/foliage are merged into 1 vertex-colored BufferGeometry (only ~5 draw calls total!). */
 function buildCommunionFloralArrangement(x, y, z, mats, parent) {
   const g = new THREE.Group();
   g.position.set(x, y, z);
+  // Rotate +90deg around Y so local +Z (front) faces +X (congregation) and local -X (open hoop + red tag) is screen-left (+Z)
+  g.rotation.y = Math.PI / 2;
+  g.scale.setScalar(1.12);
 
-  // Woven champagne-gold basket base + curved wicker arch handle
-  const basketMat = new THREE.MeshStandardMaterial({ color: 0xCEB086, roughness: 0.72 });
-  const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.16, 16), basketMat);
-  basket.position.y = 0.08;
-  basket.castShadow = true;
-  g.add(basket);
+  // 1. Matte Antique Gold Square Pedestal Base + Beveled Rim
+  const goldBaseMat = new THREE.MeshStandardMaterial({ color: 0xB8922F, roughness: 0.36, metalness: 0.72 });
+  const goldHoopMat = new THREE.MeshStandardMaterial({ color: 0xCFA83E, roughness: 0.24, metalness: 0.84 });
 
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.012, 8, 20, Math.PI), basketMat);
-  handle.position.set(0, 0.2, 0);
-  handle.rotation.y = Math.PI / 2;
-  g.add(handle);
+  const baseBox = new THREE.Mesh(new THREE.BoxGeometry(0.185, 0.068, 0.165), goldBaseMat);
+  baseBox.position.set(0.02, 0.034, 0);
+  baseBox.castShadow = true;
+  baseBox.receiveShadow = true;
+  g.add(baseBox);
 
-  // Lush foliage base (sage & dark green leaves fanning naturally)
-  const leafDark = new THREE.MeshStandardMaterial({ color: 0x355C3E, roughness: 0.74 });
-  const leafSage = new THREE.MeshStandardMaterial({ color: 0x6F8F70, roughness: 0.72 });
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 6), i % 2 === 0 ? leafDark : leafSage);
-    leaf.scale.set(1.4, 0.48, 0.85);
-    leaf.position.set(Math.cos(a) * 0.14, 0.18 + (i % 3) * 0.03, Math.sin(a) * 0.16);
-    leaf.rotation.y = -a;
-    leaf.rotation.z = 0.25;
-    g.add(leaf);
+  const baseRim = new THREE.Mesh(new THREE.BoxGeometry(0.196, 0.012, 0.176), goldHoopMat);
+  baseRim.position.set(0.02, 0.070, 0);
+  g.add(baseRim);
+
+  // Subtle floral moss foam inside the pedestal
+  const foamMat = new THREE.MeshStandardMaterial({ color: 0x5E6E52, roughness: 0.9 });
+  const foam = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.048, 0.105), foamMat);
+  foam.position.set(0.02, 0.092, 0);
+  g.add(foam);
+
+  // 2. Double Parallel Slender Gold Metal Hoops rising upright from the base
+  const hoopGeo = new THREE.TorusGeometry(0.212, 0.0056, 10, 44);
+  for (const hz of [0.013, -0.013]) {
+    const hoop = new THREE.Mesh(hoopGeo, goldHoopMat);
+    hoop.position.set(0.0, 0.258, hz);
+    hoop.castShadow = true;
+    g.add(hoop);
   }
 
-  // Multi-tone pastel roses & hydrangeas (blush pink, warm ivory, soft peach, rose gold)
-  const flowerMats = [
-    new THREE.MeshStandardMaterial({ color: 0xFAF4EA, roughness: 0.62 }), // Warm ivory
-    new THREE.MeshStandardMaterial({ color: 0xF0C2BF, roughness: 0.64 }), // Soft blush pink
-    new THREE.MeshStandardMaterial({ color: 0xF4D7BE, roughness: 0.64 }), // Champagne peach
-    new THREE.MeshStandardMaterial({ color: 0xDF9696, roughness: 0.65 })  // Dusty rose
+  // 3. Merged Vertex-Colored Botanical Geometry (1 single draw call for all dahlias, mums, hydrangeas, leaves & ferns!)
+  const positions = [];
+  const normals = [];
+  const colors = [];
+  const tmpCol = new THREE.Color();
+
+  let seed = 202701;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const vAdd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const vSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const vScale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  const vCross = (a, b) => [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0]
   ];
-  const blooms = [
-    [0.0, 0.34, 0.0, 0.068, 0],
-    [0.08, 0.30, 0.07, 0.062, 1],
-    [-0.08, 0.30, -0.06, 0.062, 2],
-    [0.09, 0.26, -0.08, 0.058, 0],
-    [-0.09, 0.27, 0.08, 0.060, 3],
-    [0.0, 0.25, 0.14, 0.056, 1],
-    [0.0, 0.25, -0.14, 0.056, 0],
-    [0.14, 0.22, 0.0, 0.052, 2],
-    [-0.13, 0.23, 0.01, 0.054, 1],
-    [0.05, 0.37, -0.03, 0.048, 2],
-    [-0.04, 0.36, 0.05, 0.046, 0]
-  ];
-  for (const [bx, by, bz, r, mi] of blooms) {
-    const fl = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), flowerMats[mi]);
-    fl.position.set(bx, by, bz);
-    fl.castShadow = true;
-    g.add(fl);
+  const vNorm = (a) => {
+    const l = Math.hypot(a[0], a[1], a[2]) || 1;
+    return [a[0] / l, a[1] / l, a[2] / l];
+  };
+
+  function pushTri(a, b, c, hex) {
+    tmpCol.setHex(hex);
+    const n = vNorm(vCross(vSub(b, a), vSub(c, a)));
+    for (const p of [a, b, c]) {
+      positions.push(p[0], p[1], p[2]);
+      normals.push(n[0], n[1], n[2]);
+      colors.push(tmpCol.r, tmpCol.g, tmpCol.b);
+    }
   }
+
+  function addPetal(origin, dir, upHint, len, wid, cup, hex) {
+    const f = vNorm(dir);
+    const r = vNorm(vCross(upHint, f));
+    const u = vNorm(vCross(f, r));
+    const pMid = vAdd(vAdd(origin, vScale(f, len * 0.48)), vScale(u, cup));
+    const pL = vAdd(pMid, vScale(r, -wid * 0.5));
+    const pR = vAdd(pMid, vScale(r, wid * 0.5));
+    const pTip = vAdd(vAdd(origin, vScale(f, len)), vScale(u, cup * 0.35));
+    pushTri(origin, pL, pTip, hex);
+    pushTri(origin, pTip, pR, hex);
+  }
+
+  function addDahlia(pos, aimDir, radius, outerHex, midHex, coreHex) {
+    const f = vNorm(aimDir);
+    const ref = Math.abs(f[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+    const right = vNorm(vCross(ref, f));
+    const up = vNorm(vCross(f, right));
+    const rings = [
+      { count: 11, tilt: 0.18, len: radius * 1.05, wid: radius * 0.42, cup: radius * 0.10, hex: outerHex, zOff: -radius * 0.08 },
+      { count: 9,  tilt: 0.46, len: radius * 0.80, wid: radius * 0.35, cup: radius * 0.12, hex: midHex,   zOff:  radius * 0.04 },
+      { count: 7,  tilt: 0.82, len: radius * 0.48, wid: radius * 0.24, cup: radius * 0.10, hex: coreHex,  zOff:  radius * 0.12 }
+    ];
+    rings.forEach((rg, ri) => {
+      for (let i = 0; i < rg.count; i++) {
+        const a = (i / rg.count) * Math.PI * 2 + ri * 0.33 + (rand() - 0.5) * 0.12;
+        const radial = vAdd(vScale(right, Math.cos(a)), vScale(up, Math.sin(a)));
+        const pDir = vNorm(vAdd(vScale(radial, Math.cos(rg.tilt)), vScale(f, Math.sin(rg.tilt))));
+        addPetal(vAdd(pos, vScale(f, rg.zOff)), pDir, f, rg.len, rg.wid, rg.cup, rg.hex);
+      }
+    });
+  }
+
+  function addPomPom(pos, aimDir, radius, hexDark, hexMid, hexLight) {
+    const f = vNorm(aimDir);
+    const ref = Math.abs(f[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+    const right = vNorm(vCross(ref, f));
+    const up = vNorm(vCross(f, right));
+    const layers = [
+      { count: 10, elev: 0.12, len: radius * 0.95, wid: radius * 0.34, hex: hexDark },
+      { count: 9,  elev: 0.50, len: radius * 0.82, wid: radius * 0.31, hex: hexMid },
+      { count: 6,  elev: 0.92, len: radius * 0.58, wid: radius * 0.26, hex: hexLight }
+    ];
+    layers.forEach((ly, li) => {
+      for (let i = 0; i < ly.count; i++) {
+        const a = (i / ly.count) * Math.PI * 2 + li * 0.45 + (rand() - 0.5) * 0.18;
+        const radial = vAdd(vScale(right, Math.cos(a)), vScale(up, Math.sin(a)));
+        const pDir = vNorm(vAdd(vScale(radial, Math.cos(ly.elev)), vScale(f, Math.sin(ly.elev))));
+        addPetal(vAdd(pos, vScale(pDir, radius * 0.12)), pDir, f, ly.len, ly.wid, radius * 0.15, ly.hex);
+      }
+    });
+  }
+
+  function addHydrangeaCluster(center, aimDir, spread, count, hexA, hexB) {
+    const f = vNorm(aimDir);
+    const ref = Math.abs(f[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+    const right = vNorm(vCross(ref, f));
+    const up = vNorm(vCross(f, right));
+    for (let k = 0; k < count; k++) {
+      const ang = (k / count) * Math.PI * 2 + rand() * 0.5;
+      const dist = spread * (0.25 + rand() * 0.75);
+      const fPos = vAdd(
+        vAdd(center, vAdd(vScale(right, Math.cos(ang) * dist), vScale(up, Math.sin(ang) * dist))),
+        vScale(f, (rand() - 0.3) * spread * 0.45)
+      );
+      const fAim = vNorm(vAdd(f, vScale(vSub(fPos, center), 1.6)));
+      const fRef = Math.abs(fAim[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const fr = vNorm(vCross(fRef, fAim));
+      const fu = vNorm(vCross(fAim, fr));
+      const pSize = 0.028 + rand() * 0.01;
+      const col = k % 2 === 0 ? hexA : hexB;
+      for (let p = 0; p < 4; p++) {
+        const pa = (p / 4) * Math.PI * 2 + k * 0.35;
+        const pDir = vNorm(vAdd(vScale(fr, Math.cos(pa)), vScale(fu, Math.sin(pa))));
+        addPetal(fPos, pDir, fAim, pSize, pSize * 0.85, 0.004, col);
+      }
+    }
+  }
+
+  function addFernFrond(base, dir, bend, length, width, pairs, hex) {
+    let cur = base;
+    let d = vNorm(dir);
+    const sideRef = Math.abs(d[1]) > 0.88 ? [0, 0, 1] : [0, 1, 0];
+    for (let i = 0; i < pairs; i++) {
+      const t = (i + 0.5) / pairs;
+      const next = vAdd(cur, vScale(d, length / pairs));
+      const taper = Math.sin(Math.pow(t, 0.72) * Math.PI) * 0.92 + 0.14;
+      const lw = width * taper;
+      const right = vNorm(vCross(sideRef, d));
+      const up = vNorm(vCross(d, right));
+      for (const sgn of [-1, 1]) {
+        const pinDir = vNorm(vAdd(vScale(right, sgn * 0.86), vScale(d, 0.52)));
+        addPetal(cur, pinDir, up, lw, lw * 0.28, 0.003, hex);
+      }
+      cur = next;
+      d = vNorm(vAdd(d, vScale(bend, 1 / pairs)));
+    }
+  }
+
+  function addLeafSprig(base, dir, length, width, hex) {
+    const d = vNorm(dir);
+    const up = Math.abs(d[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0];
+    addPetal(base, d, up, length, width, length * 0.10, hex);
+  }
+
+  // Bleached ivory / white fern fronds & warm bronze dried ferns
+  addFernFrond([-0.08, 0.11,  0.03], [-0.88, -0.18,  0.34], [0.0, -0.35, 0.1], 0.21, 0.048, 8, 0xEFE8DA);
+  addFernFrond([-0.06, 0.14, -0.02], [-0.85,  0.22, -0.25], [0.0, -0.22, 0.0], 0.19, 0.044, 7, 0xE8DFCE);
+  addFernFrond([-0.09, 0.09,  0.05], [-0.72, -0.45,  0.42], [0.0, -0.30, 0.1], 0.17, 0.042, 7, 0xF5EFE3);
+  addFernFrond([ 0.07, 0.26, -0.03], [ 0.65,  0.76, -0.18], [0.18, -0.15, 0.0], 0.20, 0.044, 8, 0xEFE7D8);
+  addFernFrond([ 0.11, 0.25,  0.01], [ 0.85,  0.52,  0.15], [0.15, -0.25, 0.1], 0.20, 0.045, 7, 0xD8C5A8);
+  addFernFrond([ 0.13, 0.21, -0.04], [ 0.92,  0.32, -0.22], [0.10, -0.20, 0.0], 0.19, 0.044, 7, 0xB8976F);
+  addFernFrond([ 0.09, 0.09,  0.07], [ 0.62, -0.58,  0.45], [0.15, -0.35, 0.1], 0.17, 0.040, 7, 0xEFE9DC);
+  addFernFrond([ 0.12, 0.13,  0.04], [ 0.88, -0.22,  0.28], [0.10, -0.30, 0.1], 0.16, 0.038, 6, 0xE5DCCB);
+
+  // Burgundy willow leaves & sage eucalyptus filler
+  for (const [p, d, l, w, c] of [
+    [[0.06, 0.15, 0.07],  [0.72,  0.38,  0.48], 0.13, 0.032, 0x7A434E],
+    [[0.07, 0.14, 0.08],  [0.86,  0.12,  0.42], 0.13, 0.030, 0x6A3843],
+    [[0.05, 0.17, 0.05],  [0.52,  0.58,  0.36], 0.12, 0.028, 0x874F5B],
+    [[0.04, 0.12, 0.09],  [0.35, -0.28,  0.65], 0.11, 0.028, 0x723E49],
+    [[0.09, 0.18, -0.02], [0.80,  0.35, -0.35], 0.12, 0.030, 0x6D3A45],
+    [[-0.04, 0.11, 0.06], [-0.55, -0.10, 0.65], 0.085, 0.032, 0x7E947A],
+    [[-0.02, 0.10, 0.07], [-0.35, -0.25, 0.72], 0.080, 0.030, 0x6F876B],
+    [[ 0.01, 0.12, -0.06],[-0.35,  0.25,-0.68], 0.090, 0.032, 0x7B9177]
+  ]) addLeafSprig(p, d, l, w, c);
+
+  // 3 large ivory sculpted dahlias (plus backside bloom for 360deg fullness)
+  addDahlia([ 0.055, 0.255,  0.065], [ 0.18,  0.25,  0.94], 0.078, 0xFBF6EB, 0xF4EBD7, 0xE9D7AE);
+  addDahlia([ 0.125, 0.295,  0.025], [ 0.52,  0.48,  0.70], 0.066, 0xFAF5EA, 0xF1E7D2, 0xE6D3A8);
+  addDahlia([-0.025, 0.225,  0.075], [-0.25,  0.15,  0.95], 0.068, 0xFCF8EE, 0xF3EAD6, 0xE7D5AC);
+  addDahlia([ 0.050, 0.240, -0.058], [ 0.20,  0.25, -0.94], 0.068, 0xF7F1E3, 0xEEE3CC, 0xE2CE9F);
+
+  // Apricot / terracotta-peach & soft cream pom-pom mums
+  for (const [p, d, r, c1, c2, c3] of [
+    [[ 0.095, 0.215,  0.085], [ 0.35,  0.15,  0.92], 0.040, 0xC96949, 0xDF8463, 0xEE9F80],
+    [[ 0.155, 0.245,  0.055], [ 0.68,  0.28,  0.68], 0.036, 0xCC6D4D, 0xE28969, 0xF0A689],
+    [[ 0.020, 0.185,  0.098], [ 0.05, -0.05,  0.98], 0.038, 0xC86848, 0xDE8261, 0xEDA082],
+    [[-0.078, 0.185,  0.068], [-0.45,  0.10,  0.88], 0.036, 0xCB6C4C, 0xE08666, 0xEFA284],
+    [[-0.092, 0.105,  0.078], [-0.55, -0.25,  0.80], 0.038, 0xCC6E4E, 0xE38B6B, 0xF1A98C],
+    [[-0.015, 0.095,  0.102], [-0.10, -0.28,  0.95], 0.039, 0xCA6B4A, 0xE18767, 0xF0A385],
+    [[ 0.055, 0.140,  0.092], [ 0.28, -0.15,  0.94], 0.035, 0xC56444, 0xDC805F, 0xEC9B7C],
+    [[-0.045, 0.165, -0.065], [-0.30,  0.10, -0.94], 0.038, 0xC96949, 0xDF8463, 0xEE9F80],
+    [[ 0.095, 0.175, -0.060], [ 0.45,  0.12, -0.88], 0.037, 0xCA6B4A, 0xE18767, 0xF0A385],
+    [[-0.048, 0.145,  0.096], [-0.28, -0.05,  0.96], 0.037, 0xE2D5B8, 0xF2E8D2, 0xFBF6EA],
+    [[-0.095, 0.150,  0.062], [-0.58,  0.02,  0.82], 0.033, 0xE0D2B4, 0xF0E6CE, 0xFAF4E6]
+  ]) addPomPom(p, d, r, c1, c2, c3);
+
+  // Cream-blush hydrangea clusters cascading over lower-right of gold base
+  addHydrangeaCluster([ 0.095, 0.105,  0.095], [ 0.45, -0.22,  0.86], 0.058, 13, 0xFAF3E3, 0xF0DFCE);
+  addHydrangeaCluster([ 0.138, 0.145,  0.060], [ 0.72, -0.05,  0.68], 0.048, 10, 0xF6ECDA, 0xECD6C2);
+  addHydrangeaCluster([ 0.075, 0.105, -0.078], [ 0.40, -0.18, -0.88], 0.052,  9, 0xF8F0DF, 0xEDD9C5);
+
+  const floralGeo = new THREE.BufferGeometry();
+  floralGeo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  floralGeo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  floralGeo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  const floralMat = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.64,
+    metalness: 0.02,
+    side: THREE.DoubleSide
+  });
+  const floralMesh = new THREE.Mesh(floralGeo, floralMat);
+  floralMesh.castShadow = true;
+  floralMesh.receiveShadow = true;
+  g.add(floralMesh);
+
+  // 4. Hanging Crimson 4-Diamond Tag String ("信仰突破" for 2027 Annual Theme) inside upper-left gold hoop!
+  const tagCanvas = document.createElement("canvas");
+  tagCanvas.width = 128;
+  tagCanvas.height = 512;
+  const tctx = tagCanvas.getContext("2d");
+  tctx.clearRect(0, 0, 128, 512);
+  // Crimson hanging cord
+  tctx.strokeStyle = "#C61D23";
+  tctx.lineWidth = 4;
+  tctx.beginPath();
+  tctx.moveTo(64, 16);
+  tctx.lineTo(64, 496);
+  tctx.stroke();
+  const tagChars = ["信", "仰", "突", "破"];
+  tagChars.forEach((ch, idx) => {
+    const cy = 112 + idx * 96;
+    const rad = 40;
+    tctx.save();
+    tctx.beginPath();
+    tctx.moveTo(64, cy - rad);
+    tctx.lineTo(64 + rad * 0.88, cy);
+    tctx.lineTo(64, cy + rad);
+    tctx.lineTo(64 - rad * 0.88, cy);
+    tctx.closePath();
+    tctx.fillStyle = "#C91A22";
+    tctx.fill();
+    tctx.strokeStyle = "#8C1015";
+    tctx.lineWidth = 3;
+    tctx.stroke();
+    tctx.fillStyle = "#F7DC8C";
+    tctx.font = "700 34px 'Noto Serif TC', 'Songti TC', serif";
+    tctx.textAlign = "center";
+    tctx.textBaseline = "middle";
+    tctx.fillText(ch, 64, cy + 2);
+    tctx.restore();
+  });
+  const tagTex = new THREE.CanvasTexture(tagCanvas);
+  tagTex.colorSpace = THREE.SRGBColorSpace;
+  const tagPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.052, 0.205),
+    new THREE.MeshStandardMaterial({
+      map: tagTex,
+      transparent: true,
+      alphaTest: 0.15,
+      roughness: 0.45,
+      side: THREE.DoubleSide
+    })
+  );
+  tagPlane.position.set(-0.102, 0.352, 0.002);
+  g.add(tagPlane);
 
   parent.add(g);
   return g;
