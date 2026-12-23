@@ -315,7 +315,7 @@ async function ensureDevotionals() {
   if (state._devotionalsPromise) return state._devotionalsPromise;
   state._devotionalsPromise = (async () => {
     try {
-      const data = await fetchJsonWithTimeout("./data/devotionals.json", 18000);
+      const data = await fetchJsonWithTimeout("./data/devotionals.json?v=20261223r82", 18000);
       const extras = state.live?.extraDevotionals;
       if (Array.isArray(extras) && extras.length) {
         const seen = new Set(data.items.map((it) => `${it.title}|${it.date}`));

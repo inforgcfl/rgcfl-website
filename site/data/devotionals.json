@@ -97,7 +97,7 @@
     },
     {
       "name": "末世怎麼樣？",
-      "count": 1,
+      "count": 4,
       "kind": "course"
     },
     {
@@ -165,7 +165,52 @@
         "WlFr63bmSPo"
       ],
       "excerpt": "",
-      "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/WlFr63bmSPo?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=zh-TW&#038;autohide=2&#038;start=1271&#038;wmode=transparent\" allowfullscreen=\"true\" style=\"border:0;\" sandbox=\"allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox\"></iframe></span>\n</div></figure>"
+      "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\"><span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/WlFr63bmSPo?rel=0\" allowfullscreen=\"true\" style=\"border:0;\"></iframe></span></div></figure>"
+    },
+    {
+      "id": 5865,
+      "title": "《末世怎麼樣？》02 千禧年四觀",
+      "date": "2026-08-15",
+      "tags": [
+        "末世怎麼樣？"
+      ],
+      "kind": "course",
+      "hasVideo": true,
+      "youtubeIds": [
+        "0bgYylh-NWg"
+      ],
+      "excerpt": "",
+      "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\"><span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/0bgYylh-NWg?rel=0\" allowfullscreen=\"true\" style=\"border:0;\"></iframe></span></div></figure>"
+    },
+    {
+      "id": 5866,
+      "title": "《末世怎麼樣？》03 布特曼及庫爾曼的末世觀",
+      "date": "2026-08-15",
+      "tags": [
+        "末世怎麼樣？"
+      ],
+      "kind": "course",
+      "hasVideo": true,
+      "youtubeIds": [
+        "K1T6Ras_cR4"
+      ],
+      "excerpt": "",
+      "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\"><span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/K1T6Ras_cR4?rel=0\" allowfullscreen=\"true\" style=\"border:0;\"></iframe></span></div></figure>"
+    },
+    {
+      "id": 5867,
+      "title": "《末世怎麼樣？》04 莫特曼的盼望神學",
+      "date": "2026-08-15",
+      "tags": [
+        "末世怎麼樣？"
+      ],
+      "kind": "course",
+      "hasVideo": true,
+      "youtubeIds": [
+        "xlW5pq4QJYo"
+      ],
+      "excerpt": "",
+      "html": "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\"><span class=\"embed-youtube\" style=\"text-align:center; display: block;\"><iframe class=\"youtube-player\" title=\"YouTube 影片播放器\" width=\"1019\" height=\"574\" src=\"https://www.youtube.com/embed/xlW5pq4QJYo?rel=0\" allowfullscreen=\"true\" style=\"border:0;\"></iframe></span></div></figure>"
     },
     {
       "id": 4700,
