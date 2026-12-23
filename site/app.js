@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261223r84";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261223r85";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1711,6 +1711,7 @@ function activate2DFallback() {
     openDrawer("sitemap", "網站導覽");
   }
 }
+window.__rgcflOpen2DNow = activate2DFallback;
 
 document.addEventListener("DOMContentLoaded", () => {
   const preloader = document.getElementById("preloader");

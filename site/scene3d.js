@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
-import { createMaterials } from "./materials3d.js?v=20261223r84";
-import { buildChurchWorld } from "./rooms3d.js?v=20261223r84";
+import { createMaterials } from "./materials3d.js?v=20261223r85";
+import { buildChurchWorld } from "./rooms3d.js?v=20261223r85";
 
 // Only the Member Online Check-in dot ("信徒網上點到") auto-opens its eye in Reception!
 const STATION_GUIDE_HOTSPOTS = {
@@ -205,21 +205,33 @@ export class ChurchScene3D {
         powerPreference: isMobile ? "default" : "high-performance"
       });
     } catch (firstErr) {
-      // Retry with antialias off for older Android / iPhone 8 WebGL drivers before falling back to 2D
+      // Retry with antialias off for older office PCs / Android / iPhone 8 WebGL drivers before falling back to 2D
       this.renderer = new THREE.WebGLRenderer({
         antialias: false,
         powerPreference: "low-power"
       });
     }
+
+    // Detect CPU software WebGL on older office desktops (e.g. SwiftShader / Microsoft Basic Render Driver)
+    // and automatically switch to lightweight rendering so office PCs never freeze or hang!
+    let isSoftwareGpu = false;
+    try {
+      const gl = this.renderer.getContext();
+      const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+      const gpuName = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+      isSoftwareGpu = /SwiftShader|llvmpipe|Software|Basic Render Driver/i.test(gpuName);
+    } catch (e) {}
+
+    const lowSpec = isMobile || isSoftwareGpu;
     this.renderer.setSize(w, h);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGpu ? 1 : (isMobile ? 1.35 : 2)));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.baseExposure = 0.98;
     this.gloryStart = 0;
     this.gloryOrigin3D = new THREE.Vector3(-0.3, 1.25, -8.35); // Exact center of Sanctuary frosted-glass door cross!
     this.renderer.toneMappingExposure = this.baseExposure;
-    this.renderer.shadowMap.enabled = !isMobile;
-    if (!isMobile) {
+    this.renderer.shadowMap.enabled = !lowSpec;
+    if (!lowSpec) {
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     }
 
