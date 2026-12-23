@@ -1,4 +1,4 @@
-import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261222r80";
+import { ChurchScene3D, STATIONS } from "./scene3d.js?v=20261223r81";
 
 const DEFAULT_CENTER_EVENTS = [
   {
@@ -1735,13 +1735,42 @@ document.addEventListener("DOMContentLoaded", () => {
       state.scene3d.setCenterEvents(state.centerEvents);
       state.scene3d.setNewsTvSlides(state.core.news);
     }
-    // Deep-link support for QR code on Worship Flyer PDF (e.g., https://rgcfl.com/?open=map or #map)
+    // Deep-link support for QR codes & Google Sitelinks (e.g., https://rgcfl.com/?open=worship / bulletins / pastoral / courses / giving / center / map)
     const params = new URLSearchParams(window.location.search);
     const openTarget = (params.get("open") || window.location.hash.replace("#", "")).toLowerCase();
     if (openTarget === "map") {
       state.aboutSubtab = "map";
       state.scene3d?.goToStation(3, { instant: true });
       openDrawer("about", "地址及交通地圖");
+    } else if (openTarget === "about") {
+      state.aboutSubtab = "welcome";
+      state.scene3d?.goToStation(3, { instant: true });
+      openDrawer("about", "認識教會及牧者");
+    } else if (openTarget === "worship") {
+      state.bulletinSubtab = "schedule";
+      state.scene3d?.goToStation(1, { instant: true });
+      openDrawer("bulletins", "崇拜程序表及聚會時間");
+    } else if (openTarget === "bulletins") {
+      state.bulletinSubtab = "pdf";
+      state.scene3d?.goToStation(1, { instant: true });
+      openDrawer("bulletins", "崇拜程序表及聚會時間");
+    } else if (openTarget === "pastoral") {
+      state.pastoralSubtab = "sermons";
+      state.scene3d?.goToStation(2, { instant: true });
+      openDrawer("pastoral", "講道與靈修");
+    } else if (openTarget === "courses") {
+      state.librarySubtab = "series";
+      state.scene3d?.goToStation(3, { instant: true });
+      openDrawer("courses", "學習資源");
+    } else if (openTarget === "giving") {
+      state.scene3d?.goToStation(1, { instant: true });
+      openDrawer("giving", "奉獻方法");
+    } else if (openTarget === "center") {
+      state.scene3d?.goToStation(1, { instant: true });
+      openDrawer("center", "銘恩園服務中心");
+    } else if (openTarget === "center-events") {
+      state.scene3d?.goToStation(1, { instant: true });
+      openDrawer("center-events", "銘恩園中心活動");
     }
   }).catch((err) => {
     console.warn("Initial data load slow or offline:", err);
