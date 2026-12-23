@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>正在前往基督教銘恩堂粉嶺堂新網站…</title>
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FCF9F4;color:#1C1C19;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif;text-align:center;padding:1.5rem}
+    .box{max-width:440px;background:#fff;border:1px solid #E6DBD4;border-radius:16px;padding:1.8rem 1.4rem;box-shadow:0 8px 28px rgba(32,18,12,.08)}
+    img{width:56px;height:56px;object-fit:contain;margin-bottom:.6rem}
+    h1{font-size:1.25rem;margin:.2rem 0 .5rem}
+    p{font-size:.94rem;color:#54433E;margin:0 0 1.2rem;line-height:1.65}
+    .btn{display:inline-block;padding:.68rem 1.25rem;border-radius:10px;background:#1E327E;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem}
+  </style>
+  <script>
+    (function () {
+      var raw = "";
+      try { raw = decodeURIComponent(window.location.pathname || "").toLowerCase(); } catch (e) { raw = (window.location.pathname || "").toLowerCase(); }
+      var target = "/";
+      if (/崇拜|worship|service|聚會/.test(raw)) {
+        target = "/worship/";
+      } else if (/程序表|bulletin|weekly/.test(raw)) {
+        target = "/?open=bulletins";
+      } else if (/地圖|地址|聯絡|map|contact|location/.test(raw)) {
+        target = "/map/";
+      } else if (/奉獻|giving|offer|donat/.test(raw)) {
+        target = "/giving/";
+      } else if (/關於|認識|牧者|about|welcome|church/.test(raw)) {
+        target = "/?open=about";
+      } else if (/靈修|講道|牧聲|sermon|devotion|pastoral/.test(raw)) {
+        target = "/pastoral/";
+      } else if (/課程|神學|聖經|圖書|course|study|library/.test(raw)) {
+        target = "/courses/";
+      } else if (/銘恩園|中心|center|centre/.test(raw)) {
+        target = "/center/";
+      }
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <div class="box">
+    <img src="/assets/logo.png" alt="基督教銘恩堂粉嶺堂會徽" width="56" height="56" />
+    <h1>基督教銘恩堂粉嶺堂</h1>
+    <p>網站已全面更新，正在為您自動跳轉至最新頁面…</p>
+    <a href="/" class="btn">立即前往教會主頁</a>
+  </div>
+</body>
+</html>
