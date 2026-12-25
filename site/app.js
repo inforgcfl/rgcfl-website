@@ -186,9 +186,9 @@ function initAudioController() {
   }
 
   const TARGET_VOL = 0.55;
-  const ENTRANCE_PLAY_MS = 20000; // Auto-play for 20 seconds upon entering reception
+  const ENTRANCE_PLAY_MS = 16000; // Play 16s then fade out over 4s (mute at 20s total)
   const FADE_IN_MS = 1100;
-  const FADE_OUT_MS = 4000; // Smooth 4-second fade-out after 20 seconds
+  const FADE_OUT_MS = 4000; // Smooth 4-second fade-out to mute
 
   let currentVol = TARGET_VOL;
   let fadeInterval = null;
