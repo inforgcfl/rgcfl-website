@@ -178,6 +178,7 @@ window.copyTextValue = function (val, label) {
    ========================================================================== */
 function initAudioController() {
   const audio = document.getElementById("bgm-audio");
+  const introAudio = document.getElementById("bgm-intro-audio");
   const btn = document.getElementById("vinyl-btn");
   if (!audio || !btn) return;
 
@@ -186,175 +187,63 @@ function initAudioController() {
   }
 
   const TARGET_VOL = 0.55;
-  const ENTRANCE_PLAY_MS = 16000; // Play 16s then fade out over 4s (mute at 20s total)
-  const FADE_IN_MS = 1100;
-  const FADE_OUT_MS = 4000; // Smooth 4-second fade-out to mute
-
-  let currentVol = TARGET_VOL;
-  let fadeInterval = null;
-  let fadeOutDelayTimer = null;
-  let pendingPlayingHandler = null;
-  let audioCtx = null;
-  let gainNode = null;
-  let useWebAudioGain = false;
-
-  function canControlNativeVolume() {
-    try {
-      const prev = audio.volume;
-      const probe = prev > 0.5 ? 0.42 : 0.62;
-      audio.volume = probe;
-      const ok = Math.abs(audio.volume - probe) < 0.05;
-      audio.volume = prev;
-      return ok;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  const nativeVolumeOk = canControlNativeVolume();
-
-  function ensureWebAudioIfNeeded() {
-    if (nativeVolumeOk) return;
-    try {
-      if (navigator.audioSession) {
-        navigator.audioSession.type = "playback";
-      }
-    } catch (e) {}
-    if (audioCtx) {
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return;
-    }
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    try {
-      audioCtx = new Ctx();
-      const src = audioCtx.createMediaElementSource(audio);
-      gainNode = audioCtx.createGain();
-      gainNode.gain.value = currentVol;
-      src.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
-      useWebAudioGain = true;
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-    } catch (e) {
-      useWebAudioGain = false;
-    }
-  }
-
-  function setVolume(v) {
-    const clamped = Math.max(0, Math.min(1, v));
-    currentVol = clamped;
-    if (useWebAudioGain && gainNode && audioCtx) {
-      gainNode.gain.setValueAtTime(clamped, audioCtx.currentTime);
-    } else {
-      try {
-        audio.volume = clamped;
-      } catch (e) {}
-    }
-  }
-
-  function clearAudioTimers() {
-    if (fadeInterval) {
-      clearInterval(fadeInterval);
-      fadeInterval = null;
-    }
-    if (fadeOutDelayTimer) {
-      clearTimeout(fadeOutDelayTimer);
-      fadeOutDelayTimer = null;
-    }
-    if (pendingPlayingHandler) {
-      audio.removeEventListener("playing", pendingPlayingHandler);
-      pendingPlayingHandler = null;
-    }
-  }
-
-  function animateVolume(from, to, durationMs, curveExp, onDone) {
-    if (fadeInterval) {
-      clearInterval(fadeInterval);
-      fadeInterval = null;
-    }
-    setVolume(from);
-    const startAt = Date.now();
-    fadeInterval = setInterval(() => {
-      const p = Math.min(1, (Date.now() - startAt) / durationMs);
-      const eased = to < from ? 1 - Math.pow(1 - p, curveExp) : p;
-      setVolume(from + (to - from) * eased);
-      if (p >= 1) {
-        clearInterval(fadeInterval);
-        fadeInterval = null;
-        setVolume(to);
-        onDone?.();
-      }
-    }, 50);
-  }
+  const isAnyPlaying = () => !audio.paused || Boolean(introAudio && !introAudio.paused);
 
   function syncUi(playing) {
     btn.classList.toggle("is-playing", playing);
     btn.setAttribute("aria-pressed", playing ? "true" : "false");
   }
 
-  audio.addEventListener("pause", () => {
-    clearAudioTimers();
+  function stopAllAudio() {
+    if (introAudio && !introAudio.paused) {
+      introAudio.pause();
+      try { introAudio.currentTime = 0; } catch (e) {}
+    }
+    if (!audio.paused) {
+      audio.pause();
+    }
     syncUi(false);
+  }
+
+  window.stopBackgroundMusic = stopAllAudio;
+
+  if (introAudio) {
+    introAudio.addEventListener("ended", () => {
+      try { introAudio.currentTime = 0; } catch (e) {}
+      syncUi(isAnyPlaying());
+    });
+    introAudio.addEventListener("pause", () => {
+      syncUi(isAnyPlaying());
+    });
+  }
+
+  audio.addEventListener("pause", () => {
+    syncUi(isAnyPlaying());
   });
 
   window.startEntranceMusic = function () {
-    if (state.musicStartedOnce || state.musicUserMuted || !audio.paused) return;
-    clearAudioTimers();
-    ensureWebAudioIfNeeded();
-    setVolume(0.03);
-
-    let sequenceStarted = false;
-    const beginEntranceSequence = () => {
-      if (sequenceStarted || audio.paused) return;
-      sequenceStarted = true;
-      if (pendingPlayingHandler) {
-        audio.removeEventListener("playing", pendingPlayingHandler);
-        pendingPlayingHandler = null;
-      }
-      animateVolume(0.03, TARGET_VOL, FADE_IN_MS, 1);
-      fadeOutDelayTimer = setTimeout(() => {
-        fadeOutDelayTimer = null;
-        if (audio.paused) return;
-        animateVolume(currentVol, 0, FADE_OUT_MS, 1.6, () => {
-          audio.pause();
-          try { audio.currentTime = 0; } catch (e) {}
-          setVolume(TARGET_VOL);
-          syncUi(false);
-        });
-      }, ENTRANCE_PLAY_MS);
-    };
-
-    pendingPlayingHandler = beginEntranceSequence;
-    audio.addEventListener("playing", pendingPlayingHandler, { once: true });
-
-    audio.play().then(() => {
+    if (state.musicStartedOnce || state.musicUserMuted || isAnyPlaying()) return;
+    const target = introAudio || audio;
+    try { target.volume = TARGET_VOL; } catch (e) {}
+    target.play().then(() => {
       state.musicStartedOnce = true;
       syncUi(true);
-      if (!audio.paused && (audio.readyState >= 3 || audio.currentTime > 0)) {
-        beginEntranceSequence();
-      }
-    }).catch(() => {
-      clearAudioTimers();
-      setVolume(TARGET_VOL);
-    });
+    }).catch(() => {});
   };
 
   btn.addEventListener("click", () => {
-    clearAudioTimers();
-    if (audio.paused) {
+    if (isAnyPlaying()) {
+      state.musicUserMuted = true;
+      stopAllAudio();
+    } else {
       state.musicUserMuted = false;
       state.musicStartedOnce = true;
-      ensureWebAudioIfNeeded();
-      setVolume(TARGET_VOL);
+      if (introAudio && !introAudio.paused) {
+        introAudio.pause();
+        try { introAudio.currentTime = 0; } catch (e) {}
+      }
+      try { audio.volume = TARGET_VOL; } catch (e) {}
       audio.play().then(() => syncUi(true)).catch(() => {});
-    } else {
-      state.musicUserMuted = true;
-      audio.pause();
-      syncUi(false);
     }
   });
 }
@@ -1716,13 +1605,17 @@ function bindUiEvents() {
     if (playYt) {
       const ytId = playYt.dataset.playYt;
       const ytTitle = playYt.dataset.playTitle || "課程影片";
-      // Pause background vinyl hymn so video audio plays cleanly without clash
-      const bgm = document.getElementById("bgm-audio");
-      const vBtn = document.getElementById("vinyl-btn");
-      if (bgm && !bgm.paused) {
-        bgm.pause();
-        vBtn?.classList.remove("is-playing");
-        vBtn?.setAttribute("aria-pressed", "false");
+      // Pause background vinyl hymn (both entrance clip and full loop) so video audio plays cleanly without clash
+      if (window.stopBackgroundMusic) {
+        window.stopBackgroundMusic();
+      } else {
+        const bgm = document.getElementById("bgm-audio");
+        const vBtn = document.getElementById("vinyl-btn");
+        if (bgm && !bgm.paused) {
+          bgm.pause();
+          vBtn?.classList.remove("is-playing");
+          vBtn?.setAttribute("aria-pressed", "false");
+        }
       }
       playYt.innerHTML = `<iframe style="width:100%;height:100%;border:0;display:block;" src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0" title="${esc(ytTitle)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       playYt.removeAttribute("data-play-yt");
